@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+\theoremstyle{definition}
+\newtheorem{definizione}[teorema]{Definizione}
+\newtheorem{congettura}[teorema]{Congettura}
+\newtheorem{osservazione}[teorema]{Osservazione}
+\newtheorem{fatto}[teorema]{Fatto}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\fL}{\mathfrak L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+
+\title{Congettura CB: riduzione induttiva esatta a una disuguaglianza classica,\\
+teorema per le basi prodotto adattive,\\ controesempio al rilassamento ingenuo}
+\author{Rapporto di sessione (Claude) --- 13 dicembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Sintesi onesta}
+
+\textbf{La congettura non \`e chiusa.} Non ho una dimostrazione di $H\le g$ per ogni $n$ e ogni spettro. Quello che segue \`e ci\`o che \`e stato effettivamente ottenuto, separando con cura \emph{dimostrato}, \emph{congetturato} e \emph{verificato solo numericamente}.
+
+\begin{enumerate}
+\item[(R1)] \textbf{Teorema A (dimostrato, incondizionato).} La Congettura P (otto proiettori indipendenti, $\Lambda_m\le N_m$) vale per proiettori diagonali in \emph{basi prodotto adattive} (in particolare in qualunque prodotto tensoriale di basi di singolo qubit, con etichette arbitrarie), in qualunque frame di Clifford. Ne segue $F\le g$ per ogni $n$ e ogni spettro quando le unitarie locali sono di quel tipo (Corollario~\ref{cor:CB}).
+\item[(R2)] \textbf{Teorema B (dimostrato).} Passo induttivo esatto: $P_{m-1}$ pi\`u una disuguaglianza \emph{puramente classica}, chiamata $(\mathrm{V0\text{-}LO}^1)_m$, implicano $P_m$. Quindi $(\mathrm{V0\text{-}LO}^1)_m$ per ogni $m$ $\Rightarrow$ Congettura P $\Rightarrow$ Congettura CB con costante $1$. La disuguaglianza classica riguarda sedici misure indipendenti su $[K]^8$ nel politopo \emph{LO-buono a massa piena} e un funzionale concavo esplicito.
+\item[(R3)] \textbf{Controesempio (verificato con aritmetica esplicita).} La versione ingenua della disuguaglianza classica, senza il vincolo di massa piena, \`e \emph{falsa}: per i ranghi $(3,3,1,2,4,4,4,4)$ a $d=4$ il funzionale vale $20.0565>N=20$ (versione ridotta a quattro siti: $5.0131>5$, Tabella~\ref{tab:ce}). Con la massa piena la violazione sparisce.
+\item[(R4)] \textbf{Evidenza numerica} per $(\mathrm{V0\text{-}LO}^1)$: nessuna violazione a $K=2$ (cubo, programma convesso esatto con tutti i $3^8$ vincoli di scatola) e, nel modello ridotto di piano, a $K=2$ e $K=4$ (cio\`e $d=8$). Dettagli in \S\ref{sec:num}.
+\item[(R5)] \textbf{Certificati duali espliciti.} La media armonica dei maggioranti ``di base'' fornisce un certificato in forma chiusa che per i ranghi $3^8$ a $d=4$ d\`a esattamente $\le 45=N$ a tutti gli angoli provati (con uguaglianza a $0,\pi/4,\pi/2$); con pesi uniformi non basta per tutti i pattern.
+\item[(R6)] \textbf{Formule esatte} utili: $\Lambda=\Tr[\mathbf P\,\mathcal W^{T}\mathbf Q^{T}\mathcal W]$ (sovrapposizione di due proiettori prodotto ruotati da una Clifford trasversale fissa), forma di Pauli del piano, legame con la convoluzione quantistica a tre ingressi.
+\item[(R7)] \textbf{Vie escluse} con controesempi numerici (elenco in \S\ref{sec:morte}).
+\end{enumerate}
+
+Una ricerca bibliografica rapida (dicembre 2026) indica che la congettura \`e aperta anche in letteratura: risulta dimostrata per bipartizioni $1\times N$ (arXiv:2608.02745), con un risultato di stazionariet\`a del rappresentante di Schmidt (arXiv:2607.10714); non ho trovato una dimostrazione generale.
+
+\section{Notazione e fatti di partenza}
+
+$\Omega=\F_2^3$ sono gli otto siti. $\cC=\{\eps:\Omega\to\F_2\ \text{affine}\}\cong RM(1,3)$ ha $16$ parole: la nulla, la costante $1$ e $14$ indicatrici di piani affini; $\cC=\cC^\perp$. Per $S\subseteq\Omega$, $\cC_S=\{c\in\cC:\supp c\subseteq S\}$. Un insieme di siti \`e \emph{affinemente indipendente} se e solo se non contiene un piano affine (in $\F_2^3$: al pi\`u quattro punti, non complanari se sono quattro); una \emph{base} \`e un insieme indipendente di quattro siti.
+
+Per $d=2^m$:
+\[
+\ket{\Gamma_m}=\sum_{\phi:\Omega\to\F_2^m\ \text{affine}}\ \bigotimes_{\omega\in\Omega}\ket{\phi(\omega)}\in(\C^d)^{\otimes 8},\qquad
+\Lambda_m(X_\omega)=\bra{\Gamma_m}\textstyle\bigotimes_\omega X_\omega\ket{\Gamma_m},
+\]
+\[
+N_m(r)=\#\{\phi\ \text{affine}:\ \phi(\omega)<r_\omega\ \ \forall\omega\}\qquad(\F_2^m\equiv\{0,\dots,d-1\}\ \text{in binario}).
+\]
+Scrivendo $\C^d=\C^2\otimes\C^K$, $K=2^{m-1}$ (primo qubit $\otimes$ resto), si ha $\Gamma_m=\Gamma_1\otimes\Gamma_{m-1}$ e $\ket{\Gamma_1}=\sum_{\eps\in\cC}\ket{\eps}$.
+
+\begin{congettura}[P$_m$]\label{cong:P}
+Per ogni scelta di otto proiettori ortogonali $P_\omega$ su $\C^d$, di ranghi $r_\omega$: $\Lambda_m(P_\omega)\le N_m(r)$.
+\end{congettura}
+
+\paragraph{P implica CB.} (Richiamo; \`e la catena usata nelle note.) Con $\Psi=U_A\,\mathrm{diag}(\mu)\,U_B^{T}$ e $\Pi=D^{-2}\sum_P P^{\otimes4}$ si ha $F=D^{2}\Tr[\Pi\Psi^{\otimes4}\Pi\Psi^{\dagger\otimes4}]$; Cauchy--Schwarz d\`a $F\le\sqrt{G(Y_A)G(Y_B)}$ con $Y$ positive di spettro $\mu$ e $G(Y)=\Lambda_m(Y^{(\omega)})$, dove $Y^{(\omega)}=Y$ o $\bar Y$ secondo la parit\`a di $\omega$ (eq.~(21) delle note). Scrivendo $Y=\int_0^\infty \mathbf 1[Y>u]\,du$ e usando la multilinearit\`a, $P_m$ applicata ai proiettori spettrali d\`a $G(Y)\le\int N_m(\rk\mathbf 1[Y>u_\omega])\,du=\Lambda_m(\mathrm{diag}(\mu^\downarrow)^{\otimes 8})=g(\mu)$.
+
+\begin{lemma}[stato ridotto su una base]\label{lem:base}
+Se $B\subset\Omega$ \`e una base, $\Tr_{B^c}\ket{\Gamma_m}\bra{\Gamma_m}=I$. Quindi, se $B'$ \`e indipendente con $|B'|=k$, $\Lambda_m(X_\omega\ (\omega\in B'),\ I\ \text{altrove})=d^{\,4-k}\prod_{\omega\in B'}\Tr X_\omega$.
+\end{lemma}
+\begin{proof}
+Una mappa affine \`e determinata dai suoi valori, arbitrari, su una base: $\Gamma_m=\sum_{x\in(\F_2^m)^B}\ket{x}_B\ket{\mathrm{ext}(x)}_{B^c}$ con $\mathrm{ext}$ iniettiva.
+\end{proof}
+
+\begin{lemma}[livello uno]\label{lem:liv1}
+Siano $\pi_\omega$ proiettori su $\C^2$ di ranghi $\rho_\omega\in\{0,1,2\}$. Allora $\Lambda_1(\pi_\omega)\le N_1(\rho)=\#\{\eps\in\cC:\eps_\omega<\rho_\omega\ \forall\omega\}$.
+\end{lemma}
+\begin{proof}
+Se qualche $\rho_\omega=0$ entrambi i membri sono nulli. Altrimenti sia $S=\{\rho_\omega=1\}$ e $B'\subseteq S$ indipendente massimale, $|B'|=k$. Poich\'e $\pi_\omega\le I$, il Lemma~\ref{lem:base} d\`a $\Lambda_1\le 2^{4-k}$. D'altra parte $N_1(\rho)=\#\{\eps\in\cC:\eps|_S=0\}$ \`e il numero di funzioni affini nulle sull'inviluppo affine di $B'$, cio\`e $2^{4-k}$.
+\end{proof}
+
+\begin{fatto}[riarrangiamento classico, App.~A.3 delle note]\label{fat:riarr}
+Per funzioni $f_\omega\ge0$ su $\F_2^m$ (otto funzioni anche tutte diverse) e $f^*_\omega$ i loro riarrangiamenti decrescenti,
+\[
+\sum_\phi\prod_\omega f_\omega(\phi(\omega))\ \le\ \sum_\phi\prod_\omega f^{*}_\omega(\phi(\omega)),
+\]
+e ogni singola polarizzazione non diminuisce la somma. Conseguenze:
+\begin{enumerate}
+\item[(i)] $\#\{\phi:\phi(\omega)\in A_\omega\}\le N_m(|A_\omega|)$;
+\item[(ii)] per interi $0\le s_\omega,t_\omega\le K$: $\sum_{\eps\in\cC}N_{m-1}(s^{\eps})\le N_m(s+t)$, dove $s^\eps_\omega=s_\omega$ se $\eps_\omega=0$ e $t_\omega$ se $\eps_\omega=1$ (si prenda $A_\omega=\{0\}\times[0,s_\omega)\cup\{1\}\times[0,t_\omega)$);
+\item[(iii)] $N_m$ \`e concava in ciascuna variabile: $k\mapsto N_m(\dots,k+1,\dots)-N_m(\dots,k,\dots)=\#\{\phi:\phi(\omega)=k,\ \phi(\omega')<r_{\omega'}\}$ \`e non crescente (polarizzare rispetto a $h=k\oplus(k+1)$ manda $\delta_{k+1}$ in $\delta_k$ e lascia fissi i prefissi).
+\end{enumerate}
+\end{fatto}
+
+Indichiamo con $\hat N_m$ l'estensione di $N_m$ a variabili reali, multi-affine su ogni cella intera; per (iii) \`e concava in ogni variabile.
+
+\begin{definizione}
+$\fL_m$ \`e l'insieme delle misure $\mu\ge0$ su $[d]^{\Omega}$ con $\mu(\prod_\omega J_\omega)\le N_m(|J_\omega|)$ per tutte le scatole. $\fL^1_m=\{\mu\in\fL_m:\ \mu([d]^\Omega)=d^4\}$ (\emph{massa piena}).
+\end{definizione}
+
+\begin{lemma}\label{lem:prod}
+(a) Se $\mu\in\fL_m$ e $t_\omega:[d]\to[0,1]$, allora $\sum_j\mu(j)\prod_\omega t_\omega(j_\omega)\le\hat N_m\big((\sum_j t_\omega(j))_\omega\big)$.\\
+(b) Se $x^0,x^1\in[0,K]^\Omega$ e $x^0_\omega+x^1_\omega=r_\omega\in\mathbb Z$, allora $\sum_{\eps\in\cC}\hat N_{m-1}(x^{\eps})\le N_m(r)$.
+\end{lemma}
+\begin{proof}
+(a) $\prod_\omega t_\omega(j_\omega)=\int_{[0,1]^8}\prod_\omega\mathbf 1[t_\omega(j_\omega)>u_\omega]\,du$, quindi il membro sinistro \`e $\le\mathbb E\,N_m(X_1,\dots,X_8)$ con $X_\omega=\#\{t_\omega>U_\omega\}$ indipendenti, $\mathbb E X_\omega=\sum_j t_\omega(j)$; Jensen, una variabile alla volta. (b) In ciascuna variabile $x^0_\omega$ (con $x^1_\omega=r_\omega-x^0_\omega$) la somma \`e lineare a tratti con nodi interi, quindi il massimo \`e in un punto intero; l\`i vale il Fatto~\ref{fat:riarr}(ii).
+\end{proof}
+
+Se vale $P_{m}$, la distribuzione degli esiti di una misura di $\Gamma_m$ in una base prodotto $\bigotimes_\omega\{a_{\omega,j}\}_j$, $\mu(j)=|\langle\otimes_\omega a_{\omega,j_\omega}|\Gamma_m\rangle|^2$, appartiene a $\fL^1_m$: infatti $\mu(\prod J_\omega)=\Lambda_m(\sum_{j\in J_\omega}\ket{a_{\omega,j}}\bra{a_{\omega,j}})$ e $\mu(\text{tutto})=\|\Gamma_m\|^2=d^4$.
+
+\section{Teorema A: basi prodotto adattive}
+
+\begin{definizione}
+La classe $\mathcal A_m$ di basi ortonormali di $\C^{2^m}$ \`e definita per ricorrenza: $\mathcal A_0$ \`e la base banale; una base di $\C^2\otimes\C^K$ \`e in $\mathcal A_m$ se \`e della forma $\{\ket{n_{j,b}}\otimes\ket{a_j}:\ j\in[K],\ b\in\{0,1\}\}$ con $\{a_j\}\in\mathcal A_{m-1}$ e, per ogni $j$, $\{n_{j,0},n_{j,1}\}$ base ortonormale di $\C^2$ dipendente da $j$. (Misura a una via: prima i qubit bassi, poi il qubit alto in una base che dipende dall'esito.) Contiene tutti i prodotti tensoriali di basi di singolo qubit.
+\end{definizione}
+
+\begin{teorema}[A]\label{thm:A}
+Se ciascun $P_\omega$ \`e diagonale in una base $\mathcal B_\omega\in\mathcal A_m$ (basi diverse su siti diversi sono ammesse), allora $\Lambda_m(P_\omega)\le N_m(r)$. Lo stesso vale per $UP_\omega U^\dagger$ con $U$ una Clifford di $m$ qubit comune agli otto siti.
+\end{teorema}
+\begin{proof}
+Induzione su $m$. Scriviamo $P_\omega=\sum_{j}\pi_{\omega,j}\otimes\ket{a_{\omega,j}}\bra{a_{\omega,j}}$ con $\pi_{\omega,j}$ proiettori su $\C^2$ di rango $\rho_{\omega,j}$. Poich\'e $\Gamma_m=\Gamma_1\otimes\Gamma_{m-1}$,
+\[
+\Lambda_m(P)=\sum_{j\in[K]^8}\mu(j)\,\Lambda_1(\pi_{\cdot,j_\cdot}),\qquad \mu(j)=|\langle\otimes_\omega a_{\omega,j_\omega}|\Gamma_{m-1}\rangle|^2 .
+\]
+Per il Lemma~\ref{lem:liv1}, $\Lambda_1(\pi_{\cdot,j})\le N_1(\rho(j))=\sum_{\eps\in\cC}\prod_\omega\mathbf 1[\rho_{\omega,j_\omega}>\eps_\omega]$. Posto $J^0_\omega=\{j:\rho_{\omega,j}\ge1\}$, $J^1_\omega=\{j:\rho_{\omega,j}=2\}$,
+\[
+\Lambda_m(P)\le\sum_{\eps\in\cC}\mu\Big(\prod_\omega J^{\eps_\omega}_\omega\Big)=\sum_{\eps\in\cC}\Lambda_{m-1}\Big(\sum_{j\in J^{\eps_\omega}_\omega}\ket{a_{\omega,j}}\bra{a_{\omega,j}}\Big)\le\sum_{\eps\in\cC}N_{m-1}(s^\eps)\le N_m(r),
+\]
+dove la penultima disuguaglianza \`e l'ipotesi induttiva (proiettori diagonali in basi di $\mathcal A_{m-1}$), $s_\omega=|J^0_\omega|$, $t_\omega=|J^1_\omega|$, $s_\omega+t_\omega=r_\omega$, e l'ultima \`e il Fatto~\ref{fat:riarr}(ii). Per le Clifford: $U^{\otimes8}\Gamma_m=\Gamma_m$ per $H$, $S$, CNOT, CZ trasversali ($\cC$ \`e autoduale con pesi multipli di $4$).
+\end{proof}
+
+\begin{osservazione}
+La stessa dimostrazione d\`a la versione condizionata: se vale $P_{m-1}$ e i $P_\omega$ sono della forma $\sum_j\pi_{\omega,j}\otimes\ket{a_{\omega,j}}\bra{a_{\omega,j}}$ con basi $\{a_{\omega,j}\}$ \emph{arbitrarie} (caso ``CQ''), allora $\Lambda_m(P)\le N_m(r)$.
+\end{osservazione}
+
+\begin{corollario}\label{cor:CB}
+Sia $\psi=(U_A\otimes U_B)\sum_i\mu_i\ket{i}\ket{i}$, con $n_A,n_B$ qualunque. Se le basi $\{U_A\ket i\}$ e $\{U_B\ket i\}$ sono, a meno di una Clifford locale, basi prodotto adattive (in particolare se $U_A,U_B$ sono prodotti di unitarie di singolo qubit, eventualmente composti a destra con permutazioni della base computazionale e fasi diagonali, e a sinistra con Clifford locali), allora $F(\psi)\le g(\mu^\downarrow)$, per ogni $n$ e ogni spettro.
+\end{corollario}
+\begin{proof}
+I proiettori spettrali di $Y_A=U_A\,\mathrm{diag}(\mu)U_A^\dagger$ e i loro coniugati sono diagonali in basi di $\mathcal A_{n_A}$ ruotate da una Clifford $C$ (sui siti pari) o $\bar C$ (sui siti dispari); $\Gamma$ \`e invariante anche sotto $C^{\otimes\rm pari}\otimes\bar C^{\otimes\rm dispari}$ (basta controllarlo su $H$, CNOT, $S$: per $S$ la fase \`e $i^{|c\cap\rm pari|-|c\cap\rm dispari|}=1$ per ogni $c\in\cC$). Si applica la catena ``P implica CB'' con il Teorema~\ref{thm:A}, separatamente per $A$ e per $B$: $F\le\sqrt{G_A(Y_A)G_B(Y_B)}$ e, poich\'e aggiungere qubit in $\ket0$ non cambia $F$, i due valori classici coincidono con $g(\mu^\downarrow)$.
+\end{proof}
+
+\section{Forma di Halmos e funzionale senza fasi}
+
+\begin{lemma}[Halmos/CS]\label{lem:halmos}
+Ogni proiettore $P$ su $\C^2\otimes\C^K$ si scrive
+\[
+P=\sum_{j\in[K]}\ \sum_{b,b'\in\{0,1\}}(\pi_j)_{bb'}\ \ket{b}\bra{b'}\otimes\ket{a^{b}_j}\bra{a^{b'}_j},
+\]
+con $\{a^0_j\}_j$, $\{a^1_j\}_j$ basi ortonormali di $\C^K$ e $\pi_j\in\{0\}\cup\{\ket{n(\theta_j)}\bra{n(\theta_j)}\}\cup\{I\}$, $n(\theta)=(\cos\theta,\sin\theta)$, $\theta_j\in[0,\pi/2]$. Si ha $\rk P=\sum_j\rk\pi_j$.
+\end{lemma}
+\noindent(Decomposizione di due proiezioni: parte generica con angoli in $(0,\pi/2)$, pi\`u le quattro parti commutanti, accoppiate arbitrariamente.)
+
+Dati i ``dati di Halmos'' $\pi_{\omega,j}$ ($\omega\in\Omega$, $j\in[K]$), poniamo $r_\omega=\sum_j\rk\pi_{\omega,j}$ e
+\[
+M_{\eps\eps'}(j)=\prod_{\omega}(\pi_{\omega,j_\omega})_{\eps_\omega\eps'_\omega}\ \ge0\qquad(\eps,\eps'\in\cC,\ j\in[K]^8).
+\]
+Se in $j$ non ci sono siti di rango zero, sia $S_j$ l'insieme dei siti di rango uno e $n^\eps_j=\prod_{\omega\in S_j}n_{\omega,j_\omega}(\eps_\omega)$, $\tau^\eps_j=(n^\eps_j)^2$. Allora $M(j)=\bigoplus_\kappa\ket{n_\kappa}\bra{n_\kappa}$, dove $\kappa$ percorre le classi laterali di $\cC_{S_j}$ in $\cC$ e $n_\kappa=(n^\eps_j)_{\eps\in\kappa}$. Per sedici misure $\mu_\eps$ su $[K]^8$ definiamo
+\[
+V_0[\mu;\pi]=\sum_{j}\sum_{\eps,\eps'\in\cC}\sqrt{\mu_\eps(j)\mu_{\eps'}(j)}\,M_{\eps\eps'}(j)=\sum_j\sum_{\kappa}\Big(\sum_{\eps\in\kappa}\sqrt{\tau^\eps_j\,\mu_\eps(j)}\Big)^2 .
+\]
+$V_0$ \`e concavo nella tupla $(\mu_\eps)$ e monotono crescente in ciascuna $\mu_\eps(j)$.
+
+\begin{lemma}\label{lem:V0}
+Con $P_\omega$ in forma di Halmos e $\gamma_\eps(j)=\langle\otimes_\omega a^{\eps_\omega}_{\omega,j_\omega}|\Gamma_{m-1}\rangle$:
+\[
+\Lambda_m(P)=\sum_j\sum_{\eps,\eps'\in\cC}M_{\eps\eps'}(j)\,\overline{\gamma_\eps(j)}\,\gamma_{\eps'}(j)\ \le\ V_0[(|\gamma_\eps|^2)_\eps;\pi].
+\]
+\end{lemma}
+
+\section{Teorema B: riduzione a una disuguaglianza classica}
+
+\begin{congettura}[$(\mathrm{V0\text{-}LO}^1)_m$]\label{cong:V0}
+Per ogni scelta di sedici misure $\mu_\eps\in\fL^1_{m-1}$ ($\eps\in\cC$), indipendenti fra loro, e per ogni scelta dei dati di Halmos: $V_0[\mu;\pi]\le N_m(r)$.
+\end{congettura}
+
+\begin{teorema}[B]\label{thm:B}
+$P_{m-1}$ e $(\mathrm{V0\text{-}LO}^1)_m$ implicano $P_m$. Poich\'e $(\mathrm{V0\text{-}LO}^1)_1$ \`e il Lemma~\ref{lem:liv1}, la validit\`a di $(\mathrm{V0\text{-}LO}^1)_m$ per ogni $m$ implica la Congettura P, e quindi la Congettura CB.
+\end{teorema}
+\begin{proof}
+Per il Lemma~\ref{lem:V0}, $\Lambda_m(P)\le V_0[(\mu_\eps);\pi]$ con $\mu_\eps=|\gamma_\eps|^2$, distribuzione degli esiti della misura di $\Gamma_{m-1}$ nella base prodotto $\bigotimes_\omega\{a^{\eps_\omega}_{\omega,j}\}_j$. Per $P_{m-1}$, $\mu_\eps\in\fL^1_{m-1}$. Per $K=1$: $\mu_\eps\equiv1$ e $V_0=\Lambda_1(\pi)$.
+\end{proof}
+
+\begin{proposizione}[casi dimostrati della disuguaglianza classica]\label{prop:casi}
+Sia $(\mu_\eps)\in(\fL_{m-1})^{\cC}$ (anche senza massa piena).
+\begin{enumerate}
+\item[(a)] \emph{Misure uguali.} Se $\mu_\eps=\mu$ per ogni $\eps$, allora $V_0=\sum_j\mu(j)\Lambda_1(\pi_{\cdot,j})\le N_m(r)$.
+\item[(b)] \emph{Caso diagonale.} Se per ogni $j$ l'insieme dei siti con $0<\theta_{\omega,j_\omega}<\pi/2$ non contiene piani affini, allora $V_0=\sum_\eps\sum_j\mu_\eps(j)\tau^\eps_j\le N_m(r)$.
+\end{enumerate}
+\end{proposizione}
+\begin{proof}
+(a) \`E il calcolo del Teorema~\ref{thm:A}. (b) $M(j)$ \`e diagonale; $\tau^\eps_j=\prod_\omega t^{\eps_\omega}_\omega(j_\omega)$ con $t^b_\omega(j)=(\pi_{\omega,j})_{bb}\in[0,1]$ e $\sum_j(t^0_\omega+t^1_\omega)(j)=r_\omega$; si applicano il Lemma~\ref{lem:prod}(a) a ogni $\eps$ e poi il Lemma~\ref{lem:prod}(b).
+\end{proof}
+
+\paragraph{Forma duale.} Per $x,n\in\R^\kappa_{\ge0}$ vale $(\sum_\eps n_\eps x_\eps)^2=\min_q\sum_\eps n_\eps^2x_\eps^2/q_\eps$, minimo sulle probabilit\`a $q$ su $\kappa$. Quindi, se per ogni $j$ e ogni classe $\kappa$ si sceglie una (sotto)probabilit\`a $q_j$ su $\kappa$,
+\[
+V_0\le\sum_{\eps\in\cC}\ \sum_j\mu_\eps(j)\,c_\eps(j),\qquad c_\eps(j)=\tau^\eps_j/q_j(\eps),
+\]
+e per minimax $\sup_{\mu\in(\fL^1)^{\cC}}V_0=\min_q\sum_\eps h_{\fL^1}(c^q_\eps)$, con $h_{\fL^1}$ funzione di supporto. \emph{Dimostrare $(\mathrm{V0\text{-}LO}^1)_m$ equivale a esibire, per ogni dato di Halmos, pesi $q$ con $\sum_\eps h_{\fL^1_{m-1}}(c^q_\eps)\le N_m(r)$.} Per $K=2$ il politopo \`e molto semplice: $\fL^1_1$ \`e l'insieme delle misure $\mu\ge0$ su $\F_2^8$ le cui marginali su ogni base sono uniformi, e
+\[
+h_{\fL^1_1}(c)=\min\Big\{\tfrac1{16}\sum_j g(j):\ g\ge c,\ \ \hat g(u)=0\ \text{se}\ \supp u\ \text{contiene un piano}\Big\}.
+\]
+
+\paragraph{Maggioranti di base e media armonica.} Per ogni $S'\subseteq S_j$ indipendente,
+\[
+q^{S'}_j(\eps)=\prod_{\omega\in S_j\setminus S'}\tau_{\omega,j_\omega}(\eps_\omega)
+\]
+\`e una sottoprobabilit\`a su ogni classe (la restrizione $\cC_{S_j}\to\F_2^{S_j\setminus S'}$ \`e iniettiva perch\'e $S'$ non contiene piani; corrisponde a usare $\pi_\omega\le I$ sui siti di $S_j\setminus S'$) e d\`a $c^{S'}_\eps(j)=\prod_{\omega\in S'}\tau_{\omega,j_\omega}(\eps_\omega)$. Le misture dei $q^{S'}$ danno le \emph{medie armoniche}
+\[
+c^{\rm HM}_\eps(j)=\Big[\sum_{S'}p_j(S')\Big/\prod_{\omega\in S'}\tau_{\omega,j_\omega}(\eps_\omega)\Big]^{-1},
+\]
+tutte ammissibili. Sono esatte nei punti classici ($\theta\in\{0,\pi/2\}$) e, per il pattern $3^8$, riproducono il certificato ottimo a $\theta\equiv\pi/4$ (dove $c_\eps(j)=2^{-|j|}|\cC_{\supp j}|=\frac1{16}\#\{\eps':\eps'\wedge j=0\}$).
+
+\section{Il rilassamento senza massa piena \`e falso}\label{sec:ce}
+
+La versione di $(\mathrm{V0\text{-}LO})$ con $\mu_\eps\in\fL_{m-1}$ (solo vincoli di scatola) \`e falsa gi\`a a $K=2$. Convenzione per $K=2$: rango $1\leftrightarrow(\text{gen},0)$, rango $2\leftrightarrow(\text{gen},\text{gen})$, rango $3\leftrightarrow(I,\text{gen})$, rango $4\leftrightarrow(I,I)$ per gli indici $j=0,1$.
+
+\emph{Cubo.} Ranghi $(3,3,1,2)$ sui quattro siti di un piano e $4$ sugli altri: $N_2=20$, mentre il programma convesso (con tutti i $6561$ vincoli di scatola per ciascuna delle $16$ misure) d\`a $V_0=20.0565$ con violazione massima dei vincoli $-1.7\cdot10^{-10}$; le masse delle misure ottime sono $\approx 11.0$--$11.7<16$. File: \texttt{counterexample\_V0LO\_33124444.npz}. Imponendo $\mu_\eps(\text{tutto})=16$ il massimo torna $20.0000$.
+
+\emph{Versione ridotta a quattro siti.} Con l'identit\`a sui siti del piano complementare restano otto misure $\nu_a$ su $\{0,1\}^4$, $a\in E_4$ (parole pari), vincoli $\nu_a(\text{faccia con }t\ge1\text{ coordinate libere})\le 2^{t-1}$, $\nu_a(\text{punto})\le1$, e
+$V_0=\sum_j\sum_a\nu_a(j)\tau^a_j+\sum_{j\ \text{tutto generico}}\sum_{\{a,\bar a\}}2\sqrt{\nu_a(j)\nu_{\bar a}(j)}\prod_i\cos\theta_{i,j_i}\sin\theta_{i,j_i}$, da confrontare con $N^{(4)}_2(3,3,1,2)=5$. Con i tipi $(I,\text{gen}),(I,\text{gen}),(\text{gen},0),(\text{gen},\text{gen})$, angoli $\theta_{1,1}=0.2538\pi$, $\theta_{2,1}=0.1410\pi$, $\theta_{3,0}=0.1933\pi$, $\theta_{4,0}=0.4170\pi$, $\theta_{4,1}=0.0721\pi$ e le misure della Tabella~\ref{tab:ce} (arrotondate per difetto, quindi esattamente ammissibili) si ottiene $V_0=5.0131>5$.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{c|cccccccc}
+$a\backslash j$ & 0000 & 0001 & 0100 & 0101 & 1000 & 1001 & 1100 & 1101\\\hline
+0000 & .1027 & .8972 & .8972 & .1027 & .8972 & .1027 & .1027 & .8972\\
+0011 & .6317 & .3682 & .3682 & .6317 & .3682 & .6317 & .6317 & .3682\\
+0101 & .9999 & .0000 & .0000 & .9797 & .0000 & .9797 & .9797 & .0202\\
+0110 & .0000 & .9999 & .7813 & .0000 & .7813 & .0000 & .2186 & .7813\\
+1001 & .9255 & .0744 & .0744 & .9255 & .0744 & .9255 & .9255 & .0744\\
+1010 & .5544 & .4455 & .4455 & .5544 & .4455 & .5544 & .5544 & .4455\\
+1100 & .0000 & .9999 & .9673 & .0000 & .9673 & .0000 & .0326 & .9673\\
+1111 & .9999 & .0000 & .0000 & .8357 & .0000 & .8357 & .8357 & .1642\\
+\end{tabular}
+\caption{Controesempio ridotto: valori $\nu_a(j)$ sulle otto configurazioni con $j_3=0$ (le sole che contano; sulle altre otto si pu\`o porre $\nu_a=0$).}\label{tab:ce}
+\end{table}
+
+\noindent\emph{Morale.} Gli elementi massimali di $\fL$ possono avere massa $<K^4$; le distribuzioni quantistiche hanno sempre massa piena. Il vincolo di massa (equivalente, con le scatole, all'uniformit\`a delle marginali sulle basi) \`e indispensabile nell'induzione.
+
+\section{Evidenza numerica}\label{sec:num}
+
+Tutti i massimi su $\mu$ sono programmi convessi (coni del secondo ordine, risolutori Clarabel/SCS), alternati con salite sugli angoli.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{p{7.6cm}p{6.6cm}}
+\toprule
+Test & Esito\\\midrule
+Congettura P diretta, $d=4$ e $d=8$ (bandiere, proiettori indipendenti, versione a isometrie parziali) & nessuna violazione; massimi $=N$ (es.\ $d=8$: $332,140,57,180,34$)\\
+$\sup V_0$ su tuple quantistiche (basi $a^0,a^1$ ottimizzate), $d=4$, 25 pattern di ranghi & $=N$ a 6 cifre in tutti i casi\\
+$\sup V_0$ con 16 famiglie di basi indipendenti, $d=4$, 8 pattern & $\le N$\\
+$(\mathrm{V0\text{-}LO})$ \emph{senza} massa piena, cubo $K=2$ & falso: $20.0565>20$ per $(3,3,1,2,4,4,4,4)$\\
+$(\mathrm{V0\text{-}LO}^1)$, cubo $K=2$, pattern $(3,3,1,2,4,4,4,4)$ & $20.0000=N$\\
+$(\mathrm{V0\text{-}LO}^1)$, cubo $K=2$, pattern $3^8$, angoli fissati (strutturati e casuali) & $\le45$; uguaglianza solo a $\theta\in\{0,\pi/4,\pi/2\}$\\
+$(\mathrm{V0\text{-}LO}^1)$ ridotto al piano, $K=2$, 71 pattern di tipi casuali & nessuna violazione, $\sup=N$\\
+$(\mathrm{V0\text{-}LO}^1)$ ridotto al piano, $K=4$ ($d=8$), generazione di vincoli sulle $50625$ scatole & 4 pattern conclusi: $120/120$, $16/16$, $48/48$, $84/84$\\
+Stesso, con vincoli di no-signalling fra le 16 impostazioni, $K=2$, 40 pattern & nessuna violazione\\
+Certificato HM (pesi uniformi), $3^8$: $\theta\equiv0.05$, $0.15$, $0.3$, $0.5$, $0.65$, $\pi/4$, $1.0$, $1.3$, $1.5$ & $44.78$, $43.24$, $40.16$, $40.31$, $43.48$, $45.00$, $41.73$, $40.66$, $44.57$\\
+Certificato HM (pesi uniformi), $3^8$, 26 scelte casuali di angoli & tutte $\le45$ (peggiore $38.27$)\\
+Certificato HM (pesi uniformi), $(3,3,1,2,4,4,4,4)$ & insufficiente: $20.14>20$ ad angoli generici\\
+\bottomrule
+\end{tabular}
+\caption{Riepilogo dei test numerici di questa sessione.}
+\end{table}
+
+\noindent Limiti dell'evidenza: nel cubo a $K=2$ i ranghi $2$ sono stati provati soprattutto nel tipo $(\text{gen},\text{gen})$; $K=4$ \`e stato provato solo nel modello ridotto di piano e su pochi pattern (i risolutori sono lenti); nessun test a $K\ge4$ per il cubo completo.
+
+\section{Formule esatte}
+
+\begin{enumerate}
+\item \textbf{Sovrapposizione di proiettori prodotto.} Sia $B$ una base, $\mathcal W$ la permutazione (Clifford, trasversale: $\mathcal W=\mathcal W_1^{\otimes m}$) $\ket{x}_B\mapsto\ket{\mathrm{ext}(x)}_{B^c}$, cio\`e $x\mapsto(J-I)x$ su $(\F_2^m)^4$. Allora
+\[
+\Lambda_m(P_\omega)=\Tr\Big[\Big(\bigotimes_{\omega\in B}P_\omega\Big)\,\mathcal W^{T}\Big(\bigotimes_{\omega\in B^c}P^{T}_\omega\Big)\mathcal W\Big].
+\]
+La Congettura P dice che la sovrapposizione fra un proiettore prodotto e un proiettore prodotto ruotato da $\mathcal W$ \`e al pi\`u quella classica. (Verificata numericamente a $d=2,4$.)
+\item \textbf{Piano.} Con proiettori sui quattro siti di un piano e identit\`a sul complementare:
+\[
+\Lambda_m(P_1,\dots,P_4;I^4)=\sum_{V\in\mathsf P_m}\prod_{i=1}^4\Tr(P_iV)=d^2\,\Tr\big[(\otimes_iP_i)\,\Pi_{[[4,2,2]]^{\otimes m}}\big],
+\]
+con valore classico $d\cdot\#\{x_1\oplus x_2\oplus x_3\oplus x_4=0,\ x_i<r_i\}$. Equivalentemente
+\[
+\Lambda=d\,\Tr\big[P_4\,(P_1\star P_2\star P_3)^{T}\big],\qquad (P_1\star P_2\star P_3)[z+w,z]=\sum_{u_1\oplus u_2\oplus u_3=z}\ \prod_{i\le3}P_i[u_i+w,u_i],
+\]
+dove $\star$ coincide (a meno di convenzioni) con la convoluzione quantistica a tre ingressi di Bu--Gu--Jaffe. La disuguaglianza di piano per quattro proiettori distinti \`e quindi un enunciato di \emph{riarrangiamento} per tale convoluzione: le somme parziali di Ky Fan di $P_1\star P_2\star P_3$ sono dominate da quelle del caso classico.
+\item \textbf{Spazio delle fasi.} $\Lambda_m(P_\omega)=d^{-4}\sum_{\Phi}\pm\prod_\omega\Tr(P_\omega W_{\Phi(\omega)})$, somma sulle mappe affini $\Phi:\F_2^3\to\F_2^{2m}$: \`e un prodotto interno di Gowers $U^3$ ``simplettico'' delle funzioni caratteristiche.
+\item \textbf{Espansione a blocchi.} Con $P_\omega=\sum_{bb'}\ket b\bra{b'}\otimes P^{bb'}_\omega$: $\Lambda_m(P)=\sum_{\eps,\eps'\in\cC}\Lambda_{m-1}(P^{\eps_\omega\eps'_\omega}_\omega)=\big\|\sum_\eps\Phi_\eps\big\|^2$, con $\Phi_\eps=(\bigotimes_\omega P_\omega)(\ket{\eps}\otimes\ket{\Gamma_{m-1}})$.
+\end{enumerate}
+
+\section{Vie escluse in questa sessione}\label{sec:morte}
+
+\begin{itemize}
+\item Rilassamento a tuple LO-buone \emph{senza} massa piena: falso (\S\ref{sec:ce}).
+\item Disaccoppiamenti alla Cauchy--Schwarz sulle coppie di parole: $(\dagger)$ e $(\dagger_{\rm geo})$ superano $N$ gi\`a su tuple quantistiche a $d=4$ (es.\ $1.457>1$ per $(2,1,2,3,1,1,1,4)$; $5.457>5$ per $(2,4,1,3,2,3,1,4)$).
+\item Certificati ``mistura di split di livello $m$'' (assegnazione casuale degli indici generici ai due blocchi + riarrangiamento classico): impossibili vicino agli angoli classici per dati del tipo ``un indice generico pi\`u indici di rango due'' (ostruzione di parit\`a su un piano: serve $\eta\ge\prod\cos\theta\sin\theta$ ma la positivit\`a impone $\eta\le\min_{s\ \rm dispari}\tau(s)$).
+\item Riduzione al caso di misure uguali: ad angoli fissati il massimo su tuple indipendenti supera quello su tuple uguali (differenze fino a $0.8$ nei test), quindi non esiste una simmetrizzazione ovvia.
+\item Maggiorazione completa delle funzioni di parallelogramma (fallisce classicamente a $D=8$ per spettri non piatti); polarizzazione quantistica ``join/meet'' (discontinua, non monotona); dominazione PSD con misture di stabilizzatori; maggioranti in forma prodotto con $f^0+f^1=\rk$.
+\end{itemize}
+
+\section{Che cosa resta da fare (in ordine di promessa)}
+
+\begin{enumerate}
+\item \textbf{Dimostrare $(\mathrm{V0\text{-}LO}^1)_m$.} \`E un enunciato classico, senza fasi n\'e basi: sedici misure a marginali uniformi sulle basi, con vincoli di scatola $N_{m-1}$, e il funzionale concavo $V_0$. Il caso diagonale e il caso di misure uguali sono dimostrati (Prop.~\ref{prop:casi}); il nodo \`e l'interazione fra classi non banali ($S_j\supseteq$ piano) e misure diverse.
+\item \textbf{Caso $K=2$ ($d=4$, cio\`e $2+2$ qubit).} Qui $\fL^1_1$ \`e descritto solo da uguaglianze lineari e positivit\`a, e il duale \`e un problema di maggioranti a spettro di Fourier vincolato. Una dimostrazione (anche assistita dal calcolatore) darebbe la Congettura P per $d=4$ in modo incondizionato.
+\item \textbf{Pesi ottimi nella famiglia HM} (o una famiglia esplicita leggermente pi\`u ricca): il problema di ottimizzare i pesi $p_j(S')$ \`e convesso; per $3^8$ i pesi uniformi bastano, per $(3,3,1,2,4^4)$ no.
+\item \textbf{$K=4$ per il cubo completo} con generazione di vincoli, per controllare $(\mathrm{V0\text{-}LO}^1)_3$ oltre il modello di piano.
+\end{enumerate}
+
+\section*{Script (cartella \texttt{scripts/})}
+{\small
+\texttt{lam.py} (valutatore di $\Lambda$ e di $N$); \texttt{v0.py}, \texttt{v0b.py}, \texttt{v0c.py} ($V_0$ su tuple quantistiche a $d=4$); \texttt{v0lo.py}, \texttt{v0lo\_scan.py} (programma convesso senza massa, cubo $K=2$); \texttt{v0lo1.py}, \texttt{v0lo1g.py} (con massa piena; tipi generali); \texttt{verify\_viol.py} e \texttt{counterexample\_V0LO\_33124444.npz} (controesempio); \texttt{toy4.py}, \texttt{toy4ns.py}, \texttt{toy4cg.py}, \texttt{toy\_ce\_round.py} (modello di piano, $K=2,4$, generazione di vincoli, no-signalling); \texttt{hm.py} (certificati a media armonica); \texttt{check\_formulas.py} (verifica delle formule esatte). Richiedono \texttt{numpy}, \texttt{scipy}, \texttt{cvxpy} (Clarabel, SCS).}
+
+\end{document}

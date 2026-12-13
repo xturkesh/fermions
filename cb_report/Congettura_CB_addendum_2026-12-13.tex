@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+\theoremstyle{definition}
+\newtheorem{congettura}[teorema]{Congettura}
+\newtheorem{osservazione}[teorema]{Osservazione}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\sw}{\mathrm{swap}}
+\newcommand{\av}{{\textstyle\int}}
+
+\title{Congettura CB --- Addendum al rapporto di sessione\\[2pt]
+\large riduzione al settore antisimmetrico, bound validi per ogni $n$ e ogni spettro,\\ stato delle strade tentate}
+\author{Rapporto di sessione (Claude) --- 13 dicembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Sintesi}
+
+\textbf{La congettura non \`e chiusa.} Non ho una dimostrazione di $H\le g$ per ogni $n$ e ogni spettro.
+Questo addendum raccoglie tutto ci\`o che \`e stato ottenuto dopo il primo rapporto; lavoro solo sul
+caso generale (nessun risultato dipende dalla taglia). In breve:
+
+\begin{itemize}\itemsep1pt
+\item[(R1)] \emph{Riduzione al settore antisimmetrico} (Teoremi \ref{t:piano}, \ref{t:cubo}, Corollario \ref{c:rid}).
+La purezza stabilizzatrice si spezza esattamente in una parte ``a 4-ciclo'' e in una parte che coinvolge solo
+i Pauli antisimmetrici; la parte a 4-ciclo \`e massimizzata dallo stato classico \emph{per un motivo elementare}
+(Lemma \ref{l:4m}). Ne segue: $\mathrm{CB}\Longleftarrow(\mathrm{PLa})\wedge(\mathrm{QA})$, due enunciati sui soli
+$D(D-1)/2$ Pauli antisimmetrici.
+\item[(R2)] \emph{Bound universale} (Teorema \ref{t:univ}): per ogni $n$ e ogni spettro,
+$H(\mu)\le s^2+\bigl[2m_1(\mu^2)+4m_1(\mu)^2\bigr](1-s)$, $s=\sum\mu_i^4$. \`E \emph{esatto} ($=g$) per ogni spettro di
+rango $2$ e per lo spettro piatto di rango $3$; per spettro piatto di rango dispari d\`a $F\le 1-2/r+2/r^2$.
+\item[(R3)] \emph{Livello piano} (Corollario \ref{c:E}): $e(P)\le r^2+2\lfloor r/2\rfloor r(r-1)$ per ogni proiettore di rango $r$ in
+ogni dimensione; coincide con il valore classico $E(r)$ esattamente per $r\in\{2^k-1,2^k\}$.
+\item[(R4)] \emph{Clifford$+T$} (\S\ref{s:T}): formula chiusa per $F$ lungo una qualunque rotazione di Pauli;
+lo stato classico \`e il massimo globale lungo ogni cerchio di rotazione di Pauli locale; ostruzione precisa
+all'induzione sul numero di $T$.
+\item[(R5)] Caso ``norma operatoriale'' della forma a singola $Y$ (Proposizione \ref{p:op}).
+\item[(N)] Risultati negativi (controesempi a rilassamenti naturali), elencati in \S\ref{s:neg}: servono a non ripercorrere strade chiuse.
+\end{itemize}
+Cosa resta aperto, in forma precisa: (PLa) e (QA) (\S\ref{s:open}); per (PLa) propongo una congettura di
+maggiorazione (XMa), verificata numericamente a $n=3,4$, che renderebbe il livello piano un teorema per ogni $n$ e ogni spettro.
+
+\section{Notazioni e forma a singola $Y$}
+
+$D=2^n$; $\mathcal P$ = le $D^2$ stringhe di Pauli hermitiane; $VW=\langle V,W\rangle WV$ con $\langle V,W\rangle=\pm1$;
+$V^T=s_VV$ con $s_V=\pm1$ ($s_V=-1$ sse $V$ contiene un numero dispari di $Y$); $\fa=\{V:s_V=-1\}$, $|\fa|=D(D-1)/2$.
+Scrivo $\av f:=D^{-1}\sum_{V\in\mathcal P}f(V)$ e $\av_{\fa} f:=D^{-1}\sum_{V\in\fa}f(V)$.
+$\ket\Phi=D^{-1/2}\sum_x\ket{x,x}$, $\ket{\Phi_V}=(V\otimes 1)\ket\Phi$ (base di Bell di $\C^D\otimes\C^D$); $\Phi_V$ \`e
+simmetrico/antisimmetrico sotto scambio secondo $s_V$, quindi $\{\Phi_V\}_{V\in\fa}$ \`e una base ortonormale di $\Lambda^2(\C^D)$.
+
+\paragraph{Identit\`a standard.} (i) $D^{-1}\sum_V V\otimes V=\sw$, $D^{-1}\sum_V s_V\,V\otimes V=D\ket\Phi\bra\Phi$.
+(ii) $(V\otimes V)\ket{\Phi_W}=s_V\langle V,W\rangle\ket{\Phi_W}$, da cui
+\begin{equation}\label{Q}
+Q:=D^{-2}\sum_V V^{\otimes4}=\sum_W \Phi_W\otimes\Phi_W ,\qquad \Phi_W:=\ket{\Phi_W}\bra{\Phi_W}\ \text{sulle copie }(12)\text{ e }(34),
+\end{equation}
+proiettore di rango $D^2$ (il codice $[[4,2,2]]^{\otimes n}$). (iii) $Q$ commuta con $S_4$; il gruppo di Klein $V_4$ agisce
+banalmente sull'immagine di $Q$ (ovvio da \eqref{Q}), quindi $Q\pi_{(1234)}=Q\pi_{(13)}$; inoltre
+$\pi_{(12)}(\Phi_W\otimes\Phi_W)=s_W\,\Phi_W\otimes\Phi_W$.
+
+\paragraph{Funzionali.} Per $A$ hermitiano e $Y\ge0$ su $\C^D$:
+\[
+e(A):=\av\Tr(AV)^4=D\Tr\bigl(QA^{\otimes4}\bigr),\qquad
+G(Y):=D^{-2}\sum_{V,W}\Tr(VYWY)^4=D^2\Tr\bigl(QY^{\otimes4}QY^{\otimes4}\bigr).
+\]
+Per $\rho$ diagonale con autovalori $\lambda$ (su $\F_2^n$): $e=\sum_a(\lambda\star\lambda)(a)^2$ (energia additiva; per un proiettore
+sui primi $r$ vettori, $E(r)=3r^2-2r+24\Pi(r)$, $\Pi(r)$ = numero di piani affini in $[0,r)$). Per $Y=\mathrm{diag}(\mu)$:
+$G=g(\mu)=\sum_{a,y}(m_a\star m_a)(y)^2$, $m_a(x)=\mu_x\mu_{x\oplus a}$, cio\`e la norma di Gowers $\|\mu\|_{U^3}^8$ non normalizzata.
+In generale $G(Y)=\av_W e(YWY)$ e $F(\psi)=\|\psi\|_{U^3(\F_2^{n})}^8$: CB \`e una disuguaglianza di riarrangiamento per la norma
+$U^3$ di matrici con valori singolari assegnati.
+
+\begin{proposizione}[forma a singola $Y$]\label{p:Y}
+Sia $\Psi$ la matrice $D_A\times D_B$ di uno stato bipartito, $Y_A=(\Psi\Psi^\dagger)^{1/2}$, $Y_B=(\Psi^\dagger\Psi)^{1/2}$. Allora
+$F(\Psi)\le\sqrt{G(Y_A)\,G(Y_B)}$, e $G(Y)=F(\mathrm{vec}\,Y)$. Quindi
+\[
+\mathrm{CB}\iff G(Y)\le g(\mu)\quad\text{per ogni }D\text{ e ogni }Y\ge0\text{ con spettro }\mu .
+\]
+\end{proposizione}
+\begin{proof}
+$\Psi=Y_A^{1/2}WY_B^{1/2}$ con $W$ isometria parziale, e
+\[
+\bra\psi P\otimes P'\ket\psi=\Tr(\Psi^\dagger P\Psi P'^T)=\langle A_P,B_{P'}\rangle,\qquad
+A_P=W^\dagger Y_A^{1/2}PY_A^{1/2}W,\quad B_{P'}=Y_B^{1/2}P'^TY_B^{1/2}.
+\]
+Dunque
+\[
+\sum_{P,P'}\langle A_P,B_{P'}\rangle^4=\Bigl\langle\sum_PA_P^{\otimes4},\sum_{P'}B_{P'}^{\otimes4}\Bigr\rangle ,\qquad
+\Bigl\|\sum_PA_P^{\otimes4}\Bigr\|_2^2=\sum_{P,P'}\Tr(PY_AP'Y_A)^4 ,
+\]
+e si conclude con Cauchy--Schwarz.
+\end{proof}
+
+Per \eqref{Q}, con $\Gamma[V,W]:=D\bra{\Phi_V}Y\otimes Y\ket{\Phi_W}=\Tr(V^\dagger YWY^T)$:
+\begin{equation}\label{Bell}
+G(Y)=D^{-2}\sum_{V,W}|\Gamma[V,W]|^4,\qquad e(\rho)=\av\beta_\rho(W)^2,\quad \beta_\rho(W):=\Tr(\rho W\rho^TW)\ge0 .
+\end{equation}
+$G$ \`e la norma $\ell^4$ (alla quarta) degli elementi di matrice di $Y\otimes Y$ nella base di Bell. $\Gamma[V,W]=0$ se $s_V\ne s_W$.
+
+\begin{proposizione}[caso norma operatoriale]\label{p:op}
+Sia $T_Y[V,W]:=(\Tr(VYWY)/D)^2$, cosicch\'e $G=D^2\|T_Y\|_{HS}^2$. Allora $T_Y\ge0$ e
+$\lambda_{\max}(T_Y)\le\Tr(Y^4)/D$, con uguaglianza per $Y$ diagonale.
+\end{proposizione}
+\begin{proof}
+$T_Y$ \`e unitariamente equivalente (trasformata di Fourier sui caratteri $s_V\langle V,W\rangle$) a $D^{-2}S$,
+$S[V,W]=|\Gamma[V,W]|^2\ge0$ simmetrica. Le somme di riga di $S$ valgono $D^2\bra{\Phi_V}Y^2\otimes Y^2\ket{\Phi_V}=D\,\Tr(VY^2VY^{2T})\le D\Tr Y^4$; test di Schur.
+\end{proof}
+\noindent La maggiorazione dell'intero spettro di $T_Y$ \`e invece \emph{falsa} gi\`a classicamente per $D\ge8$
+(es.\ $\mu\propto(3,3,3,2,2,2,2,0)$ contro la disposizione $(2,3,2,3,2,0,2,3)$): CB \`e genuinamente un enunciato in norma $2$.
+
+\section{Lemma dei quattro momenti e livello piano}
+
+\begin{lemma}[quattro momenti]\label{l:4m}
+Sia $\hat A=\sum_P\alpha_PP$ hermitiano. Allora
+\[
+\av\Tr\bigl[(V\hat A)^4\bigr]=D^2\sum_{P,P'}\langle P,P'\rangle\,\alpha_P^2\alpha_{P'}^2\ \le\ \bigl(\Tr\hat A^2\bigr)^2,
+\]
+con uguaglianza sse il supporto di Pauli di $\hat A$ \`e commutativo.
+\end{lemma}
+\begin{proof}
+$\Tr(VP_1VP_2VP_3VP_4)=\langle V,P_1\rangle\langle V,P_3\rangle\Tr(P_1P_2P_3P_4)$ e $\sum_V\langle V,P_1P_3\rangle=D^2\delta_{P_1,P_3}$;
+resta $D\sum\alpha_{P_1}^2\alpha_{P_2}\alpha_{P_4}\Tr(P_1P_2P_1P_4)=D^2\sum\langle P_1,P_2\rangle\alpha_{P_1}^2\alpha_{P_2}^2$. Infine $(\Tr\hat A^2)^2=D^2\sum\alpha_P^2\alpha_{P'}^2$.
+\end{proof}
+
+\begin{teorema}[decomposizione a livello piano]\label{t:piano}
+Per ogni $\rho\ge0$ su $\C^D$:
+\[
+e(\rho)=u(\rho)+2e_a(\rho),\qquad u(\rho):=\av\Tr[(V\rho)^4]\le(\Tr\rho^2)^2,\qquad e_a(\rho):=\av_{\fa}\beta_\rho(V)^2 ,
+\]
+con $u=(\Tr\rho^2)^2$ se $\rho$ \`e diagonale. Per $\rho=\mathrm{diag}(\lambda)$: $\beta_\rho(X^aZ^b)=(\lambda\star\lambda)(a)$ e
+$e_a=\tfrac12\sum_{a\ne0}(\lambda\star\lambda)(a)^2$.
+\end{teorema}
+\begin{proof}
+$e=D\Tr[Q\rho^{\otimes4}]$ e, per (iii), $u=D\Tr[Q\rho^{\otimes4}\pi_{(1234)}]=D\Tr[Q\rho^{\otimes4}\pi_{(12)}]$. Inserendo \eqref{Q}:
+$e=\av_W\beta_\rho(W)^2=e_s+e_a$ e $u=\av_Ws_W\beta_\rho(W)^2=e_s-e_a$. La disuguaglianza \`e il Lemma \ref{l:4m} con $\hat A=\rho$.
+\end{proof}
+
+Quindi tutta la difficolt\`a del livello piano sta in $e_a$, cio\`e nei soli Pauli antisimmetrici.
+Scriviamo $\rho=B\lambda B^\dagger$ ($B$ isometria $\C^r\to\C^D$, $\lambda_1\ge\lambda_2\ge\dots$) e
+\[
+K_V:=B^\dagger V\bar B\quad(r\times r),\qquad \beta_\rho(V)=\sum_{i,j}\lambda_i\lambda_j|K_V[i,j]|^2 .
+\]
+Per $V\in\fa$, $K_V$ \`e una \emph{contrazione antisimmetrica}: i suoi valori singolari non nulli sono a coppie
+(``degenerazione di Kramers'': $\Theta_V=V\circ\mathrm{conj}$ \`e antiunitario con $\Theta_V^2=-1$, e
+$\beta_P(V)=\Tr(P\,\Theta_VP\Theta_V^{-1})$ misura la sovrapposizione di un sottospazio con il suo ``time-reversed'').
+
+\begin{teorema}[bound di Kramers]\label{t:kr}
+Sia $m_1(\lambda):=\lambda_1\lambda_2+\lambda_3\lambda_4+\cdots$. Per ogni $V\in\fa$: $\beta_\rho(V)\le2m_1(\lambda)$; inoltre
+$\av_\fa\beta_\rho=e_2(\lambda)=\tfrac12[(\Tr\rho)^2-\Tr\rho^2]$. Quindi
+\[
+e(\rho)\ \le\ (\Tr\rho^2)^2+4\,m_1(\lambda)\,e_2(\lambda).
+\]
+\end{teorema}
+\begin{proof}
+Sia $\Delta_k=\lambda_k-\lambda_{k+1}\ge0$, $\Pi_k$ il proiettore sulle prime $k$ coordinate. Allora
+$\beta_\rho(V)=\sum_{k,l}\Delta_k\Delta_l\|\Pi_kK_V\Pi_l\|_2^2$. Si ha $\|\Pi_kK_V\Pi_l\|_2^2\le\min(k,l)$ e, per $k=l$,
+$\|\Pi_kK_V\Pi_k\|_2^2\le2\lfloor k/2\rfloor$ (contrazione antisimmetrica $k\times k$). D'altra parte
+$2m_1(\lambda)=\sum_{k,l}\Delta_k\Delta_l\,[\min(\lceil k/2\rceil,\lfloor l/2\rfloor)+\min(\lceil l/2\rceil,\lfloor k/2\rfloor)]$,
+e la parentesi vale $\min(k,l)$ se $k\ne l$ e $2\lfloor k/2\rfloor$ se $k=l$. Per la media: da (i),
+$D^{-1}\sum_V|\bra aV\ket{\bar b}|^2=1$ e $D^{-1}\sum_Vs_V|\bra aV\ket{\bar b}|^2=|\langle a|b\rangle|^2$, quindi
+$D^{-1}\sum_{V\in\fa}|K_V[i,j]|^2=(1-\delta_{ij})/2$.
+\end{proof}
+
+\begin{corollario}\label{c:E}
+Per ogni proiettore $P$ di rango $r$ su $\C^{2^n}$, ogni $n$:
+$e(P)\le r^2+2\lfloor r/2\rfloor\,r(r-1)$, cio\`e $e\le r^3$ ($r$ pari) e $e\le r^3-r^2+r$ ($r$ dispari).
+Il bound coincide con $E(r)$ esattamente per $r\in\{2^k-1,2^k\}$: per questi ranghi la disuguaglianza piana
+$e(P)\le E(r)$ \`e un teorema per ogni $n$. Per stati di rango $2$ (spettro qualunque) e per lo spettro piatto di
+rango $3$ il Teorema \ref{t:kr} d\`a esattamente il valore classico.
+\end{corollario}
+
+\begin{osservazione}[forme equivalenti]\label{o:eq}
+Siano $\kappa_j(V)$ i valori singolari (ciascuno doppio) di $K_V$, $V\in\fa$, per un proiettore di rango $r$, e
+$b_V:=\sum_j\kappa_j(V)^2\in[0,\lfloor r/2\rfloor]$ (``numero di coppie di Kramers''). Allora $\av_\fa b_V=r(r-1)/4$,
+$e_a=4\av_\fa b_V^2$, e con $u=\av p_4$, $t=\av p_1p_3$, $\varepsilon_4=\av e_4(B^\dagger WB)$ (notazioni delle sessioni precedenti):
+$u-t=4\av_\fa\sum_j\kappa_j^4$, $\varepsilon_4=\tfrac83\av_\fa e_2(\kappa_V^2)$ (formula pfaffiana), $e=3u-2t+6\varepsilon_4=u+2e_a$.
+La disuguaglianza piana per il rango $r$ segue da
+\begin{equation}\label{PLaflat}
+\av_\fa\, b_V(b_V-1)\ \le\ 3\,\Pi(r)\qquad\text{(classicamente: uguaglianza; ogni piano affine ha 3 direzioni).}
+\end{equation}
+\end{osservazione}
+
+\section{Livello cubo: riduzione al settore antisimmetrico}
+
+\begin{teorema}\label{t:cubo}
+Sia $Y\ge0$, $\rho:=Y^2$, e
+\[
+G_s:=D^{-2}\!\!\sum_{s_V=s_W=1}\!\!|\Gamma[V,W]|^4,\qquad G_a:=D^{-2}\!\!\sum_{V,W\in\fa}\!\!|\Gamma[V,W]|^4,\qquad
+U:=D^{-2}\sum_{V,W}\Tr\bigl[(VYWY)^4\bigr].
+\]
+Allora $G=G_s+G_a$, $U=G_s-G_a$ e $U\le e(\rho)$, con uguaglianza se $Y$ \`e diagonale. Dunque
+\begin{equation}\label{main}
+G(Y)\ \le\ e(Y^2)+2\,G_a(Y),\qquad\text{con uguaglianza per $Y$ diagonale: } g(\mu)=e(\mathrm{diag}\,\mu^2)+2G_a(\mathrm{diag}\,\mu).
+\end{equation}
+\end{teorema}
+\begin{proof}
+$G=G_s+G_a$ \`e \eqref{Bell}. $U=D^2\Tr[QY^{\otimes4}QY^{\otimes4}\pi_{(1234)}]=D^2\Tr[QY^{\otimes4}QY^{\otimes4}\pi_{(12)}]$ per (iii);
+inserendo \eqref{Q} due volte, $U=D^{-2}\sum_{V,W}s_V|\Gamma[V,W]|^4=G_s-G_a$. Per $W$ fissato, il Lemma \ref{l:4m} con $\hat A=YWY$ d\`a
+$\av_V\Tr[(VYWY)^4]\le\Tr(\rho W\rho W)^2$, e $\av_W\Tr(\rho W\rho W)^2=e(\rho)$ (Parseval: $\Tr(\rho W\rho W)=D\sum_P\langle W,P\rangle\rho_P^2$).
+Se $Y$ \`e diagonale, $YX^aZ^bY=X^a\cdot(\text{diagonale})$ ha supporto di Pauli commutativo.
+\end{proof}
+
+\begin{corollario}[riduzione]\label{c:rid}
+$\mathrm{CB}$ segue da:
+\begin{itemize}\itemsep0pt
+\item[(PLa)] $e_a(\rho)\le\tfrac12\sum_{a\ne0}(\lambda^\downarrow\!\star\lambda^\downarrow)(a)^2$ per ogni stato $\rho$ con spettro $\lambda$, ogni $D$;
+\item[(QA)] $G_a(Y)\le G_a(\mathrm{diag}\,\mu^\downarrow)=\tfrac12\bigl[g(\mu)-e(\mathrm{diag}\,(\mu^2)^\downarrow)\bigr]$ per ogni $Y\ge0$ con spettro $\mu$, ogni $D$.
+\end{itemize}
+\emph{(PLa) implica la ``CB a livello piano''} $e(\rho)\le e(\mathrm{diag}\,\lambda^\downarrow)$ per ogni spettro (Teorema \ref{t:piano}).
+\end{corollario}
+
+Entrambi gli enunciati riguardano una sola matrice: $\cG:=(\Gamma[V,W])_{V,W\in\fa}$, cio\`e $D\cdot\Lambda^2Y$ scritta nella base di
+Bell antisimmetrica (autovalori $D\mu_i\mu_j$, $i<j$). (QA) \`e la norma $\ell^4$ dei suoi elementi; (PLa), per $\rho=Y^2$, \`e la norma
+$\ell^4$ delle norme $\ell^2$ delle righe, perch\'e $\beta_\rho(V)=D^{-1}\sum_W|\cG[V,W]|^2$. Inoltre
+$G_a=\av_{V\in\fa}e(YVY^T)$: \`e il funzionale piano delle ``derivate'' antisimmetriche $YVY^T$.
+
+\section{Bound universale}
+
+\begin{teorema}\label{t:univ}
+Per ogni $D$ e ogni $Y\ge0$ con spettro $\mu$ ($\sum\mu_i^2=1$): $G_a(Y)\le4\,m_1(\mu)^2\,e_2(\mu^2)$. Quindi, per ogni $n$ e ogni spettro,
+\[
+H(\mu)\ \le\ B(\mu):=s^2+\bigl[2m_1(\mu^2)+4m_1(\mu)^2\bigr](1-s),\qquad s=\sum_i\mu_i^4 .
+\]
+\end{teorema}
+\begin{proof}
+Con $Y=B\mu B^\dagger$: $\Gamma[V,W]=\Tr(K_V^\dagger\mu K_W\mu)$, quindi per Cauchy--Schwarz e per l'argomento del Teorema \ref{t:kr}
+(con pesi $\mu$) $|\Gamma[V,W]|^2\le k_Vk_W\le4m_1(\mu)^2$, $k_V=\sum\mu_i\mu_j|K_V[i,j]|^2$. Inoltre
+$D^{-2}\sum_{V,W\in\fa}|\Gamma[V,W]|^2=\|\Lambda^2Y\|_2^2=e_2(\mu^2)=(1-s)/2$. Si conclude con \eqref{main} e il Teorema \ref{t:kr}.
+\end{proof}
+
+\noindent\textbf{Casi di uguaglianza $B=g$} (quindi $H=g$ dimostrato per ogni $n$): ogni spettro di rango $2$
+($B=g=1-4q+16q^2$, $q=\mu_1^2\mu_2^2$); spettro piatto di rango $3$ ($5/9$) e $2^k$. Per spettro piatto di rango dispari $r$:
+$F\le1-2/r+2/r^2$. Confronto per spettri piatti (terza riga: miglior bound delle note, $\min\{1,\tfrac{149}{100}g,g+\tfrac16\}$):
+
+\begin{center}\small
+\begin{tabular}{c|ccccccccc}
+$r$ & 3 & 5 & 7 & 9 & 11 & 13 & 15 & 17 & 31\\\hline
+$g$ & .5556 & .5008 & .6152 & .6415 & .4435 & .5034 & .7760 & .7874 & .8812\\
+$B$ & \textbf{.5556} & .6800 & \textbf{.7551} & \textbf{.8025} & .8347 & .8580 & \textbf{.8756} & \textbf{.8893} & \textbf{.9376}\\
+note & .7222 & .6675 & .7818 & .8082 & .6101 & .6700 & .9427 & .9540 & 1
+\end{tabular}
+\end{center}
+\noindent Onestamente: per spettri generici di rango $\ge8$ $B$ \`e quasi sempre peggiore del bound delle note
+(campionamento casuale: migliore nel $25\%$ dei casi a rango $8$, nel $4\%$ a rango $16$). Il suo valore \`e che \`e esatto nei casi
+sopra, con una dimostrazione di poche righe uniforme in $n$, e che isola dove si perde: nella stima di $G_a$.
+
+\section{Il settore antisimmetrico: struttura e congetture}\label{s:open}
+
+\paragraph{Struttura.} (a) Il gruppo di Clifford permuta gli antiunitari $\{\Theta_V\}$ (a meno di fasi): $C\Theta_VC^{-1}=(CVC^T)\circ\mathrm{conj}$ e $CC^T$ \`e un Pauli.
+L'azione indotta su $\fa$ \`e quella di $Sp(2n,2)$ sulle forme quadratiche ellittiche, che \`e \emph{doppiamente transitiva}: le coppie
+$(V,W)\in\fa^2$, $V\ne W$, formano un'unica orbita. (b) Per ogni base stabilizzatrice e ogni traslazione $a\ne0$:
+$\sum_{b:\,a\cdot b=1}\beta_P(X^aZ^b)=D\sum_{\{t,t\oplus a\}}\det P[\{t,t\oplus a\}]$ (minori principali $2\times2$ lungo l'accoppiamento perfetto $M_a$).
+(c) Per $V\in\fa$ la matrice $(|K_V[i,j]|^2)$ sta nel politopo degli accoppiamenti; classicamente \`e l'accoppiamento $M_a$ e la famiglia
+$\{M_a\}$ \`e la 1-fattorizzazione affine di $K_D$. \emph{Il rilassamento combinatorio non basta}: per $D=16$, $r=5$ esistono famiglie
+astratte di accoppiamenti con $\sum_M m_M^2=20>16$ (per $D=8$ ogni 1-fattorizzazione d\`a al pi\`u $16$): serve la struttura di gruppo dei Pauli.
+
+\begin{congettura}[XMa: maggiorazione antisimmetrica]\label{XMa}
+Siano $A\le B$ proiettori di ranghi $k\le k'$ su $\C^D$. Il profilo $V\mapsto\Tr(AV\bar BV)$, $V\in\fa$, \`e debolmente maggiorato dal profilo
+classico $a\mapsto c_{kk'}(a)=\#\{i<k:\ i\oplus a<k'\}$, $a\ne0$, ogni valore con molteplicit\`a $D/2$.
+\end{congettura}
+\noindent(XMa) $\Rightarrow$ (PLa) per ogni spettro: per strati, $\beta_\rho=\sum_{k,l}\Delta_k\Delta_l\tau_{kl}$ con
+$\tau_{kl}(V)=\Tr(P_kV\bar P_lV)$ su una bandiera, e i profili classici $c_{kk'}$ sono tutti ordinati concordemente
+(non crescenti in $a$; verificato per $k,k'\le32$), quindi
+\[
+\av_\fa\tau_{kl}\,\tau_{k'l'}\ \le\ \tfrac12\sum_{a\ne0}c_{kl}(a)\,c_{k'l'}(a).
+\]
+Evidenza numerica (massimizzazione L-BFGS di $\sum_V\varphi(\tau_V)$,
+$\varphi(x)=x^2,x^3$ e cerniere lisce): a $n=3$ per $(k,k')\in\{(2,3),(3,5),(3,6),(5,5),(5,6),(6,6)\}$ e a $n=4$ per
+$\{(3,5),(5,5),(5,7),(6,6),(7,9)\}$ ogni massimo trovato coincide con il valore classico (rapporti $1.000000$). Lo stesso vale per la
+versione non trasposta (profilo $\Tr(AVBV)$ su tutti i Pauli). Per $r\in\{2^k-1,2^k\}$ e $k=k'=r$ (XMa) \`e il Teorema \ref{t:kr}.
+
+\paragraph{(QA).} \`E la parte genuinamente ``di cubo''. Il Teorema \ref{t:univ} usa solo $\max|\cG|$ e $\|\cG\|_2$; per chiudere serve
+controllare la distribuzione dei moduli di $\cG$ (classicamente: blocchi indicizzati da $a\ne0$, di taglia $D/2$, circolanti su $\F_2^{n-1}$).
+Numericamente ciascun settore di Schur--Weyl di $G$ (e quindi $G_a$) \`e separatamente massimo nel punto classico ordinato.
+
+\section{Rotazioni di Pauli e Clifford$+T$}\label{s:T}
+
+\begin{proposizione}\label{p:rot}
+Per ogni stato puro $\psi$ di $N$ qubit, ogni Pauli $P$ e $\theta\in\mathbb R$:
+\[
+F(e^{-i\theta P}\psi)=F_c+2^{-N}\sum_{\{V,V'\}}\Bigl[\tfrac34|z|^4+\tfrac14\mathrm{Re}\bigl(e^{-8i\theta}z^4\bigr)\Bigr],\qquad z=\langle V\rangle+i\langle V'\rangle,
+\]
+dove $F_c$ \`e il contributo dei Pauli che commutano con $P$ e la somma \`e sulle coppie $\{V,V'=-iVP\}$ che anticommutano con $P$.
+Quindi $F$ lungo ogni rotazione di Pauli \`e una sinusoide pura di frequenza $8$.
+\end{proposizione}
+\begin{proof}
+$\langle V\rangle_\theta=\cos2\theta\langle V\rangle+\sin2\theta\langle V'\rangle$, $\langle V'\rangle_\theta=\cos2\theta\langle V'\rangle-\sin2\theta\langle V\rangle$: $z\mapsto e^{-2i\theta}z$, e $x^4+y^4=\tfrac34|z|^4+\tfrac14\mathrm{Re}\,z^4$.
+\end{proof}
+
+\begin{corollario}\label{c:rot}
+Per lo stato classico $\psi_\mu=\sum_x\mu_x\ket{x,x}$ (qualunque disposizione di $\mu$) e ogni Pauli locale $P$:
+$F(e^{-i\theta P}\psi_\mu)=F_c+F_{ac}\,\frac{3+\cos8\theta}{4}\le F(\psi_\mu)$. Lo stato classico \`e dunque il massimo globale lungo ogni cerchio
+di rotazione di Pauli locale, e una rotazione di tipo $T$ ($\theta=\pi/8$) dimezza esattamente la parte anticommutante.
+\end{corollario}
+\begin{proof}
+I Pauli con valore d'aspettazione non nullo sono $X^aZ^b\otimes X^aZ^{b'}$ con $a\cdot(b+b')=0$. Se $P=X^cZ^d\otimes1$ con $c\ne0$, $V'$ ha parti $X$
+diverse sui due lati; se $c=0$, $V'$ ha $a\cdot(b+b'+d)=1$. In ogni coppia al pi\`u uno tra $\langle V\rangle,\langle V'\rangle$ \`e non nullo, quindi $z^4\ge0$.
+\end{proof}
+
+\begin{osservazione}[sulla via Clifford$+T$]
+Ogni unitario Clifford$+T$ si scrive $C\prod_je^{-i\frac\pi8P_j}$; $H(\mu)$ \`e quindi il sup su successioni di rotazioni $\pi/8$ locali applicate a
+$\psi_\mu$. (1) \emph{Non esiste un potenziale monotono nel numero di $T$ diverso da $H$ stesso}: poich\'e $(e^{-i\frac\pi8P})^8=-1$, una quantit\`a
+non crescente sotto ogni rotazione $\pi/8$ \`e invariante sotto di esse; con l'invarianza Clifford e la continuit\`a \`e invariante sotto tutti gli
+unitari locali. Un'induzione sul $T$-count deve quindi controllare una quantit\`a non monotona (dopo il primo strato, che per il Corollario \ref{c:rot}
+diminuisce sempre $F$, il passo successivo pu\`o aumentarla). (2) La monotonia delle entropie stabilizzatrici sotto protocolli stabilizzatori
+(Leone--Bittel) d\`a solo $g(\mu)(3/4)^t\le F\le g(\mu)(4/3)^t$ per circuiti con $t$ porte $T$. (3) Il twist diagonale bilatero
+$Y\mapsto D_\theta YD_\theta^\dagger$ su un qubit d\`a $G=\|\Phi_{\rm rest}+e^{4i\theta}\Phi_E+e^{-4i\theta}\Phi_O\|^2$ (solo la parola ``cat'' del
+codice $[[4,2,2]]$ prende fase): $G(TYT^\dagger)+G(Y)=2\|\Phi_{\rm rest}\|^2+2\|\Phi_E+\Phi_O\|^2$, senza segno definito per la differenza.
+Non ho trovato una struttura dei circuiti Clifford$+T$ che eviti (1).
+\end{osservazione}
+
+\section{Strade chiuse (risultati negativi) e altri risultati parziali}\label{s:neg}
+
+\begin{enumerate}\itemsep1pt
+\item \textbf{Maggiorazione spettrale di $T_Y$}: falsa (sopra). \textbf{Maggiorazione dello spettro di Pauli}: falsa gi\`a classicamente,
+mentre la disposizione ordinata resta ottima per ogni indice $\alpha$ provato: nessun vantaggio trovato dagli altri indici di R\'enyi
+(per $\alpha=2$ c'\`e in pi\`u la struttura \eqref{Q}, che per $\alpha=3$ si perde: $Q_6$ non \`e somma di proiettori di Bell).
+\item \textbf{Rilassamento nello spazio delle fasi} (PS): falso gi\`a a $D=4$. \textbf{Rilassamento LP ``tensori stocastici totalmente simmetrici''}:
+non stretto ($D=8$: $27$ contro $E(3)=21$; $95$ contro $E(5)=89$). \textbf{Disaccoppiamento delle basi mutuamente imparziali}: falso ($r=3$: $25.5>21$).
+\textbf{Rilassamento ``dimension-free'' di grado 4} (vincoli di positivit\`a, traccia parziale, localizzazione, riallineamento): stretto
+a $r=3$, non pu\`o certificare il livello piano a $r=5$.
+\item \textbf{Riduzione a blocchi (G1)} rispetto al qubit di codice (che con $P_{m-1}$ e il riarrangiamento classico darebbe $P_m$, cio\`e CB):
+dimostrata per rango uno e, con un arrotondamento a soglia, per $\mathrm{GHZ}_n$; \emph{falsa per ancilla arbitraria} (controesempio numerico
+certificato con il codice piano, ranghi $(3,3,3,3)$); sopravvive solo la versione (G1$^\circ$) con marginali massimamente misti, senza dimostrazione.
+\item \textbf{Via $149/100\to1$}: le note stesse registrano un'ostruzione (soglie $(75,75,105,\dots,105)$) per cui i test usati saturano $149/100$;
+i trucchi di potenza tensoriale non la rimuovono.
+\item \textbf{Positivit\`a}: $\Lambda(A_1,\dots,A_4)=D\Tr[Q\,A_1\otimes\cdots\otimes A_4]\ge0$ per $A_i\ge0$, quindi $e(A+B)\ge e(A-B)$; per $P=P_0+P_1$ con ranghi
+$2^k\ge s$: $\tfrac12[e(P)+e(P_0-P_1)]\le E(2^k+s)$ se la disuguaglianza piana vale al rango $s$; i termini dispari residui non hanno segno utile
+(la media di Haar sugli spezzamenti va nel verso sbagliato).
+\end{enumerate}
+
+\section{Verifiche numeriche}
+Script in \texttt{scripts/addendum/}: \texttt{chain.py}, \texttt{gen\_chain.py} (identit\`a e disuguaglianze dei Teoremi \ref{t:piano}--\ref{t:univ},
+spettri piatti e generici), \texttt{sanity\_add.py} (Teoremi \ref{t:kr}, \ref{t:univ}, Proposizioni \ref{p:op}, \ref{p:rot}, Corollario \ref{c:rot},
+monotonia dei profili classici), \texttt{bound\_cmp.py} (tabella), \texttt{xm.py}, \texttt{xma.py} (congetture di maggiorazione),
+\texttt{tss.py} (rilassamento LP). Tutti i controlli sono passati; nessuna violazione di CB, (PLa), (QA), (XMa) \`e stata trovata.
+
+\section*{Fonti}
+{\small
+Stato della congettura e lavori collegati consultati in sessione:
+\href{https://arxiv.org/abs/2608.02745}{arXiv:2608.02745} (caso $1\times N$),
+\href{https://arxiv.org/abs/2607.10714}{arXiv:2607.10714} (stazionariet\`a),
+\href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106},
+\href{https://arxiv.org/abs/2502.06393}{arXiv:2502.06393},
+\href{https://arxiv.org/abs/2403.07056}{arXiv:2403.07056};
+convoluzione quantistica di Bu--Gu--Jaffe:
+\href{https://arxiv.org/abs/2302.07841}{arXiv:2302.07841},
+\href{https://arxiv.org/abs/2306.09292}{arXiv:2306.09292},
+\href{https://arxiv.org/abs/2302.08423}{arXiv:2302.08423},
+\href{https://arxiv.org/abs/2401.14385}{arXiv:2401.14385}.
+Monotonia delle entropie stabilizzatrici (Leone--Bittel): citata a memoria, non ricontrollata in rete in questa sessione.}
+
+\end{document}
