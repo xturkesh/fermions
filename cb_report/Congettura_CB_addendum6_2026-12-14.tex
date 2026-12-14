@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm]{geometry}
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}[theorem]{Proposizione}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollario}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Osservazione}
+\newtheorem{conj}[theorem]{Congettura}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\E}{\mathbb E}
+\title{Congettura CB --- sesto addendum\\[2pt]\large Oltre il rango otto: che cosa manca, due strumenti nuovi, un programma a soglie}
+\date{14 dicembre 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Stato.} La congettura \emph{non} \`e chiusa. Questo addendum (i) dice con precisione perch\'e la
+prova per tre qubit sul lato piccolo (Teorema <<eight>> dell'altra sessione) non si estende termine a termine,
+(ii) dimostra una disuguaglianza nuova valida per ogni $n$ e ogni spettro (concavit\`a di Lieb sulle facce del cubo)
+con il suo limite intrinseco, (iii) riformula a valori interi le soglie aperte del quaderno e ne dimostra i primi casi.
+Notazione degli addenda precedenti: $D=2^m$, $G(Y)=D^{-2}\sum_{W,W'}\Tr(YWYW')^4=\langle C|Y^{\otimes 8}|C\rangle$ per $Y\ge0$
+(sugli slot dispari $Y$ \`e trasposta), $g(\mu)=G(\operatorname{diag}\mu^{\downarrow})$, $\Phi$ la forma multilineare del cubo,
+$\tau_x(\mu)$ la somma sui cubi per $x$ dei prodotti sugli altri sette vertici.
+
+\section{Dove si ferma la prova a rango otto}
+Nella prova per $L=8$ ogni Pauli antisimmetrico $T$ produce $Y_T=ATA^{\!\top}$ con quattro valori singolari appaiati, e la
+stima di piano $E(a)=\sum a^4+6\sum a^2a^2+24\prod a$ \`e una funzione \emph{simmetrica} dei quattro valori: su $\FF^2$ tutte le
+disposizioni sono equivalenti. Per $L\ge16$ questo cessa di valere gi\`a sullo stato CB: la lista
+$x\mapsto\mu_x\mu_{x\oplus u}$ sul quoziente $\FF^{m}/\langle u\rangle$ (dimensione $\ge3$) non \`e ordinata per molti $u$,
+mentre la stima di piano per $T$ fissato vede solo la lista ordinata. Dunque $\sum_T(\text{stima di piano})>g(\mu)$ per spettri
+generici: serve un ingrediente che leghi fra loro i diversi $T$. Inoltre il passo finale a otto punti \`e una disuguaglianza
+di \emph{disegno} (sistemi di Steiner frazionari), e da sedici punti in poi i soli assiomi di disegno non bastano
+(lo scambio di classi laterali trovato nell'altra sessione ne \`e un controesempio non fisico). Conclusione: per $L\ge16$ la prova
+deve usare la legge di gruppo dei Pauli, cio\`e somme su sottogruppi e loro insiemi di livello, non solo marginali a quattro indici.
+
+Due fatti gi\`a nel quaderno fissano la gerarchia: (a) sviluppando $G(Y^{t})$ per $t\to0$ i primi tre ordini sono invarianti
+spettrali e il quarto contiene, oltre a invarianti spettrali, il solo termine $14\,D\,t^4\,\mathcal P(\log Y)$ con $\mathcal P(h)=D^{-1}\sum_W\Tr(hW)^4$, quindi \emph{CB per ogni spettro implica il confronto
+di piano per ogni spettro}; (b) il confronto di piano segue dalla maggiorizzazione dei profili
+$\lambda_W(A,B)=\Tr(AWBW^\dagger)$ di coppie di proiettori, che equivale alle soglie
+$(S)$: $\ d^{-1}\sum_W(\lambda_W-r+h_k)_+\le h_k^2$, $h_k=\operatorname{dist}(r,k\mathbb Z)$, dimostrate solo per $h_k\le1$.
+Il primo passo obbligato \`e quindi $(S)$ con $h_k\ge2$.
+
+\section{Concavit\`a di Lieb sulle facce del cubo}
+Sia $F\subset\{0,1\}^3$ un piano affine (supporto di una parola di peso quattro di $RM(1,3)$) e $F'$ il complementare.
+\begin{theorem}[Lieb--Jensen sulle facce]\label{t:LJ}
+Siano $Y_\omega\ge0$ ($\omega\in\{0,1\}^3$) su $m$ qubit, $p_\omega\ge1$ con $\sum_{\omega\in F}1/p_\omega\le1$ e
+$\sum_{\omega\in F'}1/p_\omega\le1$, e $\cN,\cN'$ due canali di Pauli qualsiasi (misture di coniugazioni di Pauli). Allora
+\[
+\Phi\bigl((Y_\omega)_\omega\bigr)\ \le\ \Phi\Bigl(\bigl(\cN(Y_\omega^{p_\omega})\bigr)^{1/p_\omega}\ (\omega\in F),\
+\bigl(\cN'(Y_\omega^{p_\omega})\bigr)^{1/p_\omega}\ (\omega\in F')\Bigr).
+\]
+In particolare $G(Y)\le G\bigl((\cN(Y^4))^{1/4}\bigr)$ per ogni $Y\ge0$ e ogni canale di Pauli $\cN$.
+\end{theorem}
+\begin{proof}
+Fissato un operatore $R\ge0$ sugli slot di $F'$, la mappa $(Z_\omega)_{\omega\in F}\mapsto\langle C|\bigotimes_{\omega\in F}Z_\omega^{1/p_\omega}\otimes R|C\rangle$
+\`e congiuntamente concava: $\bigotimes Z_\omega^{q_\omega}$ \`e congiuntamente concava in senso operatoriale per $q_\omega\ge0$,
+$\sum q_\omega\le1$ (Lieb, Ando; le trasposte sono lineari), e la contrazione con $|C\rangle\langle C|$ e $R$ \`e un funzionale lineare
+positivo. Per $W=X^uZ^v$ si ha $W^{\otimes F}|C\rangle=|C\rangle$: la traslazione di una faccia per $u$ manda cubi in cubi perch\'e
+$\mathbf 1_F$ \`e una parola del codice, e i quattro vertici di un piano hanno somma nulla. Quindi il funzionale \`e invariante per
+la coniugazione simultanea $Z_\omega\mapsto WZ_\omega W^\dagger$ ($\omega\in F$), e la disuguaglianza di Jensen sulla mistura $\cN$ d\`a
+il passo sulla faccia $F$. Il risultato \`e ancora un prodotto di operatori positivi; si ripete su $F'$.
+\end{proof}
+\begin{corollary}\label{c:LJ}
+(i) \emph{Pinzatura.} Per ogni sottogruppo $\mathfrak S$ di Pauli, con $\cD_{\mathfrak S}$ la media sulle coniugazioni:
+$G(Y)\le G\bigl((\cD_{\mathfrak S}Y^4)^{1/4}\bigr)$, con uguaglianza se $Y$ commuta con $\mathfrak S$.\\
+(ii) \emph{Rimozione di un qubit.} $G_m(Y)\le 4\,G_{m-1}\bigl((\Tr_1Y^4)^{1/4}\bigr)$.\\
+(iii) \emph{Teorema del nucleo magico in forma robusta.} Se $\mathfrak S$ \`e un gruppo stabilizzatore con $m-\ell$ generatori e
+vale $P(\ell)$ (incondizionato per $\ell\le2$), allora per ogni $Y\ge0$
+\[
+G(Y)\le g\Bigl(\operatorname{spec}^{\downarrow}\bigl(\cD_{\mathfrak S}(Y^4)\bigr)^{1/4}\Bigr).
+\]
+Per uno stato bipartito, con $Y^4=\rho_X^2$ sui due lati: $F(\psi)\le\bigl[g(\nu_A)g(\nu_B)\bigr]^{1/2}$,
+$\nu_X=\operatorname{spec}^{\downarrow}(\cD_{\mathfrak S_X}\rho_X^2)^{1/4}$, per ogni scelta di gruppi di corango $\le2$;
+se le ridotte commutano con i gruppi si ritrova il Teorema 1 del quarto addendum.\\
+(iv) \emph{Proiettori.} Per otto proiettori qualsiasi e ogni base stabilizer $\{|x\rangle\}$:
+$\Phi(P_\omega)\le\sum_{c}\prod_\omega\langle c(\omega)|P_\omega|c(\omega)\rangle^{1/4}$, somma sui cubi $c$.
+\end{corollary}
+\begin{proof}
+(i) \`e il teorema con $p_\omega=4$; se $Y$ commuta con $\mathfrak S$ non cambia nulla. (ii): $\cN$ uniforme sui quattro Pauli del primo
+qubit d\`a $\tfrac12\mathbf 1_2\otimes\Tr_1Y^4$, $G$ \`e moltiplicativa sui prodotti tensori e $G_1(2^{-1/4}\mathbf 1_2)=4$.
+(iii): l'operatore pinzato commuta con $\mathfrak S$; si applica il Teorema 1 del quarto addendum nella forma a un registro.
+(iv): $P^{1/4}=P$ e pinzatura completa nella base.
+\end{proof}
+\begin{proposition}[limite del metodo]\label{p:nogo}
+Sia $\mu$ a rango pieno, $D\ge8$, e $Y_\theta=e^{i\theta H}\operatorname{diag}(\mu)e^{-i\theta H}$. Per il maggiorante
+$\mathfrak B$ del Teorema \ref{t:LJ} con pinzatura nella base computazionale ed esponenti $p_\omega$ ammessi,
+\[
+\mathfrak B(Y_\theta)=g(\mu)+\theta^2\sum_{x<y}|H_{xy}|^2\sum_\omega\frac1{p_\omega}
+\bigl(\mu_x^{p_\omega}-\mu_y^{p_\omega}\bigr)\bigl(\tau_y\mu_y^{1-p_\omega}-\tau_x\mu_x^{1-p_\omega}\bigr)+O(\theta^3).
+\]
+Il termine di uno slot con $p_\omega=1$ \`e $\le0$ (co-monotonia di $\tau$ e $\mu$), ma su ogni faccia al pi\`u uno slot pu\`o avere $p_\omega=1$;
+ogni slot con $p_\omega>1$ d\`a un termine positivo quando $\tau_y/\tau_x>(\mu_y/\mu_x)^{p_\omega-1}$, e per $\mu_y\to0$ con
+$\tau_y\not\to0$ (cubi con sette vertici sul supporto e l'ottavo in $y$) il coefficiente diverge a $+\infty$. Nessun maggiorante ottenuto dalla
+concavit\`a in variabili potenza \`e dunque tangente alla CB al secondo ordine: il metodo d\`a stime vere ma non pu\`o chiudere la congettura.
+\end{proposition}
+\begin{proof}
+$\operatorname{diag}(Y_\theta^{p})_x=\mu_x^p+\theta^2\sum_y|H_{xy}|^2(\mu_y^p-\mu_x^p)+O(\theta^3)$; la derivata del valore classico
+rispetto all'entrata $x$ di uno slot \`e $\tau_x$, e $(\cdot)^{1/p}$ contribuisce $\mu_x^{1-p}/p$. Simmetrizzando in $x,y$ si ottiene la formula.
+\end{proof}
+
+\section{Le soglie come statistica di conteggio}
+Siano $A,B$ proiettori di ranghi $a,b$ su $\mathbb C^d$, $d=2^m$, $B^W=WBW^\dagger$, e $x_1,\dots,x_a\in[0,1]$ gli autovalori di
+$AB^WA$ su $V_A$, cos\`i che $\lambda_W=\sum_ix_i$. Sia $e_A$ il vettore unitario di $\wedge^aV_A$ (determinante di Slater) e
+$N_{B}=d\Gamma(B)$ il numero di particelle in $V_B$ sullo spazio a $a$ fermioni $\wedge^a\mathbb C^d$.
+La legge di $N_{B^W}$ nello stato $e_A$ \`e Poisson--binomiale di parametri $x_i$:
+$\langle e_A|z^{N_{B^W}}|e_A\rangle=\det\bigl(1+(z-1)AB^WA|_{V_A}\bigr)$. La indichiamo con $N_W$; $\E N_W=\lambda_W$.
+\begin{lemma}\label{l:count}
+Per ogni $\varphi$ convessa: $\varphi(\lambda_W)\le\E\,\varphi(N_W)$, con uguaglianza se $A,B$ sono diagonali nella stessa base
+stabilizer (allora $N_W=|S\cap(T+u)|$ \`e deterministico). Inoltre
+$\sum_W\E\,\varphi(N_W)=\langle e_A|\sum_W W^{\otimes a}\varphi(N_B)W^{\dagger\otimes a}|e_A\rangle$, e per $a$ dispari
+\[
+\sum_W\E\,\varphi(N_W)=d\,\Tr\bigl[\varrho_A\,\Tr_1\varphi(N_B)\bigr],
+\]
+dove $\wedge^a\mathbb C^d\cong\mathbb C^d\otimes\mathbb M$ \`e la decomposizione di Stone--von Neumann della rappresentazione
+$W\mapsto W^{\otimes a}$ e $\varrho_A=\Tr_1|e_A\rangle\langle e_A|$.
+\end{lemma}
+\begin{proof}
+Jensen; statistica di conteggio dei fermioni liberi; per $a$ dispari $W^{\otimes a}$ ha lo stesso cociclo di $W$, quindi \`e
+$W\otimes\mathbf 1_{\mathbb M}$ e la media sui Pauli del primo fattore \`e $d\,\mathbf 1\otimes\Tr_1$.
+\end{proof}
+\begin{conj}[soglie a conteggio]\label{cj:FS}
+Con $n_u=|[0,a)\cap([0,b)\oplus u)|$: per ogni $t=0,1,\dots,\min(a,b)-1$,
+$\ \sum_W\E\,(N_W-t)_+\le d\sum_u(n_u-t)_+$.
+\end{conj}
+Per il Lemma \ref{l:count} la Congettura \ref{cj:FS} implica la maggiorizzazione $\lambda^{\downarrow}\prec_w n^{\times d}$, quindi le
+soglie $(S)$ e, con i risultati del quaderno, il confronto di piano. \`E una famiglia di disuguaglianze fra numeri interi di
+particelle, esatta sul caso classico a ogni soglia. La soglia $t=0$ \`e un'identit\`a. La soglia pi\`u bassa non banale, scritta
+per il supporto, \`e l'analogo quantistico del teorema di Hopf--Stiefel--Yuzvinsky sugli insiemi somma:
+$\sum_W\bigl[1-\det(1-AB^WA|_{V_A})\bigr]\ge d\,\#\{u:n_u\ge1\}$.
+\begin{proposition}\label{p:casi}
+La Congettura \ref{cj:FS} vale: (i) per $a\le2$ e ogni $b$; (ii) alla soglia massima $t=r-1$ per $a=b=r$ dispari.
+\end{proposition}
+\begin{proof}
+(ii) $\varphi(N_B)=|e_B\rangle\langle e_B|$ e $d\,\Tr[\varrho_A\varrho_B]\le d$. (i) Per $a=1$ \`e la completezza dei Pauli. Per $a=2$,
+$t=1$: $\E(N_W-1)_+=\langle e_A|W^{\otimes2}(B\otimes B)W^{\dagger\otimes2}|e_A\rangle$; la media su $W$ proietta sulla diagonale di Bell,
+$\sum_W(\cdot)=d^2\sum_z|\langle\beta_z|e_A\rangle|^2\langle\beta_z|B\otimes B|\beta_z\rangle$. Contano solo gli $z$ antisimmetrici, per i quali
+$\langle\beta_z|B\otimes B|\beta_z\rangle=\|B\sigma_zB^{\!\top}\|_2^2/d\le2\lfloor b/2\rfloor/d$ perch\'e $B\sigma_zB^{\!\top}$ \`e una matrice
+antisimmetrica di contrazione con valori singolari appaiati. Si ottiene $2d\lfloor b/2\rfloor=d\,\#\{u:n_u=2\}$.
+\end{proof}
+\begin{proposition}[dal secondo momento binomiale al piano]\label{p:bin}
+Per due proiettori, $\sum_W\lambda_W^2\le\sum_W\E N_W^2=d\,ab+2\sum_We_2(x_W)$ e
+$\sum_We_2(x_W)=\sum_{z\ \mathrm{antisimm.}}\|A\sigma_zA^{\!\top}\|_2^2\,\|B\sigma_zB^{\!\top}\|_2^2$. Quindi il confronto di piano per la coppia
+$(A,B)$ segue dalla sola disuguaglianza $\sum_We_2(x_W)\le d\sum_u\binom{n_u}{2}$, cio\`e da una correlazione fra i due profili
+antisimmetrici $z\mapsto\|A\sigma_zA^{\!\top}\|_2^2$ (gli stessi valori singolari appaiati della prova a rango otto).
+\end{proposition}
+\begin{proof}
+$(\E N)^2\le\E N^2=\E N+2\E\binom N2$, $\E\binom{N_W}{2}=e_2(x_W)=\Tr[\Pi_{\wedge^2A}W^{\otimes2}\Pi_{\wedge^2B}W^{\dagger\otimes2}]$, e la media
+di Bell come sopra.
+\end{proof}
+
+\section{Strategia proposta}
+\begin{enumerate}
+\item \textbf{Soglie $(S)$ con $h_k\ge2$ nella forma a conteggio.} Uno dei primi casi aperti \`e $r=6$ in $d=16$, soglia $t=4$:
+$\sum_W\E(N_W-4)_+=\sum_W\bigl[e_5(x_W)-4e_6(x_W)\bigr]\le4d$, con uguaglianza sul prefisso. I due termini sono medie di Pauli di
+proiettori su $\wedge^5V$ e $\wedge^6V$: per il quinto si usa la formula di Stone--von Neumann del Lemma \ref{l:count}, per il sesto la
+decomposizione in caratteri. Questo \`e il calcolo che estende il determinante singolo ($h_k=1$) e l'argomento dei valori singolari
+appaiati ($a=2$).
+\item \textbf{Piano per ogni spettro}, dalle soglie per tutte le coppie di prefissi (riduzione gi\`a nel quaderno).
+\item \textbf{Cubo.} Lo stesso schema un livello sopra: per ogni $W$ la forma di piano di $YWY$ va confrontata non con la lista ordinata
+dei suoi valori singolari ma con la statistica di conteggio congiunta in $(W,W')$; a rango otto questo si riduce alle funzioni
+simmetriche e alla disuguaglianza di disegno, da sedici in poi richiede le soglie del punto 1 per coppie di sottospazi \emph{traslati}.
+\end{enumerate}
+Nessuno dei punti \`e dimostrato in generale. I risultati nuovi e completi di questo addendum sono il Teorema \ref{t:LJ}, il
+Corollario \ref{c:LJ}, le Proposizioni \ref{p:nogo}, \ref{p:casi}, \ref{p:bin} e il Lemma \ref{l:count}.
+\end{document}
