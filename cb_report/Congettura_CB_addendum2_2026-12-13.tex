@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+\theoremstyle{definition}
+\newtheorem{congettura}[teorema]{Congettura}
+\newtheorem{osservazione}[teorema]{Osservazione}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\ff}{\mathfrak f_2}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\av}{{\textstyle\int}}
+\newcommand{\Alt}{\mathrm{Alt}}
+
+\title{Congettura CB --- Secondo addendum\\[2pt]
+\large livello piano: riduzione a un problema di Hartree--Fock sui piani affini,\\
+lemma di quartetto, canale XOR, ranghi dimostrati per ogni $n$}
+\author{Rapporto di sessione (Claude) --- 13 dicembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Sintesi}
+
+\textbf{La congettura non \`e chiusa.} Non ho una dimostrazione di $H\le g$ per ogni $n$ e ogni spettro.
+Questo secondo addendum contiene solo risultati che valgono \emph{per ogni $n$} (nessuna enumerazione di taglie piccole);
+le notazioni sono quelle del primo addendum ($D=2^n$, $Q$, $e$, $u$, $e_a$, $\fa$, $K_V$, $E(r)$, $\Pi(r)$).
+
+\begin{itemize}\itemsep1pt
+\item[(S1)] \emph{Riduzione del livello piano} (Teorema \ref{t:rid}): per ogni $\rho\ge0$ con spettro $\lambda$,
+$e(\rho)\le(\Tr\rho^2)^2+4e_2(\lambda^2)+24\,\ff(\rho)$, con uguaglianza per $\rho$ diagonale, dove
+$\ff(\rho)=\sum_H\bra{\Omega_H}\Lambda^4\rho\ket{\Omega_H}$ conta i \emph{piani affini} ``visti'' da $\rho$.
+Tutta la CB a livello piano equivale quindi a $\ff(\rho)\le\Pi(\lambda^\downarrow)$; per i proiettori:
+\begin{equation}\label{c}\tag{c}
+\ff(P)\ \le\ \Pi(r)\qquad\text{per ogni proiettore di rango $r$ su $\C^{2^n}$, ogni $n$.}
+\end{equation}
+\`E un problema di tipo Hartree--Fock: massimizzare sui determinanti di Slater a $r$ particelle il valor medio
+dell'operatore a quattro corpi $\hat\cQ=\sum_H\hat O_H^\dagger\hat O_H$.
+\item[(S2)] \emph{Ranghi per cui \eqref{c} \`e un teorema per ogni $n$}: $r\le4$, $r\in\{2^k-1,2^k\}$ e, per l'identit\`a
+particella--buca (Proposizione \ref{p:ph}), $D-r\in\{2^k-1,2^k\}$ e $D-r\le4$. A $D=8$ sono tutti i ranghi;
+a $D=16$ restano solo $r\in\{5,6,10,11\}$.
+\item[(S3)] \emph{Canale XOR} (\S\ref{s:xor}): ``tre punti determinano il quarto'' diventa un'isometria; ne seguono
+$q(T)\le1$ per ogni sottospazio di dimensione $4$, $4\ff(S)\le\binom r3$, e il \emph{bound operatoriale a quattro particelle}
+(Teorema \ref{t:N4}): ogni stato del codice antisimmetrico ha al pi\`u peso $d/D$ su $\Lambda^4E$, $\dim E=d$.
+\item[(S4)] \emph{Lemma di quartetto} (Teorema \ref{t:K2}): per ogni direzione $H$ e ogni $S$ di dimensione $r$,
+$\|\Omega_H|_S\|^2=\sum_{\pi,\pi'\parallel H}\det P[\pi,\pi']\le\lfloor r/4\rfloor$ (esatto), dimostrato per induzione sui laterali
+con la decomposizione di Halmos: \`e il primo caso in cui le coerenze della decomposizione vengono controllate
+\emph{con la parte intera}, cio\`e senza perdere rispetto al valore classico.
+\item[(S5)] \emph{Congettura operatoriale} (OP) (\S\ref{s:op}): un rafforzamento di \eqref{c} a stati non di Slater con
+al pi\`u tre buche, verificato numericamente; darebbe i ranghi $5$ e $6$ (quindi tutto $D=16$) per ogni $n$.
+\item[(N)] Risultati negativi nuovi (\S\ref{s:neg2}).
+\end{itemize}
+Resta aperto: \eqref{c} per $r$ generico (primi casi $r=5,6$), la versione con spettro $(\mathrm c_\lambda)$, e tutto il livello cubo (QA).
+
+\section{Il funzionale dei piani e la riduzione del livello piano}
+
+Sia $\cH$ l'insieme dei sottospazi $H\subset\F_2^n$ di dimensione $2$ ($|\cH|=(D-1)(D-2)/6$); un \emph{piano} \`e un laterale
+$\pi=x+H$ ($\pi\parallel H$). Per un insieme ordinato $I=\{x_1<\dots<x_4\}$ scrivo $e_I=e_{x_1}\wedge\dots\wedge e_{x_4}\in\Lambda^4\C^D$
+(base ortonormale) e
+\[
+\Omega_H:=\sum_{\pi\parallel H}e_\pi\in\Lambda^4\C^D,\qquad \|\Omega_H\|^2=D/4,\qquad \cQ:=\sum_{H\in\cH}\ket{\Omega_H}\bra{\Omega_H}.
+\]
+Gli $\Omega_H$ sono a supporti disgiunti. Con l'ordine binario la traslazione $x\mapsto x+t$ agisce su ogni piano ordinato
+come una permutazione pari (\`e una traslazione di $\F_2^2$ sulle posizioni), quindi $\frac1D\sum_t(X^t)^{\otimes4}$ applicato a
+$e_\pi$ d\`a $\frac4D\Omega_H$: il \emph{codice antisimmetrico} $\mathrm{Ran}\,Q\cap\Lambda^4\C^D$ \`e generato dagli $\Omega_H$ e
+\begin{equation}\label{Qalt}
+Q_{\rm alt}:=Q\,\Alt=\tfrac4D\,\cQ .
+\end{equation}
+Definisco, per $\rho\ge0$ con autovettori $u_i$ e autovalori $\lambda_i$,
+\begin{equation}\label{f2def}
+\ff(\rho):=\Tr\bigl(\cQ\,\Lambda^4\rho\bigr)=\sum_H\sum_{\pi,\pi'\parallel H}\det\rho[\pi,\pi']
+=\sum_{|I|=4}\lambda^I\,q(u_I),\qquad q(u_I):=\sum_H|\Omega_H(u_{i_1},\dots,u_{i_4})|^2 ,
+\end{equation}
+dove $\Omega_H(v_1,..,v_4)=\sum_{\pi\parallel H}\det[v_1,..,v_4]_\pi$ \`e la $4$-forma associata. Per un proiettore su $S$:
+$\ff(P)=\sum_H\|\Omega_H|_S\|^2$. Per $\rho=\mathrm{diag}(\lambda)$: $\ff=\Pi(\lambda):=\sum_{\pi}\prod_{x\in\pi}\lambda_x$; per il proiettore
+sui primi $r$ vettori, $\ff=\Pi(r)$.
+
+\begin{teorema}[riduzione del livello piano]\label{t:rid}
+Per ogni $\rho\ge0$ su $\C^D$ con spettro $\lambda$, con $u,t$ come nel primo addendum
+($u=\av\Tr[(V\rho)^4]$, $t=\av\Tr[(V\rho)^3]\Tr[V\rho]$):
+\[
+e(\rho)=3u-2t+24\,\ff(\rho),\qquad u\le(\Tr\rho^2)^2,\qquad u-t\le2e_2(\lambda^2),
+\]
+quindi
+\begin{equation}\label{rid}
+e(\rho)\ \le\ (\Tr\rho^2)^2+4e_2(\lambda^2)+24\,\ff(\rho),
+\end{equation}
+con uguaglianza se $\rho$ \`e diagonale. Di conseguenza la CB a livello piano per lo spettro $\lambda$ segue da
+\[
+(\mathrm c_\lambda)\qquad \ff(\rho)\le\Pi(\lambda^\downarrow),
+\]
+e per gli spettri piatti da \eqref{c}.
+\end{teorema}
+\begin{proof}
+$S_4$ agisce su $\mathrm{Ran}\,Q$ attraverso $S_3=S_4/V_4$ (primo addendum, (iii)). Il proiettore sul carattere segno \`e
+$\frac16\sum_{g\in S_3}\mathrm{sgn}(g)g$ e $D\Tr[Q\rho^{\otimes4}\pi]$ vale $e$, $u$, $t$ per $\pi$ identit\`a, trasposizione, $3$-ciclo:
+$D\Tr[Q_{\rm alt}\rho^{\otimes4}]=\frac16(e-3u+2t)$. Per \eqref{Qalt} il primo membro \`e $4\ff(\rho)$. La disuguaglianza
+$u\le(\Tr\rho^2)^2$ \`e il lemma dei quattro momenti. Per $u-t$: con $e_a=\frac12(e-u)$ si ha $u-t=e_a-12\ff$. Sia
+$\rho=B\lambda B^\dagger$, $K_V=B^\dagger V\bar B$ e $A_V=\lambda^{1/2}K_V\lambda^{1/2}$ (antisimmetrica per $V\in\fa$, valori
+singolari $\sigma_j$ ciascuno doppio). Allora $\beta_\rho(V)=2\sum_j\sigma_j^2$, $e_a=4\av_\fa(\sum_j\sigma_j^2)^2$ e, per la formula
+pfaffiana (Proposizione \ref{p:form}(b)), $12\ff=8\av_\fa e_2(\sigma^2)$; quindi
+$u-t=4\av_\fa\sum_j\sigma_j^4=2\av_\fa\Tr[(A_VA_V^\dagger)^2]$. Posto $Z=K_V\lambda K_V^\dagger\ge0$:
+$\Tr[(A_VA_V^\dagger)^2]=\Tr[Z\lambda Z\lambda]\le\Tr[Z^2\lambda^2]\le\Tr[K_V\lambda^2K_V^\dagger\lambda^2]$
+(la prima perch\'e $\|[Z,\lambda]\|_2^2\ge0$, la seconda perch\'e $K_V^\dagger K_V\le1$). Infine
+$\av_\fa|K_V[i,j]|^2=(1-\delta_{ij})/2$ d\`a $\av_\fa\Tr[K_V\lambda^2K_V^\dagger\lambda^2]=e_2(\lambda^2)$.
+Per $\rho$ diagonale: $e=\sum_a(\lambda\star\lambda)(a)^2=(\sum\lambda^2)^2+4e_2(\lambda^2)+24\Pi(\lambda)$, perch\'e ogni piano ha tre
+direzioni e in ciascuna due coppie.
+\end{proof}
+
+\begin{proposizione}[forme equivalenti di $\ff$]\label{p:form}
+Per ogni $\rho=B\lambda B^\dagger\ge0$:
+\begin{itemize}\itemsep1pt
+\item[(a)] $\ff(\rho)=\frac1{4D}\sum_{V\in\mathcal P}e_4(\rho V)$ ($e_4$ = quarta funzione simmetrica elementare degli autovalori);
+\item[(b)] (formula pfaffiana) $\ff(\rho)=\frac{2}{3D}\sum_{V\in\fa}e_2(\sigma_V^2)$, dove $\sigma_j(V)$ sono i valori singolari
+(contati una volta per coppia) di $A_V=\lambda^{1/2}B^\dagger V\bar B\lambda^{1/2}$; per un proiettore
+$\ff(P)=\frac23\av_\fa\,\mathbb E\binom{B_V}{2}$ con $B_V$ somma di Bernoulli indipendenti di parametri $\kappa_j(V)^2$
+(``numero di coppie di Kramers''), e \eqref{c} equivale a $\av_\fa\mathbb E[B_V(B_V-1)]\le3\Pi(r)$;
+\item[(c)] (basi mutuamente imparziali) se $\mathcal L$ \`e un insieme completo di $D+1$ basi stabilizzatrici mutuamente imparziali e
+$\Pi_L^{(4)}$ \`e il proiettore su $\mathrm{span}\{e^L_\pi:\pi\text{ piano}\}$ nella base $L$, allora su $\Lambda^4\C^D$
+\[
+\sum_{L\in\mathcal L}\Pi_L^{(4)}=1+4\cQ=1+D\,Q_{\rm alt},
+\]
+cio\`e $4\ff(P)+\binom r4=\sum_L\mathbb E_{L}[\Pi(A)]$, dove $A$ \`e il campione del processo determinantale di nucleo $P$ nella base $L$
+e $\Pi(A)$ il numero di piani contenuti in $A$. In particolare $\Pi^{(4)}_L=Q_{\rm alt}+\tilde\Pi_L$ con $\tilde\Pi_L$ proiettori
+\emph{mutuamente ortogonali}: $\Lambda^4\C^D=\mathrm{Ran}\,Q_{\rm alt}\oplus\bigoplus_L\mathrm{Ran}\,\tilde\Pi_L$.
+\end{itemize}
+\end{proposizione}
+\begin{proof}
+(a) $Q_{\rm alt}=D^{-2}\sum_V\Alt\,V^{\otimes4}$ e $\Tr[\Alt\,(V\rho)^{\otimes4}]=e_4(V\rho)$. (b) $Q=\sum_W\Phi_W\otimes\Phi_W$ e
+$\Alt(\Phi_W\otimes\Phi_W)=0$ se $s_W=+1$; per $W\in\fa$ l'antisimmetrizzato di $\Phi_W\otimes\Phi_W$ \`e proporzionale a
+$\omega_W\wedge\omega_W$, $\omega_W$ la $2$-forma di matrice $W$, e $(\omega_W\wedge\omega_W)(v_1,..,v_4)=2\,\mathrm{Pf}[v_i^TWv_j]$;
+$\sum_{|I|=4}|\mathrm{Pf}A_V[I]|^2=e_2(\sigma_V^2)$. La costante si fissa sul piano coordinato $\{0,1,2,3\}$ ($\ff=1$, e $3D/2$ Pauli
+con $\sigma=(1,1)$). (c) Se $G_L$ \`e il gruppo dei $D$ Pauli diagonali nella base $L$, $\Lambda^4V\,e^L_I=\chi_V(I)e^L_I$ e
+$D^{-1}\sum_{V\in G_L}\chi_V(I)=[\,I\text{ piano}\,]$; sommando sulle $D+1$ classi di uno spread ogni $V\ne1$ compare una volta e
+l'identit\`a $D+1$ volte, quindi $\sum_L\Pi^{(4)}_L=1+D^{-1}\sum_{V}\Lambda^4V=1+DQ_{\rm alt}$. Poich\'e $Q_{\rm alt}$ \`e un
+proiettore e la somma ha autovalore $D+1$ su $\mathrm{Ran}\,Q_{\rm alt}$, ogni $\Pi^{(4)}_L$ lo contiene.
+\end{proof}
+
+\begin{proposizione}[identit\`a particella--buca]\label{p:ph}
+Per ogni proiettore $P$ di rango $r$ su $\C^D$: $\ \ff(P)-\ff(1-P)=\Pi(r)-\Pi(D-r)$.
+Quindi \eqref{c} al rango $r$ equivale a \eqref{c} al rango $D-r$ (a $D$ fissato).
+\end{proposizione}
+\begin{proof}
+Sia $V\neq1$ un Pauli e, rispetto a $S\oplus S^\perp$, $V=\bigl(\begin{smallmatrix}A&\ast\\ \ast&C\end{smallmatrix}\bigr)$. Poich\'e
+$(1+xV)^{-1}=(1-xV)/(1-x^2)$ e $\det(1+xV)=(1-x^2)^{D/2}$, l'identit\`a di Jacobi sui minori complementari d\`a
+$\det(1+xA)=(1-x^2)^{\,r-D/2}\det(1-xC)$. Il coefficiente di $x^4$: $e_4(A)=e_4(C)-m\,e_2(C)+\binom m2$, $m=r-D/2$.
+Inoltre $\sum_{V}e_2(C_V)=\frac12\sum_V[\Tr(P^\perp V)^2-\Tr(P^\perp VP^\perp V)]=-D\binom{D-r}2$. Con la Proposizione \ref{p:form}(a),
+$\ff(P)-\ff(1-P)$ dipende solo da $(r,D)$; la si valuta sul proiettore coordinato su $[0,r)$, il cui complemento $[r,D)$ \`e
+immagine affine di $[0,D-r)$.
+\end{proof}
+
+\begin{corollario}[ranghi dimostrati]\label{c:ranghi}
+\eqref{c} vale, per ogni $n$: (i) per $r\le3$ (banale) e $r=4$; (ii) per $r\in\{2^k-1,2^k\}$; (iii) per
+$D-r\in\{2^k-1,2^k\}$ e $D-r\le 4$. In generale vale il bound
+\begin{equation}\label{Kr}
+\ff(P)\ \le\ \frac{r(r-1)}{12}\Bigl(\Bigl\lfloor\frac r2\Bigr\rfloor-1\Bigr),
+\end{equation}
+che coincide con $\Pi(r)$ esattamente per $r\in\{2^k-1,2^k\}$. A $D=8$ \eqref{c} \`e dimostrata per ogni $r$; a $D=16$ per ogni
+$r\notin\{5,6,10,11\}$.
+\end{corollario}
+\begin{proof}
+Per $V\in\fa$ siano $\kappa_1,\dots,\kappa_m\in[0,1]$, $m=\lfloor r/2\rfloor$, i valori singolari di $K_V$ e $b_V=\sum\kappa_j^2\le m$.
+Per Maclaurin $e_2(\kappa^2)\le\frac{m-1}{2m}b_V^2\le\frac{m-1}2b_V$, e $\sum_{V\in\fa}b_V=\frac D2\binom r2$; la formula
+pfaffiana d\`a \eqref{Kr}. Per $r=2^k$: $\Pi(r)=r(r-1)(r-2)/24$; per $r=2^k-1$: $\Pi(r)=r(r-1)(r-3)/24$. (iii) \`e la Proposizione \ref{p:ph}.
+\end{proof}
+
+\section{Il canale XOR}\label{s:xor}
+
+Classicamente tre punti $x,y,z$ di $\F_2^n$ stanno in un unico piano, il cui quarto punto \`e $x+y+z$. La mappa
+\[
+\{x,y,z\}\ \longmapsto\ \bigl(w,H\bigr)=\bigl(x+y+z,\ \{0,x+y,x+z,y+z\}\bigr)
+\]
+\`e una \emph{biiezione} tra i sottoinsiemi di tre elementi e $\F_2^n\times\cH$ (l'inversa \`e $(w,H)\mapsto(w+H)\setminus\{w\}$;
+infatti $D\cdot|\cH|=\binom D3$). Indico con $\tau_H(w)=(w+H)\setminus\{w\}$ e fisso il segno di $e_{\tau_H(w)}$ in modo che
+$e_w\wedge e_{\tau_H(w)}=e_{w+H}$. Dunque
+\begin{equation}\label{U}
+U:\ \C^D\otimes\C^{\cH}\to\Lambda^3\C^D,\quad \ket w\otimes\ket H\mapsto e_{\tau_H(w)}\qquad\text{\`e unitario,}
+\end{equation}
+e gli operatori $\Xi_H:=(1\otimes\bra H)U^\dagger:\Lambda^3\C^D\to\C^D$ soddisfano $\sum_H\Xi_H^\dagger\Xi_H=1$:
+$\mathcal R(X)=\sum_H\Xi_HX\Xi_H^\dagger$ \`e un canale quantistico (``canale XOR'') da tre fermioni a una particella. Per costruzione
+\begin{equation}\label{OmXi}
+\Omega_H(v,\phi)=\langle\bar v,\Xi_H\phi\rangle\qquad(v\in\C^D,\ \phi\in\Lambda^3\C^D),
+\end{equation}
+perch\'e l'unico piano parallelo a $H$ che contiene $w$ \`e $w+H$.
+
+\begin{proposizione}\label{p:xor}
+(a) Per ogni sottospazio $T$ di dimensione $4$: $q(T)\le1$. Pi\`u precisamente, se $T=T_3\oplus\C v$ allora
+$q(T)=\bra{\bar v}R_{T_3}\ket{\bar v}$ con $R_{T_3}=\mathcal R(\ket{T_3}\bra{T_3})$ matrice densit\`a; se $v\perp v'$ sono ortogonali a
+$T_3$, $q(T_3\oplus v)+q(T_3\oplus v')\le1$ (``due piani con tre punti in comune coincidono'').
+
+(b) Per ogni $S$ di dimensione $r$: $4\ff(S)=\Tr\bigl[\bar P_S\,\mathcal R(\Lambda^3P_S)\bigr]\le\binom r3$, con uguaglianza
+sse il campo medio $\mathcal R(\Lambda^3P_S)$ \`e supportato in $\bar S$. \eqref{c} equivale alla disuguaglianza ``isoperimetrica''
+$\Tr[(1-\bar P_S)\mathcal R(\Lambda^3P_S)]\ge\binom r3-4\Pi(r)$.
+
+(c) Per ogni $T_2$ di dimensione $2$ l'operatore $\mathcal A_{T_2}:=\iota_{T_2}\cQ\,\iota_{T_2}^\dagger$ su $\Lambda^2\C^D$
+(``coppie parallele a $T_2$'': $\bra\beta\mathcal A_{T_2}\ket\beta=\bra{T_2\wedge\beta}\cQ\ket{T_2\wedge\beta}$) soddisfa $0\le\mathcal A_{T_2}\le1$.
+\end{proposizione}
+\begin{proof}
+(a) Per \eqref{OmXi}, $q(T_3\oplus v)=\sum_H|\langle\bar v,\Xi_HT_3\rangle|^2=\bra{\bar v}R_{T_3}\ket{\bar v}$ e $\Tr R_{T_3}=1$.
+(b) $\ff(S)=\sum_{|I|=4}q(u_I)$ e ogni $I$ si scrive in quattro modi come terna pi\`u un vettore. (c) Se $T_2=\mathrm{span}(t_1,t_2)$,
+$\bra\beta\mathcal A_{T_2}\ket\beta=\sum_H|\langle\bar t_1,\Xi_H(t_2\wedge\beta)\rangle|^2\le\|t_2\wedge\beta\|^2\le\|\beta\|^2$.
+\end{proof}
+
+\begin{teorema}[bound operatoriale a quattro particelle]\label{t:N4}
+Sia $E\subset\C^D$ un sottospazio di dimensione $d$. Per ogni $\psi\in\Lambda^4E$ (non necessariamente decomponibile):
+\[
+\bra\psi\cQ\ket\psi=\sum_H|\langle\Omega_H,\psi\rangle|^2\ \le\ \frac d4\,\|\psi\|^2 .
+\]
+Equivalentemente: per ogni vettore unitario $\Omega$ del codice antisimmetrico $\mathrm{Ran}\,Q_{\rm alt}$, $\|\Lambda^4P_E\,\Omega\|^2\le d/D$.
+\end{teorema}
+\begin{proof}
+Sia $v_1,\dots,v_d$ una base ortonormale di $E$ e $\iota_v$ l'aggiunto di $v\wedge\cdot$. Allora $\psi=\frac14\sum_{j\le d}v_j\wedge\iota_{v_j}\psi$
+e $\sum_j\|\iota_{v_j}\psi\|^2=4\|\psi\|^2$. Per \eqref{OmXi}, $\langle\Omega_H,\psi\rangle=\frac14\sum_{j\le d}\langle\bar v_j,\Xi_H\iota_{v_j}\psi\rangle$;
+per Cauchy--Schwarz sui $d$ addendi e per $\sum_H\Xi_H^\dagger\Xi_H=1$:
+\[
+\sum_H|\langle\Omega_H,\psi\rangle|^2\le\frac d{16}\sum_{j}\sum_H\|\Xi_H\iota_{v_j}\psi\|^2=\frac d{16}\sum_j\|\iota_{v_j}\psi\|^2=\frac d4\|\psi\|^2 .
+\]
+La seconda forma segue da $\cQ=\frac D4Q_{\rm alt}$.
+\end{proof}
+\noindent Per $d=4$ \`e $q\le1$; per $d\equiv0\pmod 4$ \`e esatto ($E$ generato da $d/4$ piani paralleli). Numericamente
+(\texttt{opnorm.py}) vale anche con la parte intera, $\lambda_{\max}(\cQ|_{\Lambda^4E})\le\lfloor d/4\rfloor$ ($d=6,7,8$ a $n=4$): per uno
+stato decomponibile del codice ($\Omega=\Omega_H$) \`e il Teorema \ref{t:K2}; per sovrapposizioni generiche la parte intera resta congetturale.
+
+\section{Lemma di quartetto}
+
+Sia $\mathcal K=\C^4\otimes\C^N=\bigoplus_{y=1}^N\C^4_y$ e $\Omega=\sum_y\mathrm{vol}_y$, dove $\mathrm{vol}_y(v_1,..,v_4)=\det[(v_j)_y]$ \`e la
+forma volume del sito $y$. Per un sottospazio $S$ con proiettore $P=(P_{yy'})$ (blocchi $4\times4$), per Cauchy--Binet
+\[
+\mathfrak D(S):=\|\Omega|_S\|^2=\sum_{y,y'}\det P_{yy'} .
+\]
+\begin{teorema}[lemma di quartetto]\label{t:K2}
+Per ogni $N$ e ogni sottospazio $S\subset\C^4\otimes\C^N$ di dimensione $r$: $\ \mathfrak D(S)\le\lfloor r/4\rfloor$.
+Di conseguenza, per ogni $n$, ogni $H\in\cH$ e ogni $S\subset\C^{2^n}$ di dimensione $r$:
+\[
+\|\Omega_H|_S\|^2=\sum_{\pi,\pi'\parallel H}\det P_S[\pi,\pi']\ \le\ \Bigl\lfloor\frac r4\Bigr\rfloor
+\]
+(classicamente: i laterali di $H$ contenuti in un insieme di $r$ punti sono al pi\`u $\lfloor r/4\rfloor$).
+\end{teorema}
+\begin{proof}
+Induzione su $N$; per $N=1$ \`e ovvio. Sia $\mathcal K=E_1\oplus E'$ con $E_1=\C^4_1$, $\Omega=\mathrm{vol}_1+\Omega'$.
+Per la decomposizione di Halmos di $S$ rispetto a $E_1$ esiste una base ortonormale di $S$ della forma
+\[
+a_1,\dots,a_{k_1}\in E_1;\qquad t_1,\dots,t_{d_0}\in E';\qquad g_k=c_ke_k+s_kf_k\ \ (k=1,\dots,g),
+\]
+con $c_k,s_k\in(0,1)$, $c_k^2+s_k^2=1$, $\{a_i,e_k\}$ ortonormali in $E_1$ (quindi $k_1+g\le4$), $\{t_j,f_k\}$ ortonormali in $E'$;
+$r=k_1+g+d_0$. Poich\'e $\mathrm{vol}_1$ vede solo le componenti in $E_1$ e $\Omega'$ solo quelle in $E'$:
+$\mathrm{vol}_1$ \`e non nulla solo sul quartetto $I_*=(a_1..a_{k_1},g_1..g_g)$ quando $k_1+g=4$, dove vale $C\varepsilon$,
+$C:=\prod_kc_k$, $|\varepsilon|=1$; e $\Omega'(g_L,t_J)=\prod_{k\in L}s_k\,\Omega'(f_L,t_J)$. Posto
+\begin{gather*}
+y_L:=\sum_{J\subset[d_0],\,|J|=4-|L|}|\Omega'(f_L,t_J)|^2\ \ge0,\qquad Y_K:=\sum_{L\subset K}y_L=\mathfrak D'\bigl(\mathrm{span}(t_\bullet,f_K)\bigr),\\
+w_K:=\prod_{k\in K}s_k^2\prod_{k\notin K}c_k^2
+\end{gather*}
+($\sum_Kw_K=1$) si ottiene, con $\Sigma:=\prod_ks_k$ e $\omega:=\Omega'(f_1,..,f_4)$,
+\begin{equation}\label{Phi}
+\mathfrak D(S)=\sum_{K\subset[g]}w_KY_K+[k_1+g=4]\,C^2+[k_1=0,\,g=4]\,2C\Sigma\,\mathrm{Re}(\bar\varepsilon\omega),
+\end{equation}
+e per ipotesi induttiva $Y_K\le\lfloor(d_0+|K|)/4\rfloor$, $|\omega|^2=y_{[4]}\le1$.
+
+\emph{Caso $k_1+g<4$}: $\mathfrak D(S)\le\max_KY_K\le\lfloor(d_0+g)/4\rfloor\le\lfloor r/4\rfloor$.
+
+\emph{Caso $k_1+g=4$, $k_1\ge1$}: $r=d_0+4$, $w_\emptyset=C^2$ e $\mathfrak D(S)=C^2(Y_\emptyset+1)+\sum_{K\ne\emptyset}w_KY_K$; ora
+$Y_\emptyset+1\le\lfloor d_0/4\rfloor+1$ e $Y_K\le\lfloor(d_0+3)/4\rfloor\le\lfloor r/4\rfloor$: combinazione convessa.
+
+\emph{Caso critico $k_1=0$, $g=4$}: $d_0=4q+\varrho$, $0\le\varrho\le3$, da dimostrare $\mathfrak D(S)\le q+1$. Sia
+$\mathrm{cap}_K:=q+[\varrho+|K|\ge4]$, $\delta_K:=\mathrm{cap}_K-Y_K\ge0$, $W_j:=\sum_{|K|=j}w_K$, $y:=y_{[4]}$. Da \eqref{Phi}
+\[
+\mathfrak D(S)-(q+1)\ \le\ -\!\!\sum_{0<|K|\le3-\varrho}\!\!w_K-\sum_Kw_K\delta_K+2C\Sigma\sqrt y .
+\]
+Si usa $W_1W_3\ge C^2\Sigma^2$ (un solo termine incrociato) e, per la media aritmetico--geometrica sui sei addendi, $W_2\ge6C\Sigma$.
+\begin{itemize}\itemsep1pt
+\item $\varrho=0$: $W_1+W_3\ge2\sqrt{W_1W_3}\ge2C\Sigma$.
+\item $\varrho=1$: $W_2\ge6C\Sigma\ge2C\Sigma$.
+\item $\varrho=2$: per $|K|=3$, $Y_K\le Y_{[4]}-y\le q+1-y$, cio\`e $\delta_K\ge y$; quindi il deficit \`e almeno
+$W_1+yW_3\ge2\sqrt{y\,W_1W_3}\ge2C\Sigma\sqrt y$.
+\item $\varrho=3$: qui $\mathrm{cap}_\emptyset=q$ e $\mathrm{cap}_K=q+1$ per $K\ne\emptyset$. Sia $s_1=\max_ks_k$. Poich\'e
+$\prod_{k\in L}s_k^2\le s_1^2$ per $L\neq\emptyset$ e $\sum_{L\ne\emptyset,[4]}y_L\le q+1-y_\emptyset-y$, da \eqref{Phi} (scritta come
+$\sum_L\prod_{k\in L}s_k^2\,y_L+C^2+2C\Sigma\,\mathrm{Re}(\bar\varepsilon\omega)$):
+\[
+\mathfrak D(S)\le q+\bigl[s_1^2(1-y)+\Sigma^2y+C^2+2C\Sigma\sqrt y\bigr].
+\]
+Con $C=c_1\gamma$, $\Sigma=s_1\sigma$, $\gamma=c_2c_3c_4$, $\sigma=s_2s_3s_4$, $\tau=\sqrt y$, la parentesi \`e la forma quadratica di
+$M=\bigl(\begin{smallmatrix}\gamma^2&\gamma\sigma\tau\\ \gamma\sigma\tau&1-\tau^2(1-\sigma^2)\end{smallmatrix}\bigr)$ sul vettore
+unitario $(c_1,s_1)$, e $1-M\ge0$ perch\'e $\det(1-M)=\tau^2(1-\gamma^2-\sigma^2)\ge0$ ($\gamma^2+\sigma^2\le c_2^2+s_2^2=1$).
+\end{itemize}
+Il secondo enunciato segue identificando $\C^{2^n}=\C^4\otimes\C^{D/4}$ tramite i laterali di $H$.
+\end{proof}
+
+\begin{osservazione}
+(i) Il Teorema \ref{t:K2} \`e l'analogo ``a quattro corpi'' del bound di Kramers $b_V\le\lfloor r/2\rfloor$ (che \`e l'enunciato analogo per
+$\C^2\otimes\C^N$ e la forma $\sum_y\mathrm{vol}^{(2)}_y$). (ii) \`E il caso base $p=2$ della famiglia annidata
+$\mathfrak f^{(p)}(S)=\sum_{H\subset\F_2^p}\|\Omega_H\otimes\mathbf 1|_S\|^2$ su $\C^{2^p}\otimes\C^N$, il cui caso $N=1$, $p=n$ \`e \eqref{c}:
+per $p\ge3$ lo stesso schema riduce il passo sui siti a una disuguaglianza astratta (con i vincoli $\sum_{I\subset X}q_I\le\Pi(|X|)$) che
+non ho dimostrato, e comunque l'induzione in $p$ richiede di controllare i piani ``a cavallo'' di due siti: \`e l\`i che resta la difficolt\`a. (iii) La dimostrazione usa solo $Y_K\le\mathrm{cap}_K$, $y_L\ge0$ e la forma
+\eqref{Phi}; il passo astratto \`e stato anche verificato come programma lineare (\texttt{k2lp.py}) e la formula \eqref{Phi} su
+istanze casuali (\texttt{k2check.py}).
+\end{osservazione}
+
+\section{Formulazione fermionica e congettura operatoriale}\label{s:op}
+
+Sullo spazio di Fock $\Lambda^\bullet\C^D$ siano $c_x$ gli operatori di distruzione, $\hat O_H:=\sum_{\pi\parallel H}c_\pi$
+($c_\pi$ = prodotto dei quattro $c_x$, $x\in\pi$) e
+\[
+\hat\cQ:=\sum_{H\in\cH}\hat O_H^\dagger\hat O_H ,\qquad \bra S\hat\cQ\ket S=\ff(S)\quad\text{per il determinante di Slater di }S .
+\]
+\eqref{c} \`e dunque: \emph{il massimo di $\langle\hat\cQ\rangle$ sui determinanti di Slater a $r$ particelle \`e $\Pi(r)$}.
+Identit\`a utili (tutte conseguenze di \S1--2): (i) $\hat\cQ=\frac1{6D}\sum_{V\in\fa}(\Delta_V^\dagger)^2\Delta_V^2$, con $\Delta_V$
+l'operatore di distruzione di una coppia nel canale di Kramers $V$ (ogni $V\in\fa$ definisce un'algebra di quasi-spin);
+(ii) nel settore a $N$ particelle $\sum_{L}\hat\Pi_L=4\hat\cQ+\binom N4$, dove $\hat\Pi_L$ conta i piani occupati nella base $L$;
+(iii) nel settore a $5$ particelle $\hat\cQ=(\frac D4-1)\,\Pi_{\mathcal C}$, $\mathcal C=\C^D\wedge\mathrm{Ran}\,Q_{\rm alt}$ (ogni insieme di $5$ punti
+contiene al pi\`u un piano): \eqref{c} per $r=5$ dice che ogni $5$-vettore decomponibile ha peso al pi\`u $(\frac D4-1)^{-1}$ su $\mathcal C$.
+
+Sullo spazio di Fock completo $\hat\cQ$ ha norma molto pi\`u grande del valore di Slater (stati ``condensato di quartetti'':
+$\|\hat\cQ|_{N=4}\|=D/4$). La restrizione giusta sembra essere il numero di buche:
+
+\begin{congettura}[OP]\label{OP}
+Sia $E\subset\C^D$ di dimensione $d$ e $\hat\cQ_E$ la compressione di $\hat\cQ$ a $\Lambda^\bullet E$. Per $N\ge d-3$:
+\[
+\hat\cQ_E\big|_{\Lambda^NE}\ \le\ \Pi(N)\cdot\mathbf 1 .
+\]
+Pi\`u in generale $\lambda_{\max}(\hat\cQ_E|_{\Lambda^NE})\le\max_{|X|=d}\lambda_{\max}(\hat\cQ_X|_N)$, il massimo sui sottospazi coordinati
+(per $N=4$: $\lfloor d/4\rfloor$).
+\end{congettura}
+\noindent Per $N=d$ \`e \eqref{c}; per $N=4$ \`e il Teorema \ref{t:N4} a meno della parte intera. Il caso classico spiega la soglia:
+per $E$ coordinato su $X$, $\hat\cQ_X$ sposta un quartetto da un piano a un piano parallelo \emph{disgiunto} contenuto in
+$X\setminus(A\setminus\pi)$, che ha $d-N+4$ punti; se $d-N+4<8$ non c'\`e posto, $\hat\cQ_X|_N$ \`e diagonale e vale $\Pi(A)\le\Pi(N)$.
+Se (OP) vale per $(d,N)=(8,5)$ e $(8,6)$, allora \eqref{c} vale per $r=5,6$ e \emph{ogni} $n$ (ogni $S$ di dimensione $\le8$ sta in un $E$
+di dimensione $8$): con il Corollario \ref{c:ranghi} il livello piano piatto sarebbe chiuso fino a $D=16$ e, soprattutto, il meccanismo
+($\le3$ buche in $E$, cio\`e per dualit\`a $\le3$ particelle correlate sopra un mare di Slater) \`e quello che un'induzione sul rango richiede.
+
+\smallskip\noindent\textbf{Evidenza numerica} (\texttt{opnorm.py}: massimizzazione BFGS di $\lambda_{\max}$ su $E$, partenze casuali e
+quasi-coordinate; valore trovato / valore congetturato):
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cccccccccc}
+$(d,N)$, $n=4$ & $(6,4)$ & $(7,4)$ & $(8,4)$ & $(7,5)$ & $(8,5)$ & $(8,6)$ & $(9,6)$ & $(8,7)$ & $(9,7)$ & $(10,7)$\\\hline
+trovato & 1.0000 & 1.0000 & 2.0000 & 1.0000 & 1.0000 & 3.0000 & 3.0000 & 7.0000 & 7.0000 & 7.0000\\
+congett. & 1 & 1 & 2 & 1 & 1 & 3 & 3 & 7 & 7 & 7
+\end{tabular}
+\end{center}
+\noindent e a $n=5$: $(8,5)\to1.0000$, $(8,6)\to3.0000$. Nessuna violazione. Nella rappresentazione a buche ($\psi=\iota_\phi\ket E$,
+$\phi\in\Lambda^hE$, $h\le3$) $\hat\cQ_E=\ff(E)-d\Gamma(G^1)+d\Gamma(G^2)-d\Gamma(G^3)$ con $G^k$ le contrazioni parziali di
+$\Lambda^4P_E\,\cQ\,\Lambda^4P_E$; $G^3\le1$ \`e il canale XOR, ma per $E$ non stabilizzatore $\ff(E)$, $G^1$, $G^2$ non sono scalari e la
+disuguaglianza non segue termine a termine: \emph{non ho una dimostrazione di (OP)}, nemmeno per $(8,5)$.
+
+\section{Risultati negativi nuovi}\label{s:neg2}
+
+\begin{enumerate}\itemsep1pt
+\item \textbf{Induzione multilineare con Cauchy--Schwarz.} La forma $\Lambda(A_1,..,A_4)=D\Tr[Q\,A_1\otimes\dots\otimes A_4]$ con argomenti
+\emph{indipendenti} sarebbe la famiglia naturale per un'induzione su $n$ (se valesse il ``Riesz--Sobolev quantistico''
+$\Lambda(P_1,..,P_4)\le\Lambda^*(r_1,..,r_4)$ per proiettori indipendenti, per multilinearit\`a seguirebbe il livello piano per ogni spettro).
+Rispetto a un qubit valgono le identit\`a esatte
+\begin{align*}
+\Lambda(P_1,..,P_4)&=\tfrac12\!\!\sum_{\sigma\in\{I,X,Y,Z\}}\!\!\Lambda'(P_{1,\sigma},..,P_{4,\sigma})\\
+&=\sum_{\sigma\in\{X,Y,Z\}}\Lambda(\mathcal P_\sigma P_1,..,\mathcal P_\sigma P_4)-\Lambda'(\Tr_1P_1,..,\Tr_1P_4),
+\end{align*}
+($P_{i,\sigma}=\Tr_1[(\sigma\otimes1)P_i]$, $\mathcal P_\sigma$ = pinching nella base di $\sigma$), e le coerenze si stimano con
+Cauchy--Schwarz tramite i dati di Halmos ($\lambda_0=(1^{k_0},c_k^2)$, $\lambda_1=(1^{k_1},s_k^2)$, $\gamma=(c_ks_k)$). L'induzione si chiuderebbe con
+\[
+(\star)\quad\sum_{u\ \mathrm{pari}}\!\Lambda^*\bigl(\lambda^{(1)}_{u_1},..,\lambda^{(4)}_{u_4}\bigr)+8\Lambda^*\bigl(\gamma^{(1)},..,\gamma^{(4)}\bigr)\le\Lambda^*(1^{r_1},..,1^{r_4}),
+\]
+che \`e \emph{falsa} (\texttt{star.py}; es.\ ranghi $(3,1,2,4)$: primo membro $6.546>6$). Vale invece per quattro argomenti uguali di rango
+uno ($c^8+s^8+14c^4s^4\le1$) e in tutti i casi stabilizzatori: la perdita \`e nell'impossibilit\`a di allineare simultaneamente blocchi
+diagonali e coerenze.
+\item \textbf{Rilassamento di impacchettamento.} L'unica informazione ``ogni terna si completa con peso totale $\le1$'' (canale XOR) d\`a
+$\ff\le\binom r3/4$ e non pu\`o dare \eqref{c}: gi\`a classicamente esistono sistemi parziali di quadruple con $18>\Pi(9)=14$ blocchi su
+$9$ punti. Serve la struttura $\F_2$-lineare (direzioni), come nel Teorema \ref{t:K2}.
+\item \textbf{Bound per singola direzione.} $\Upsilon(P)=\sum_H\bigl(\sum_{\pi\parallel H}\sqrt{\det P[\pi,\pi]}\bigr)^2\le\Pi(r)$ \`e falsa
+(\texttt{ups.py}); \eqref{c} non segue da (XMa) pi\`u i bound puntuali; la polarizzazione ``a due punti'' quantistica rispetto a un qubit
+non \`e monotona (controesempi numerici in sessione).
+\item \textbf{Livello a un punto e a una coppia.} I bound locali ``piani per un vettore'' e ``coppie parallele a una coppia''
+(Proposizione \ref{p:xor}(c)) darebbero al pi\`u $\ff\le5/4$ per $r=5$: \eqref{c} \`e genuinamente globale.
+\end{enumerate}
+
+\section{Verifiche numeriche e stato}
+
+Script in \texttt{scripts/addendum2/}: \texttt{sanity\_add2.py} (identit\`a e disuguaglianze del Teorema \ref{t:rid}, formula pfaffiana,
+identit\`a particella--buca, Proposizione \ref{p:xor}(b), bound \eqref{Kr}, Teorema \ref{t:N4}; tutti i controlli passati a $n=3$),
+\texttt{k2check.py} (formula \eqref{Phi} e Teorema \ref{t:K2} su istanze casuali: errore massimo $2.5\cdot10^{-16}$, nessuna violazione),
+\texttt{k2.py}, \texttt{k2lp.py} (ottimizzazione diretta e passo astratto del lemma di quartetto: nessuna violazione),
+\texttt{cplane.py} (massimizzazione di $\ff$ a $n=4$: i massimi trovati coincidono con $\Pi(r)$), \texttt{opnorm.py} (tabella di \S\ref{s:op}),
+\texttt{star.py}, \texttt{ups.py} (controesempi di \S\ref{s:neg2}).
+
+\paragraph{Cosa manca per CB.}
+\begin{itemize}\itemsep1pt
+\item \emph{Livello piano, spettro piatto}: \eqref{c} per $r\notin\{2^k-1,2^k\}$ (e duali). Via proposta: (OP).
+\item \emph{Livello piano, spettro generico}: $(\mathrm c_\lambda)$. Da \eqref{c} segue solo
+$\ff(\rho)\le\lambda_1^4\,\mathbb E_X\Pi(|X|)$, $X$ sottoinsieme casuale degli autovettori con probabilit\`a $\lambda_i/\lambda_1$
+(lo stato quasi-libero di matrice densit\`a a un corpo $\rho/\lambda_1$ \`e una miscela di determinanti di Slater), che non \`e stretto.
+\item \emph{Livello cubo}: (QA) del primo addendum, intatto.
+\end{itemize}
+Nessuno dei risultati di questo addendum dipende dalla taglia; nessuno chiude la congettura.
+
+\end{document}

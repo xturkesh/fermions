@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+\theoremstyle{definition}
+\newtheorem{congettura}[teorema]{Congettura}
+\newtheorem{osservazione}[teorema]{Osservazione}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\ff}{\mathfrak f_2}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathfrak B}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\cl}{\mathrm{cl}}
+
+\title{Congettura CB --- Terzo addendum\\[2pt]
+\large lo stato--cubo del codice di Hamming, il teorema per i frame localmente adattivi\\
+(ogni $n$, ogni spettro), ranghi diadici, e stato del livello piano}
+\author{Rapporto di sessione (Claude) --- 14 dicembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Sintesi}
+
+\textbf{La congettura non è chiusa.} Non ho una dimostrazione di $H\le g$ per ogni $n$ e ogni spettro.
+Questo addendum raccoglie ciò che è stato ottenuto dopo il secondo addendum; tutti gli enunciati valgono
+\emph{per ogni $n$} (nessuna enumerazione di taglie piccole), e tutte le formule nuove sono state controllate numericamente
+(\S\ref{s:num}). I risultati principali:
+
+\begin{itemize}\itemsep1pt
+\item[(T1)] \emph{Riformulazione} (\S\ref{s:cubo}). Con $D=2^n$, la purezza stabilizzatrice di uno stato bipartito è il valor medio
+di un prodotto tensoriale di otto operatori sullo stato stabilizzatore $\ket{C_n}=\ket{H_8}^{\otimes n}$ del codice di Hamming esteso
+$[8,4,4]=\RM(1,3)$ (``stato--cubo''). La Congettura $P_m$ dei rapporti precedenti diventa: \emph{la sovrapposizione di $\ket{C_n}$
+con un prodotto di otto sottospazi di dimensioni $r_\varepsilon$ è massima per i sottospazi coordinati $[0,r_\varepsilon)$}.
+CB è una disuguaglianza di riordinamento dei valori singolari per la norma di Gowers $U^3$.
+\item[(T2)] \emph{Teorema di disaccoppiamento} (Teorema \ref{t:A}) e \emph{CB per frame localmente adattivi}
+(Teorema \ref{t:B}): \textbf{per ogni $n$ e ogni spettro $\mu$}, $F\le g(\mu)$ per tutti gli stati
+$(U_A\otimes U_B)\sum_i\mu_i\ket{i}\ket{i}$ con $U_A=C_AW_A$, $U_B=C_BW_B$, dove $C_A,C_B$ sono Clifford arbitrari e le colonne di $W_A,W_B$
+formano basi prodotto \emph{adattive a una via} (in particolare: prodotti di unitari a un qubit; una rotazione di Pauli di angolo
+qualunque per lato, quindi circuiti Clifford con al più una porta $T$ per lato; rotazioni di Pauli commutanti con parti $X$ indipendenti).
+È il primo risultato della sessione che vale per ogni $n$, ogni spettro e una famiglia continua di unitari su entrambi i lati.
+\item[(T3)] \emph{$P_m$ per tutti i ranghi diadici} (Teorema \ref{t:diad}), \emph{teorema a un qubit} (Teorema \ref{t:n1}),
+\emph{teorema classico per ogni codice lineare} (Teorema \ref{t:cl}).
+\item[(T4)] \emph{Monotonia forte sotto misura} (\S\ref{s:mis}): bound ``XOR--diagonale'' e CB per unitari unilaterali a diagonali XOR piatte;
+identità per le rotazioni di Pauli (porta $T$).
+\item[(T5)] \emph{Livello piano} (\S\ref{s:piano}--\ref{s:reale}): teorema della prima soglia (Stone--von Neumann), interpolazione
+multi-affine delle soglie, e \emph{\eqref{c} per tutti i sottospazi reali di dimensione $\le 8$, ogni $n$} tramite un gruppo simmetrico
+nascosto $S_6$ (Teorema \ref{t:S6}); quadro $\cK$ con quattro teoremi (\S\ref{s:K}).
+\item[(T6)] \emph{Risultati negativi} (\S\ref{s:neg}): fra gli altri, la maggiorazione $\mathrm{MAJ}$-$\cK$ è falsa per spettri generali,
+il bound a una misura non è stretto, l'induzione ``termine a termine'' su un qubit perde già a rango $3$ (\S\ref{s:limiti}).
+\end{itemize}
+
+\noindent\textbf{Cosa manca} (\S\ref{s:stato}): $P_m$ per proiettori \emph{non} diagonali a blocchi rispetto a un qubit
+(``frame controllati'' $W_0\ne W_1$); già il livello piano \eqref{c} è aperto per ranghi generici ($r\notin\{2^k-1,2^k\}$, $r>4$ complesso).
+
+\section{Lo stato--cubo}\label{s:cubo}
+
+\paragraph{Notazioni.} $D=2^n$; gli indici $x\in\F_2^n$ sono identificati con gli interi $0,\dots,D-1$ (ordine binario); $\oplus$ è lo XOR.
+I vertici del cubo sono $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)\in\{0,1\}^3$; $\RM(1,3)\subset\F_2^8$ è il codice delle funzioni
+affini $\varepsilon\mapsto\alpha_0+\alpha\cdot\varepsilon$ ($16$ parole, pesi $0,4,8$, autoduale e doppiamente pari). Poniamo
+\[
+\cC_n=\RM(1,3)\otimes\F_2^n=\{X=(X_\varepsilon)_\varepsilon:\ X_\varepsilon=s\oplus\varepsilon_1a\oplus\varepsilon_2b\oplus\varepsilon_3c,\ s,a,b,c\in\F_2^n\},\qquad |\cC_n|=D^4,
+\]
+\[
+\ket{C_n}=D^{-2}\sum_{X\in\cC_n}\ \bigotimes_{\varepsilon}\ket{X_\varepsilon}\in(\C^D)^{\otimes8},\qquad
+\Phi_n(X_\varepsilon)=D^4\bra{C_n}\bigotimes_\varepsilon X_\varepsilon\ket{C_n}=\sum_{X,Y\in\cC_n}\prod_\varepsilon\bra{X_\varepsilon}X_\varepsilon\ket{Y_\varepsilon}
+\]
+(nell'ultima formula $X_\varepsilon$ indica sia l'operatore al vertice $\varepsilon$ sia la coordinata della parola; il contesto distingue).
+Raggruppando i qubit, $\ket{C_n}=\ket{H_8}^{\otimes n}$ con $\ket{H_8}=\frac14\sum_{c\in\RM(1,3)}\ket c$: è lo stato CSS reale del codice
+autoduale, con gruppo stabilizzatore $\{X^{c}Z^{c'}:c,c'\in\cC_n\}$; è $3$-uniforme, e il marginale su quattro vertici è massimamente misto
+se i vertici non sono complanari, mentre su un piano affine del cubo è $Q/D^2$ ($Q$ = proiettore del codice $[[4,2,2]]^{\otimes n}$ dei rapporti precedenti).
+Per ranghi $r=(r_\varepsilon)$ poniamo
+\[
+N_n(r)=\#\{X\in\cC_n:\ X_\varepsilon<r_\varepsilon\ \ \forall\varepsilon\}=\Phi_n\big(1_{[0,r_\varepsilon)}\big),\qquad
+\Phi_n^{\cl}(f_\varepsilon)=\sum_{X\in\cC_n}\prod_\varepsilon f_\varepsilon(X_\varepsilon).
+\]
+
+\begin{congettura}[$P_m$, forma cubo]\label{c:Pm}
+Per proiettori $P_\varepsilon$ di rango $r_\varepsilon$ su $\C^D$: $\Phi_n(P_\varepsilon)\le N_n(r)$. Equivalentemente (layer cake):
+per $X_\varepsilon\ge0$, $\Phi_n(X_\varepsilon)\le\Phi_n^{\cl}(\lambda^\downarrow(X_\varepsilon))$.
+\end{congettura}
+
+\begin{proposizione}[forma di Gowers e forma cubo]\label{p:gow}
+(i) Per ogni stato $\psi$ di $N$ qubit, $F(\psi)=\sum_{a,b}\big|\sum_s\psi(s)\psi(s\oplus a)\psi(s\oplus b)\psi(s\oplus a\oplus b)\big|^2$
+(senza coniugazioni all'interno).\\
+(ii) Per $M\in M_D(\C)$, $\|M\|_F=1$: $F(\mathrm{vec}\,M)=\Phi_n(X_{0\varepsilon'}=M,\ X_{1\varepsilon'}=\bar M)$; in particolare $g(\mu)=\Phi_n^{\cl}(\mu)$.\\
+(iii) Per ogni Clifford $C$ su $n$ qubit, $\Phi_n$ è invariante per $X_\varepsilon\mapsto CX_\varepsilon C^\dagger$ ($\varepsilon_1=0$),
+$X_\varepsilon\mapsto\bar CX_\varepsilon C^{T}$ ($\varepsilon_1=1$).\\
+(iv) $F(\mathrm{vec}\,M)^2\le F(\mathrm{vec}\,|M^\dagger|)\,F(\mathrm{vec}\,|M|)$.
+\end{proposizione}
+\begin{proof}
+(i) $F(\psi)=2^{-N}\sum_P\bra\psi P\ket\psi^4=2^{N}\bra{\psi^{\otimes4}}Q_N\ket{\psi^{\otimes4}}$, e $Q_N=4^{-N}\sum_PP^{\otimes4}$ è il proiettore sullo
+spazio generato da $\ket{a,b}\rangle=2^{-N/2}\sum_s\ket{s,s\oplus a,s\oplus b,s\oplus a\oplus b}$.
+(ii) Con $\psi=\mathrm{vec}\,M$ e $N=2n$, sviluppando il quadrato in (i) gli indici di riga dei quattro fattori e dei quattro coniugati formano
+una parola $X\in\cC_n$ (parametri $s,a,b$ e $c=s\oplus t$), quelli di colonna una parola $Y\in\cC_n$, e le somme sono libere.
+(iii) Il gruppo stabilizzatore è generato dai $P^{(c)}=\bigotimes_{\varepsilon\in\mathrm{supp}\,c}P$ ($P$ Pauli hermitiano, $c\in\RM(1,3)$,
+con $\bar P$ sui vertici $\varepsilon_1=1$); poiché $|c|\in\{0,4,8\}$ e i supporti intersecano ogni faccia in un numero pari di vertici,
+i segni $\pm$ prodotti da $C$ e dalla coniugazione si cancellano, quindi l'azione trasversale conserva il gruppo e fissa $\ket{C_n}$ a meno di una fase.
+(iv) Decomposizione polare $M=|M^\dagger|^{1/2}\,W\,|M|^{1/2}$ con $W$ unitario, e Cauchy--Schwarz in $\bra{C_n}(\bigotimes L_\varepsilon)(\bigotimes R_\varepsilon)\ket{C_n}$.
+\end{proof}
+
+\paragraph{CB dalla congettura $P_m$ per bandiere.} Sia $\psi=(U_A\otimes U_B)\sum_i\mu_i\ket i\ket i$, cioè $M=U_A\Lambda U_B^T$, $\Lambda=\mathrm{diag}(\mu)$.
+Allora $|M^\dagger|=U_A\Lambda U_A^\dagger$, $|M|=\bar U_B\Lambda U_B^T$, e per $Y=U\Lambda U^\dagger=\sum_{k}\tau_kP_k$
+($\tau_k=\mu_{k-1}-\mu_k\ge0$, $P_k=U1_{[0,k)}U^\dagger$)
+\begin{equation}\label{lc}
+F(\mathrm{vec}\,Y)=\sum_{k\in[D]^8}\ \prod_\varepsilon\tau_{k_\varepsilon}\ \Phi_n\big(P_{k_\varepsilon}\ (\varepsilon_1=0),\ \bar P_{k_\varepsilon}\ (\varepsilon_1=1)\big).
+\end{equation}
+Quindi \emph{CB segue da $P_m$ ristretta alle bandiere} (otto proiettori annidati della stessa base $U$, quattro coniugati), per $U=U_A$ e $U=\bar U_B$.
+In forma probabilistica: se $p_U(j)=|\bra{C_n}u_{j_1}\otimes\cdots\otimes\bar u_{j_8}\rangle|^2$ è la distribuzione delle misure dello stato--cubo nella base $U$,
+CB segue dalla \emph{dominanza sugli ortanti inferiori} $p_U(j\le r)\le p_{1}(j\le r)$ per ogni $r\in[D]^8$.
+
+\paragraph{Forme equivalenti.} (a) \emph{Insiemi d'informazione.} Per ogni $I\subset\{0,1\}^3$ di quattro vertici non complanari ($56$ scelte)
+esiste una biiezione lineare $L_I$ con $\ket{C_n}=D^{-2}\sum_{x\in(\F_2^n)^I}\ket{x}_I\ket{L_Ix}_{I^c}$; detta $\mathcal L_I$ la permutazione unitaria associata,
+\begin{equation}\label{info}
+\Phi_n(X_\varepsilon)=\Tr\Big[\big(\textstyle\bigotimes_{i\in I}X_i\big)^{T}\ \mathcal L_I^\dagger\big(\textstyle\bigotimes_{j\in I^c}X_j\big)\mathcal L_I\Big].
+\end{equation}
+Per $I=\{000,100,010,001\}$, $L_I$ è (a meno dell'ordine) la trasformata XOR $\FF_4:\ket{x_1..x_4}\mapsto\ket{x_i\oplus s}$, $s=\oplus x_i$.
+(b) \emph{Commutatore.} Per $Y$ reale simmetrica con $\Tr Y^2=1$: $F(\mathrm{vec}\,Y)=\Tr[Y^{\otimes4}\FF_4Y^{\otimes4}\FF_4]$ e
+$1-F=\frac12\|[\FF_4,Y^{\otimes4}]\|_F^2$: CB (caso reale) dice che il commutatore con la trasformata XOR è minimo nella base computazionale.
+(c) \emph{Forma di Bell.} $\Phi_n=D^{-2}\sum_{V,W}\prod_{\varepsilon'}\Tr(VX_{0\varepsilon'}W^TX_{1\varepsilon'}^T)$ ($V,W$ Pauli reali).
+(d) \emph{Marginale a sei vertici} (tre spigoli paralleli, identità sugli altri due vertici): $\Phi_n=D^{-1}\sum_W\prod_{i\le3}\beta_i(W)$ con
+$\beta_i(W)=\Tr(WX_iW^TX_i'^T)$; quindi la congettura di maggiorazione dei profili ($\beta$-MAJ, \S\ref{s:piano}) implica tutte le disuguaglianze
+multi-profilo $\sum_W\prod_j\beta_j(W)\le D\sum_a\prod_jc_j(a)$.
+
+\section{Limiti elementari: taglio, ranghi diadici, un qubit, caso classico}\label{s:elem}
+
+\begin{teorema}[bound di taglio; $P_m$ per ranghi diadici]\label{t:diad}
+Per proiettori $P_\varepsilon$ di rango $r_\varepsilon$: $\Phi_n(P_\varepsilon)\le\min_I\prod_{\varepsilon\in I}r_\varepsilon$, il minimo sui $56$ insiemi d'informazione.
+Se tutti i ranghi sono potenze di due, $r_\varepsilon=2^{k_\varepsilon}$, allora $N_n(r)=\min_I\prod_{\varepsilon\in I}r_\varepsilon$; quindi
+\textbf{$P_m$ vale per tutte le ottuple di ranghi diadici, per ogni $n$.}
+\end{teorema}
+\begin{proof}
+Da \eqref{info}, $\Phi_n=\Tr(\Pi_1\Pi_2)$ con $\Pi_1,\Pi_2$ proiettori di ranghi $\prod_Ir_i$ e $\prod_{I^c}r_j$, e $I^c$ è anch'esso un insieme d'informazione
+(codice autoduale). Per ranghi diadici, $X_\varepsilon<2^{k_\varepsilon}$ significa che i bit di posizione $j\ge k_\varepsilon$ sono nulli: lo strato $j$-esimo di $X$
+è una parola di $\RM(1,3)$ nulla su $T_j=\{\varepsilon:k_\varepsilon\le j\}$, e ce ne sono $2^{4-\mathrm{rk}(T_j)}$. D'altra parte
+$\sum_{\varepsilon\in I}k_\varepsilon=\sum_j(4-|I\cap T_j|)\ge\sum_j(4-\mathrm{rk}\,T_j)$, con uguaglianza per la base $I$ costruita dall'algoritmo goloso sulla catena
+$T_0\subset T_1\subset\cdots$ (proprietà dei matroidi).
+\end{proof}
+
+\begin{teorema}[un qubit]\label{t:n1}
+Per $X_\varepsilon\ge0$ su $\C^2$ con autovalori $a_\varepsilon\ge b_\varepsilon$:
+\[
+\Phi_1(X_\varepsilon)\ \le\ \sum_{c\in\RM(1,3)}\ \prod_{\varepsilon:c_\varepsilon=0}a_\varepsilon\prod_{\varepsilon:c_\varepsilon=1}b_\varepsilon\ =\ \Phi_1^{\cl}(a_\varepsilon,b_\varepsilon).
+\]
+\end{teorema}
+\begin{proof}
+$X_\varepsilon=b_\varepsilon1+(a_\varepsilon-b_\varepsilon)\ket{u_\varepsilon}\bra{u_\varepsilon}$; per multilinearità $\Phi_1$ è una combinazione a coefficienti $\ge0$ di termini
+con ranghi in $\{1,2\}$, tutti diadici: per il Teorema \ref{t:diad} ciascuno è $\le$ del termine corrispondente con $u_\varepsilon=\ket0$.
+\end{proof}
+
+\begin{teorema}[classico, per ogni codice lineare]\label{t:cl}
+Sia $\cC\subset\F_2^m$ un codice lineare, $f_1,\dots,f_m:\F_2^n\to[0,\infty)$ e $f_t^*$ i riordinamenti decrescenti (rispetto all'ordine degli interi). Allora
+\[
+T_\cC(f_1,\dots,f_m):=\sum_{X\in\cC\otimes\F_2^n}\prod_tf_t(X_t)\ \le\ T_\cC(f_1^*,\dots,f_m^*).
+\]
+In particolare $\Phi_n^{\cl}(f_\varepsilon)\le\Phi_n^{\cl}(f^*_\varepsilon)$, e $N_n(r)$ è crescente e \emph{concava} in ciascun $r_\varepsilon$.
+\end{teorema}
+\begin{proof}
+\emph{Lemma a due punti} ($n=1$). Per $a_t\ge b_t\ge0$ e $f_t\in\{(a_t,b_t),(b_t,a_t)\}$, la formula di Poisson (MacWilliams) dà
+$\sum_{c\in\cC}\prod_tf_t(c_t)=\frac{|\cC|}{2^m}\sum_{c'\in\cC^\perp}\prod_t\hat f_t(c'_t)$ con $\hat f_t=(a_t+b_t,\pm(a_t-b_t))$: ogni addendo è,
+a meno del segno, l'addendo $\ge0$ della configurazione ordinata.
+\emph{Compressioni.} Per $v\ne0$ sia $C_vf(x)=\max(f(x),f(x\oplus v))$ se $x<x\oplus v$, e il minimo altrimenti. Ogni $X\in\cC\otimes\F_2^n$ si scrive in modo unico
+$X=Y+c\otimes v$ con $c\in\cC$ e $Y$ a coordinate con bit $\mathrm{msb}(v)$ nullo; applicando il lemma a due punti per ogni $Y$ si ha $T_\cC(C_vf_t)\ge T_\cC(f_t)$.
+\emph{Conclusione.} Per multilinearità basta il caso di indicatrici di insiemi $S_t$; ogni compressione che cambia qualcosa diminuisce $\sum_t\sum_{x\in S_t}x$,
+quindi dopo un numero finito di passi gli $S_t$ sono stabili per ogni $C_v$, e un insieme stabile è un segmento iniziale
+(se $y\in S$ e $x<y$, si prenda $v=x\oplus y$). La concavità di $N_n$ in $r_\varepsilon$ equivale alla monotonia di
+$x\mapsto\#\{X\in\cC_n:X_\varepsilon=x,\ X_{\varepsilon'}<r_{\varepsilon'}\}$, che segue dalla disuguaglianza applicata alle indicatrici di insiemi di $k$ punti.
+\end{proof}
+
+\section{Disaccoppiamento e CB per frame localmente adattivi}\label{s:dec}
+
+Scriviamo $P(k)$ per l'enunciato ``la Congettura \ref{c:Pm} vale a $k$ qubit per tutte le ottuple di proiettori''. $P(0)$ è banale e $P(1)$ è il Teorema \ref{t:n1}.
+
+\begin{teorema}[disaccoppiamento]\label{t:A}
+Sia $n=k+m$, $\C^D=\C^{2^k}\otimes\C^{2^m}$, e siano $P_\varepsilon$ proiettori di rango $r_\varepsilon$ della forma
+\[
+P_\varepsilon=\sum_{j}\ket{w^{(\varepsilon)}_j}\bra{w^{(\varepsilon)}_j}\otimes P^{(\varepsilon)}_j,
+\]
+con $\{w^{(\varepsilon)}_j\}_j$ base ortonormale di $\C^{2^k}$ (dipendente da $\varepsilon$) e $P^{(\varepsilon)}_j$ proiettori su $\C^{2^m}$.
+Se la Congettura \ref{c:Pm} vale a $m$ qubit per le ottuple $(P^{(\varepsilon)}_{j_\varepsilon})_\varepsilon$, $j\in[2^k]^8$, e a $k$ qubit per le ottuple di
+proiettori diagonali nelle basi $w^{(\varepsilon)}$, allora $\Phi_n(P_\varepsilon)\le N_n(r)$.
+In particolare $P(k)\wedge P(m)$ implica $P_m$ a $n=k+m$ qubit per tutti i proiettori diagonali a blocchi rispetto alla decomposizione.
+\end{teorema}
+\begin{proof}
+$\ket{C_n}=\ket{C_k}\otimes\ket{C_m}$, quindi $\Phi_n(A_\varepsilon\otimes B_\varepsilon)=\Phi_k(A_\varepsilon)\Phi_m(B_\varepsilon)$ e
+\[
+\Phi_n(P)=\sum_{j\in[2^k]^8}\Phi_k\big(w^{(\varepsilon)}_{j_\varepsilon}\big)\,\Phi_m\big(P^{(\varepsilon)}_{j_\varepsilon}\big),\qquad \Phi_k(w_j)\ge0.
+\]
+Per ipotesi $\Phi_m(P^{(\varepsilon)}_{j_\varepsilon})\le N_m(\rho^{(\varepsilon)}_{j_\varepsilon})=\sum_{Y\in\cC_m}\prod_\varepsilon1[Y_\varepsilon<\rho^{(\varepsilon)}_{j_\varepsilon}]$, con $\rho^{(\varepsilon)}_j=\mathrm{rk}\,P^{(\varepsilon)}_j$.
+Scambiando le somme, $\Phi_n(P)\le\sum_{Y\in\cC_m}\Phi_k(\Pi^Y_\varepsilon)$ con $\Pi^Y_\varepsilon=\sum_{j:\rho^{(\varepsilon)}_j>Y_\varepsilon}\ket{w^{(\varepsilon)}_j}\bra{w^{(\varepsilon)}_j}$,
+proiettore di rango $q_\varepsilon(Y_\varepsilon)=\#\{j:\rho_j^{(\varepsilon)}>Y_\varepsilon\}$. Per ipotesi $\Phi_k(\Pi^Y)\le N_k(q_\varepsilon(Y_\varepsilon))$, e in totale
+\[
+\Phi_n(P)\le\#\{(Z,Y)\in\cC_k\times\cC_m:\ Z_\varepsilon<q_\varepsilon(Y_\varepsilon)\ \forall\varepsilon\}=\Phi_n^{\cl}(1_{S_\varepsilon}),
+\]
+con $S_\varepsilon=\{(z,y):z<q_\varepsilon(y)\}$ e $|S_\varepsilon|=\sum_j\rho_j^{(\varepsilon)}=r_\varepsilon$.
+Il Teorema \ref{t:cl} dà $\Phi_n^{\cl}(1_{S_\varepsilon})\le N_n(r)$.
+\end{proof}
+
+\paragraph{Basi adattive.} Fissato un ordine $\pi$ dei qubit, $\cB_n^\pi$ è l'insieme delle basi ortonormali di $(\C^2)^{\otimes n}$ della forma
+\[
+w_x=\bigotimes_{t=1}^n\,u^{(t;\,x_{\pi(1)},\dots,x_{\pi(t-1)})}_{x_{\pi(t)}}\quad(\text{sul qubit }\pi(t)),\qquad x\in\F_2^n,
+\]
+dove per ogni $t$ e ogni valore delle etichette precedenti $\{u_0^{(t;\cdot)},u_1^{(t;\cdot)}\}$ è una base ortonormale di $\C^2$: sono le basi delle misure proiettive
+a un qubit eseguite in sequenza con adattività a una via. Contengono tutte le basi prodotto.
+
+\begin{teorema}[$P_m$ per proiettori adattivi]\label{t:Aad}
+Per ogni $n$ e ogni ordine $\pi$: se ciascun $P_\varepsilon$ è diagonale in una base $w^{(\varepsilon)}\in\cB^\pi_n$ (basi diverse ai diversi vertici),
+allora $\Phi_n(P_\varepsilon)\le N_n(r)$. Lo stesso vale per $P_\varepsilon\mapsto CP_\varepsilon C^\dagger$ ($\varepsilon_1=0$), $\bar CP_\varepsilon C^T$ ($\varepsilon_1=1$), $C$ Clifford.
+\end{teorema}
+\begin{proof}
+Induzione su $n$. $P_\varepsilon=\sum_{j\in\{0,1\}}\ket{u^{(\varepsilon)}_j}\bra{u^{(\varepsilon)}_j}_{\pi(1)}\otimes P^{(\varepsilon)}_j$ con $P^{(\varepsilon)}_j$ diagonale in una base di
+$\cB^{\pi'}_{n-1}$ sui qubit restanti. Si applica il Teorema \ref{t:A} con $k=1$: le ipotesi sono l'enunciato a $n-1$ qubit (induzione) e il Teorema \ref{t:n1}.
+L'invarianza di Clifford è la Proposizione \ref{p:gow}(iii).
+\end{proof}
+
+\begin{teorema}[CB per frame localmente adattivi]\label{t:B}
+Siano $U_A=C_AW_A$, $U_B=C_BW_B$ con $C_A,C_B$ Clifford e le colonne di $W_A$ (risp.\ $W_B$) una base di $\cB^{\pi_A}_n$ (risp.\ $\cB^{\pi_B}_n$), in ordine qualunque.
+Allora, \textbf{per ogni $n$ e ogni spettro} $\mu$,
+\[
+F\Big((U_A\otimes U_B)\sum_i\mu_i\ket i\ket i\Big)\ \le\ g(\mu).
+\]
+\end{teorema}
+\begin{proof}
+Per la Proposizione \ref{p:gow}(iv) basta $F(\mathrm{vec}\,U\Lambda U^\dagger)\le g(\mu)$ per $U\in\{U_A,\bar U_B\}$. In \eqref{lc} i proiettori $P_k=C(W1_{[0,k)}W^\dagger)C^\dagger$ e i loro coniugati
+sono, a meno del Clifford trasversale, diagonali in basi di $\cB^\pi_n$ (la coniugata di una base adattiva è adattiva): per il Teorema \ref{t:Aad} ogni termine è
+$\le N_n(k_\varepsilon)$, e $\sum_k\prod\tau_{k_\varepsilon}N_n(k_\varepsilon)=\Phi_n^{\cl}(\mu)=g(\mu)$.
+\end{proof}
+
+\begin{corollario}\label{c:esempi}
+$F\le g(\mu)$, per ogni $n$ e ogni $\mu$, nei casi seguenti (su ciascun lato, indipendentemente, e a meno di Clifford a sinistra, di permutazioni e fasi delle colonne):
+\begin{itemize}\itemsep0pt
+\item[(a)] $U=u_1\otimes\cdots\otimes u_n$, unitari a un qubit arbitrari; più in generale circuiti di porte a un qubit controllate classicamente dai qubit precedenti;
+\item[(b)] $U=C\,e^{-i\theta P}C'$ con $P$ Pauli, $\theta$ qualunque, $C,C'$ Clifford: in particolare \emph{ogni circuito Clifford con una sola porta $T$}
+(o una sola rotazione non Clifford) per lato;
+\item[(c)] $U=C\prod_je^{-i\theta_jP_j}$ con Pauli $P_j$ commutanti e parti $X$ linearmente indipendenti.
+\end{itemize}
+\end{corollario}
+\begin{proof}
+(a) è immediato. (b) $Ce^{-i\theta P}C'=(CC')e^{-i\theta P'}$; se $P'$ è diagonale le colonne sono vettori computazionali con fasi; altrimenti un circuito di CNOT $\Gamma$ porta la parte
+$X$ di $P'$ su $e_1$, e $\Gamma e^{-i\theta P'}\Gamma^\dagger\ket{x_1,x'}=\big(e^{\mp i\theta\sigma}\ket{x_1}\big)\otimes\ket{x'}$ con $\sigma\in\{X,Y\}$ e segno dipendente da $x'$:
+una base adattiva, e $\Gamma$ permuta la base computazionale. (c) Un Clifford monomiale $\Gamma$ (CNOT, CZ, $S$) porta $P_j\mapsto X_j$, e $\Gamma\ket x$ è un vettore computazionale con fase.
+\end{proof}
+
+\subsection{Dove si ferma l'induzione}\label{s:limiti}
+Un proiettore generico su $\C^2\otimes\C^{D/2}$ ha la forma canonica $P=\sum_i\ket{v_i}\bra{v_i}$, $v_i=\cos\theta_i\ket0\ket{a_i}+\sin\theta_i\ket1\ket{b_i}$,
+con $\{a_i\}$ e $\{b_i\}$ sistemi ortonormali: $P=\mathcal W\tilde P\mathcal W^\dagger$ con $\tilde P$ disaccoppiato e $\mathcal W=W_0\oplus W_1$ un \emph{frame controllato}.
+Il Teorema \ref{t:A} copre $W_0=W_1$ (e i blocchi diagonali $\ket{w_j}\bra{w_j}\otimes P_j$ con $P_j$ non commutanti), non il caso generale.
+In formule: se $R_\varepsilon=(K_0^{(\varepsilon)},K_1^{(\varepsilon)})$ è una coisometria con $P_\varepsilon=R_\varepsilon^\dagger R_\varepsilon$,
+\begin{equation}\label{kraus}
+\Phi_n(P_\varepsilon)=\Big(\frac D2\Big)^4\Big\|\sum_{c\in\RM(1,3)}\Big(\bigotimes_\varepsilon K^{(\varepsilon)}_{c_\varepsilon}\Big)\ket{C_{n-1}}\Big\|^2
+=\Big\|\sum_{X\in\cC_n}\bigotimes_\varepsilon R^{(\varepsilon)}_{X_\varepsilon}\Big\|^2,
+\end{equation}
+dove $R^{(\varepsilon)}_x\in\C^{r_\varepsilon}$ sono le colonne di $R_\varepsilon$ (un frame di Parseval indicizzato da $\F_2^n$): $P_m$ è una disuguaglianza
+di tipo Gowers per funzioni a valori vettoriali. Dalla prima espressione, con Cauchy--Schwarz pesato, si ottiene la \emph{disuguaglianza di raddoppio}
+\begin{equation}\label{radd}
+\Phi_n(P_\varepsilon)\ \le\ \sum_{c\in\RM(1,3)}\Phi_n\big(\mathfrak X^{c_\varepsilon}_\varepsilon\big),\qquad
+\mathfrak X^{0}=\ket0\bra0\otimes A+\ket1\bra1\otimes|C^\dagger|,\quad \mathfrak X^{1}=\ket0\bra0\otimes|C|+\ket1\bra1\otimes B,
+\end{equation}
+con $A,B,C$ i blocchi di $P$ rispetto al primo qubit; è un'uguaglianza nel caso disaccoppiato, e gli operatori a destra sono diagonali a blocchi, quindi
+(dato $P(n-1)$) ogni addendo è $\le$ del suo valore classico. Ma la somma dei valori classici \emph{supera} $N_n(r)$: per $D=4$, $r=3$ e stato--buco
+$\sqrt u\ket{0a}+\sqrt{1-u}\ket{1b}$ si ottiene $45$ per $u\in\{\frac12,1\}$ (stretto) e $47{,}82$ per $u=0{,}8$, contro $N_2(3)=45$.
+L'induzione su un qubit ``termine a termine'' perde quindi la coerenza fra i due frame $a$ e $b$; serve un controllo congiunto delle $16$ combinazioni di frame.
+
+\section{Monotonia forte sotto misura}\label{s:mis}
+
+Uso come risultato esterno la monotonia forte della purezza stabilizzatrice (L.~Leone, L.~Bittel, \emph{Stabilizer entropies are monotones for magic-state
+resource theory}, Phys.\ Rev.\ A \textbf{110}, L040403 (2024), arXiv:2404.11652): se su uno stato puro $\psi$ si misura un insieme di Pauli commutanti,
+con esiti $k$, probabilità $p_k$ e stati post-misura $\psi_k$, allora $F(\psi)\le\sum_kp_kF(\psi_k)$.
+
+\begin{proposizione}[bound XOR--diagonale]\label{p:xor}
+Per $M\in M_D(\C)$, $\|M\|_F=1$, siano $d_a(x)=M_{x\oplus a,x}$ le diagonali XOR, $p_a=\|d_a\|^2$, $\hat d_a=d_a/\sqrt{p_a}$. Allora
+\[
+F(\mathrm{vec}\,M)\ \le\ \sum_ap_a\,F_n(\hat d_a)\ \le\ \sum_ap_a\,g(|\hat d_a|),
+\]
+dove $F_n$ è la purezza stabilizzatrice a $n$ qubit. Lo stesso vale dopo Clifford locali arbitrari $(C_A\otimes C_B)$.
+\end{proposizione}
+\begin{proof}
+Si misurano $Z_i\otimes Z_i$, $i=1,\dots,n$: l'esito è $a=x\oplus y$, e lo stato post-misura è Clifford-equivalente (CNOT) a $\hat d_a\otimes\ket a$.
+Per la Proposizione \ref{p:gow}(i) e la disuguaglianza triangolare $F_n(v)\le F_n(|v|)=\Phi_n^{\cl}(|v|)\le\Phi_n^{\cl}(|v|^*)=g(|v|)$ (Teorema \ref{t:cl}).
+\end{proof}
+
+\begin{corollario}[unitari unilaterali a diagonali XOR piatte]\label{c:piatte}
+Se i moduli di ogni diagonale XOR di $M$ sono proporzionali a una permutazione di $\mu$, allora $F(\mathrm{vec}\,M)\le g(\mu)$. È il caso di $M=U\Lambda$
+(cioè $U_B$ monomiale) con $|U_{x\oplus a,x}|$ indipendente da $x$, per esempio $U=\Delta_1(u_1\otimes\cdots\otimes u_n)\Delta_2$ con $\Delta_{1,2}$ unitari diagonali
+arbitrari (anche non Clifford, come $CCZ$) e $u_i$ unitari a un qubit; vale per ogni $n$ e ogni spettro.
+\end{corollario}
+
+\begin{osservazione}[limiti]
+Per $M$ generico $\sum_ap_ag(|\hat d_a|)$ supera $g(\mu)$ (311 casi su 400 a $1{+}1$ qubit, 79 su 150 a $2{+}2$), e anche minimizzando sui frame di Clifford il bound
+a una sola misura non è stretto ($3$ violazioni su $3000$ a $1{+}1$, eccesso massimo $0{,}0055$). I protocolli di sola misura non bastano.
+\end{osservazione}
+
+\begin{osservazione}[rotazioni di Pauli e porta $T$]\label{o:T}
+Per ogni stato $\psi$ e Pauli $P$: $F(e^{-i\theta P}\psi)=A+B\cos8\theta+C\sin8\theta$, con
+$A=2^{-N}\big[\sum_{Q:[Q,P]=0}q^4+\frac34\sum_{\{Q,Q'\}}(q^2+q'^2)^2\big]$, dove $q=\bra\psi Q\ket\psi$ e la seconda somma è sulle coppie $\{Q,Q'=iPQ\}$
+anticommutanti con $P$. In particolare $F(T\psi)=2A-F(\psi)$: la porta $T$ riflette $F$ attorno alla sua media ``$P$-simmetrizzata''.
+\end{osservazione}
+
+\section{Livello piano: profili e soglie}\label{s:piano}
+
+Per $\rho,\rho'\ge0$ su $\C^D$ e $W$ fra i $D^2$ Pauli poniamo $\beta_{\rho,\rho'}(W)=\Tr(W\rho W^T\rho'^T)$ e $\gamma_{\rho,\rho'}(W)=\Tr(W\rho W^\dagger\rho')$;
+il profilo classico è $c_{r,r'}(a)=\#\{x<r:x\oplus a<r'\}$, con molteplicità $D$. Ricordo dal secondo addendum che il livello piano per i proiettori,
+$e(P):=D^{-1}\sum_W\beta_{P,P}(W)^2\le E(r)=\sum_ac_{r,r}(a)^2=3r^2-2r+24\,\Pi(r)$, segue da
+\begin{equation}\label{c}\tag{c}
+\ff(P)\ \le\ \Pi(r)\qquad\text{per ogni proiettore di rango $r$ su $\C^{2^n}$, ogni $n$,}
+\end{equation}
+dimostrata finora per $r\le4$, $r\in\{2^k-1,2^k\}$ e i duali particella--buca.
+
+\begin{congettura}[$\beta$-MAJ]\label{c:bmaj}
+Per proiettori $P,P'$ di ranghi $r,r'$, i profili $(\beta_{P,P'}(W))_W$ e $(\gamma_{P,P'}(W))_W$ sono maggiorati dal profilo classico $(c_{r,r'}(a))_a$ con molteplicità $D$.
+Equivalentemente (le somme coincidono e il lato classico è lineare a tratti con nodi interi):
+$\sum_W(\beta(W)-k)_+\le D\sum_a(c_{r,r'}(a)-k)_+$ per ogni intero $k$.
+\end{congettura}
+Implica \eqref{c}-livello piano, tutte le disuguaglianze multi-profilo e il caso a sei vertici di $P_m$ (\S\ref{s:cubo}(d)). È sostenuta numericamente per $n\le4$.
+
+\begin{teorema}[prima soglia]\label{t:soglia}
+Per proiettori $P,P'$ dello stesso rango dispari $r$: $\sum_W(\beta_{P,P'}(W)-(r-1))_+\le D$, e lo stesso per $\gamma$: è la soglia intera più alta della Congettura \ref{c:bmaj}.
+Per $\rho\ge0$ con autovalori $\lambda_0\ge\lambda_1\ge\cdots$: $\sum_W(\beta_{\rho,\rho}(W)-p_1)_+\le D(p_0-p_1)$, $p_0=\sum\lambda_i^2$, $p_1=2\sum_i\lambda_{2i}\lambda_{2i+1}$ (entrambi i profili).
+\end{teorema}
+\begin{proof}[Schema]
+$\beta(W)=\|K_W\|_F^2$ con $K_W$ la compressione $r\times r$ di $W$ fra i due sottospazi, una contrazione; per $x_i\in[0,1]$, $\sum x_i-(r-1)\le\prod x_i$, quindi
+$(\beta(W)-(r-1))_+\le|\det K_W|^2=|\bra{S'}W^{\otimes r}\ket S|^2$ (determinanti di Slater). Per $r$ dispari gli operatori $W^{\otimes r}$ hanno lo stesso cociclo dei Pauli:
+per Stone--von Neumann $\Lambda^r\C^D\cong\C^D_{\rm cm}\otimes\mathcal M$ con $W^{\otimes r}\mapsto W\otimes1$ (il ``centro di massa'' è lo XOR delle posizioni occupate), e
+$\sum_W|\Tr(W\tau)|^2=D\|\tau\|_F^2\le D$ per $\tau=\Tr_{\mathcal M}\ket S\bra{S'}$. Gli spettri generali seguono per layer cake bilineare.
+\end{proof}
+
+\begin{osservazione}[soglie intermedie]\label{o:fock}
+Per $x\in[0,1]^r$ e $B=\sum_i\mathrm{Bernoulli}(x_i)$ indipendenti, Jensen dà $(\sum_ix_i-k)_+\le\mathbb E(B-k)_+=h_k(x):=\sum_{j>k}(-1)^{j-k-1}\binom{j-2}{k-1}e_j(x)$, con uguaglianza sui vertici.
+Con $x_i$ = quadrati dei valori singolari di $K_W$, $e_j(x)=\|\Lambda^jK_W\|_F^2$, e la soglia $k$ segue da
+$\sum_{j>k}(-1)^{j-k-1}\binom{j-2}{k-1}A_j\le\sum_a(c(a)-k)_+$, $A_j=D^{-1}\sum_W\|\Lambda^jK_W\|_F^2$ (``formulazione di Fock'').
+I termini dispari si controllano come sopra; quelli pari richiedono \emph{limiti inferiori} (pesi di sindrome dei determinanti di Slater), e il primo caso aperto è
+$r=5$, $k=2$: $A_3-2A_4+3A_5\le9$. Per $r$ pari la soglia più alta equivale a $\sum_W|\det K_W|^2\le D\,2^{v_2(r)}$ (congettura, sostenuta numericamente).
+\end{osservazione}
+
+\begin{congettura}[CM3: convoluzione di tre stati]\label{c:cm3}
+Per $\rho_1,\rho_2,\rho_3\ge0$ con funzioni caratteristiche $\chi_k(V)=\Tr(\rho_kV)$,
+$\ \omega=D^{-1}\sum_V\chi_1(V)\chi_2(V)\chi_3(V)\,V=\sum_Wq(W)\,W\rho_1W^\dagger$, $q(W)=D^{-1}\Tr(\rho_2W\rho_3W^\dagger)$,
+è $\ge0$ (canale di Pauli) e il suo spettro è debolmente maggiorato dalla convoluzione XOR $\lambda_1^\downarrow\star\lambda_2^\downarrow\star\lambda_3^\downarrow$ (che è ordinata).
+\end{congettura}
+CM3 equivale alla disuguaglianza di piano con quattro proiettori indipendenti e segue da $\beta$-MAJ. La mappa $\mathcal G(A)=D^{-1}\sum_V\Tr(AV)V^{\otimes3}$ è un
+anti-omomorfismo unitale $M_D\to M_D^{\otimes3}$ (quindi $\mathcal G(P)$ è un proiettore di rango $rD^2$), e $Q$ ne è il grafico.
+
+\section{Proiettori reali: trasformata XOR e gruppo $S_6$ nascosto}\label{s:reale}
+
+Sia $\FF_N$ la permutazione di $(\R^D)^{\otimes N}$, $\ket{x_1..x_N}\mapsto\ket{x_1\oplus s,..,x_N\oplus s}$, $s=\oplus_ix_i$; vale
+$\FF_N=D^{-1}\sum_W\epsilon(W)W^{\otimes N}$ sui Pauli reali $W=X^aZ^b$, $\epsilon(W)=(-1)^{a\cdot b}$. Per $K\subset[N]$, $|K|=4$, sia $T_K$ la copia di $\FF_4$ sulle posizioni $K$, e
+$\hat\FF_N=\sum_{|K|=4}T_K$ ristretto a $\Lambda^N$. I $T_K$ sono trasvezioni di $O_N(\F_2)$ e generano, con le trasposizioni, il commutante del gruppo di Clifford \emph{reale}.
+
+\begin{proposizione}\label{p:reale}
+$\cQ=\frac14\big[\FF_4+\frac2D\sum_{V\in\fa}\Lambda^4V\big]$ su $\Lambda^4$. Per un proiettore \emph{reale} $P$ di rango $N$ (sottospazio $S$, determinante di Slater $\ket S$):
+$\ \ff(P)=\Tr(\FF_4\Lambda^4P)=\bra S\hat\FF_N\ket S$. Inoltre $e_{[0,N)}$ è autovettore di $\hat\FF_N$ con autovalore $\Pi(N)$.
+\end{proposizione}
+
+\begin{teorema}[$S_6$ nascosto]\label{t:S6}
+Su $\Lambda^5\R^D$ (ogni $D=2^n$) $\ \sum_{|K|=4}T_K=1-6\,\mathsf P$ con $\mathsf P$ un proiettore. Di conseguenza su $\Lambda^N$
+\[
+\hat\FF_N\ \le\ \binom N4\Big/5\qquad(N\ge5),
+\]
+che vale $1,3,7,14=\Pi(N)$ per $N=5,6,7,8$: \textbf{\eqref{c} vale per tutti i sottospazi reali di dimensione $\le8$, per ogni $n$.}
+\end{teorema}
+\begin{proof}
+Sia $Z=\{(z_1,..,z_6)\in(\F_2^n)^6:\oplus z_a=0\}\cong(\F_2^n)^5$ tramite $z_i=x_i$, $z_6=\sigma:=\oplus_{i\le5}x_i$. Per $K=[5]\setminus\{j\}$ si ha $s_K=x_j\oplus\sigma$ e
+$T_K=\tau_{z_j\oplus z_6}\circ(j\,6)$, dove $(j\,6)$ scambia $z_j,z_6$ e $\tau_t$ trasla le sei coordinate di $t$. I $T_K$ e le trasposizioni $(i\,j)$ commutano con le traslazioni;
+nel settore $f(z+t)=(-1)^{b\cdot t}f(z)$ la trasformazione di gauge $f\mapsto(-1)^{b\cdot z_6}f$ manda $T_{[5]\setminus j}\mapsto(j\,6)$ e lascia invariate le $(i\,j)$:
+si ottiene una rappresentazione di $S_6$ in cui $\sum_KT_K$ è l'elemento di Jucys--Murphy $J_6=\sum_{j\le5}(j\,6)$. Sui vettori antisimmetrici per $S_5$ compaiono solo
+le rappresentazioni $(1^6)$ e $(2,1^4)$, dove $J_6$ vale il contenuto della casella aggiunta, $-5$ e $+1$. Infine ogni $K$ è contenuto in $N-4$ insiemi $J$ di cinque posizioni:
+$(N-4)\hat\FF_N=\sum_{|J|=5}(1-6\mathsf P_J)\le\binom N5$.
+\end{proof}
+
+\begin{congettura}[$F_N$]\label{c:FN} $\lambda_{\max}(\hat\FF_N|_{\Lambda^N})=\Pi(N)$ per ogni $N$ e ogni $D$.\end{congettura}
+Per raddoppio (un sottospazio complesso di dimensione $r$ è un sottospazio reale di dimensione $2r$ in $\R^{2D}$, con $e_\R=8e_\C$ e $E(2r)=8E(r)$) la Congettura \ref{c:FN} implica \eqref{c}
+per tutti i proiettori, reali e complessi. Numericamente: spettri completi a $D=8,16$; nel modello universale (funzioni con segno sulle basi ortonormali non ordinate di $\F_2^N$,
+dimensioni $6,32,288,4608,130560,6684672$ per $N=5,..,10$) l'autovalore massimo è $14$ per $N=9$ e $18{,}000000$ per $N=10$. Per $N=9$ il bound del Teorema \ref{t:S6} dà $25{,}2>14$:
+serve un meccanismo oltre $S_6$.
+
+\section{Il quadro $\cK$}\label{s:K}
+
+Per $Y\ge0$ reale simmetrica sia $\cK(Y)=QY^{\otimes4}Q$, operatore sul codice ($\dim=D^2$). Nella base delle coppie di Bell $\cK=t\circ t$ (prodotto di Hadamard),
+$t_{VW}=D^{-1}\Tr(V^\dagger YWY^T)$; $\Tr\cK(Y)$ è il funzionale di piano e $F(\mathrm{vec}\,Y)=D^2\Tr\cK(Y)^2$ per $\Tr Y^2=1$. Classicamente gli autovalori di $D\cK$ sono
+$\mathfrak c(a,b)=\sum_xy_xy_{x\oplus a}y_{x\oplus b}y_{x\oplus a\oplus b}$.
+\begin{teorema}\label{t:K}
+Per ogni $n$ e ogni $Y\ge0$:
+\begin{itemize}\itemsep0pt
+\item[(B)] $\lambda_{\max}(\cK(Y))\le\Tr Y^4/D$, stretto; più in generale $\bra\phi Y_1\otimes\cdots\otimes Y_4\ket\phi\le D^{-1}\sum_x\prod_jy_j^\downarrow(x)$ per $\phi$ nel codice.
+\item[(C)] $\cK(Y)\le\mathcal D_\pi:=Q(Y^2\otimes Y^2)_\pi Q$ per ciascuno dei tre accoppiamenti $\pi$; $\mathcal D_\pi$ è diagonale nella base di Bell di $\pi$ con elementi $\beta_{Y^2,Y^2}(V)/D$.
+\item[(D)] Gli autovalori di $\cK(Y)$ nei settori non totalmente simmetrici ($[2,2]$ e $[1^4]$) sono $\le\mathfrak c(0,1)/D=2\sum_i\mu_{2i}^2\mu_{2i+1}^2/D$.
+\item[(E)] Per $Y$ proiettore di rango $2^k$, lo spettro di $D\cK(Y)$ è debolmente maggiorato da quello classico ($\mathrm{MAJ}$-$\cK$ per spettri piatti diadici).
+\end{itemize}
+\end{teorema}
+\begin{proof}[Schema]
+(B) I vettori del codice hanno marginali a una copia massimamente misti (distanza $2$); Hölder per operatori commutanti e layer cake.
+(C) $\mathcal D_\pi-\cK=\frac12Q(Y_iY_j-Y_kY_l)^2Q\ge0$, perché $Q(A\otimes B\otimes1\otimes1)Q=Q(1\otimes1\otimes A\otimes B)Q$.
+(D) La parte dispari per $(12)$ è generata dai $\ket{\hat V\hat V}\rangle$, $V\in\fa$, dove $\cK=(\Lambda^2Y)\circ(\Lambda^2Y)$, e si usa il bound di Kramers del primo addendum.
+(E) Autovalori $\le r/D$ per (B) e $\Tr\cK(P)\le r^3/D$ per il taglio.
+\end{proof}
+La maggiorazione $\mathrm{MAJ}$-$\cK$ per spettri \emph{generali} è falsa (\S\ref{s:neg}); per spettri piatti non diadici resta aperta, e alla prima soglia richiede
+$\Tr(D\cK_{\rm sym}(P)-(r-1))_+\le1$ per $r$ dispari.
+
+\section{Risultati negativi}\label{s:neg}
+Elenco, per evitare di ripercorrerle, le strade escluse (parti precedenti della sessione, lettere (a)--(u), e nuove).
+{\small
+\begin{itemize}\itemsep0pt
+\item[(a)] Induzione su $n$ tramite valori singolari ordinati separatamente delle componenti di Pauli: falsa per $d\ge8$ (controesempio classico ``disallineato'').
+\item[(b)] Disuguaglianza di Clarkson generale per $E^*\circ\sigma$: falsa già classicamente.
+\item[(c)] Bound a blocchi per un proiettore, $E^*(c^2)+E^*(s^2)+6T^*+8E^*(cs)\le E(r)$: violato per $r=5,9,10,11$.
+\item[(d)] Maggiorazione dei quadrati dei valori medi di Pauli: falsa a $n=3$.
+\item[(e)] Rilassamento doppiamente stocastico: falso per $r$ non potenza di $2$ (dà solo $r^3$).
+\item[(f)] Inviluppo totalmente isotropo $\sum_SA_S^2$: supera il bound (stato di Bell, $2{,}5>1$).
+\item[(g)] Compressioni operatoriali ``max/min'' ($A\vee B,A\wedge B$) e a scambio controllato: non monotone; maggiorazione di Wigner: falsa con negatività; Hausdorff--Young: solo $r^3$.
+\item[(h)] ``Proprietà dell'inviluppo'' (profilo antisimmetrico nell'inviluppo convesso dei profili classici): falsa per $r=3,5$ ($D=8$).
+\item[(i)--(l)] Bound grezzi di soglia, rilassamenti sui soli moduli $|P_{x,x\oplus s}|$ ($22{,}5>21$ a $D=4$, $r=3$), estensione $S\subset S'$ diadico, induzione aggiungendo un vettore: falliscono.
+\item[(m)--(o)] Certificati di rango uno per la prima soglia di $\cK$ (anche simmetrizzati su $S_4$): falsi a $n=3$, $r=3$ (violazioni $0{,}082$ e $0{,}060$).
+\item[(p)--(u)] La mappa $X\mapsto QU^{\otimes4}XU^{\dagger\otimes4}Q$ è doppiamente sub-stocastica ma non basta; i conteggi simmetrizzati non sono co-ordinati; il rilassamento a codici MDS
+di distanza $2$ fallisce (cubi latini): la struttura di Pauli è essenziale; tre bound di Loewner MUB-diagonali non danno il conteggio dei piani; nessuna ``compressione quantistica a due punti''
+isospettrale; disuguaglianze operatoriali su $\Lambda^r\otimes\Lambda^r$ falliscono su stati entangled.
+\item[(v)] $\mathrm{MAJ}$-$\cK$ per spettri generali: \emph{falsa} già per $Y$ diagonale permutata ($n=3$: eccesso $0{,}067$ alla somma parziale $m=52$; $n=4$: $0{,}003$ a $m=208$).
+\item[(w)] Maggiorazione elemento per elemento di $|t_{VW}|$: falsa ($D=8$, $+0{,}016$ a $m=48$).
+\item[(x)] Bound a una misura (\S\ref{s:mis}), varianti con pinching o ordinamento a blocchi, bound $g_{2n}(|M|^\downarrow)$ sui moduli degli elementi di matrice: non stretti o falsi.
+\item[(y)] Analogo a tre parti dell'enunciato di piano: falso ($\ket{{+}{+}{+}}$ batte $\ket{000}$ per lo stato di parità): servono autodualità e simmetria di Hadamard.
+\item[(z)] Trucco della potenza tensoriale: dà solo $H\le\lim_Ng(\mu^{\otimes N})^{1/N}$ ($g$ è strettamente supermoltiplicativa).
+\item[(aa)] Monotonia per traccia parziale $\Phi_n(\psi_\varepsilon)\le\Phi_{n-1}(\Tr_1\psi_\varepsilon)$: falsa (coppie di Bell: $1$ contro $1/16$); nessuna simmetrizzazione ``canonica'' vertice per vertice
+è possibile, la scelta va coordinata da una parola del codice.
+\item[(bb)] Riduzione a un solo proiettore con Gowers--Cauchy--Schwarz, $\Phi(P_1,..,P_8)\le\prod_t\Phi(P_t^{\times8})^{1/8}$: vera ma con perdita per ranghi misti ($73$ contro $45$ a $D=4$, $r=3$).
+\item[(cc)] Induzione su un qubit termine a termine (disuguaglianza di raddoppio \eqref{radd}): perde a rango $3$ ($47{,}82>45$).
+\end{itemize}}
+
+\section{Verifiche numeriche}\label{s:num}
+Script in \texttt{scripts/addendum3/} (Python/NumPy; C per $N=10$). Esiti:
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\toprule
+controllo & esito\\
+\midrule
+Prop.\ \ref{p:gow}(i), $N=2,3,4$; forma cubo $=$ forma di Bell $=$ forma \eqref{info}, $n=1,2$ & accordo a precisione macchina (\texttt{checks5c.py})\\
+ranghi diadici: $N_n=\min_I\prod_Ir_\varepsilon$, $n=2,3$; formula del commutatore; marginale a sei vertici & vero su $200$ ottuple per taglia; $F=0{,}7623673818834773$ nei due modi (\texttt{checks5e.py})\\
+Teorema \ref{t:B}: frame prodotto, colonne permutate, basi adattive, $n=2,3$ & massimo di $F-g$: $-0{,}229$ ($n=2$), $-0{,}346$ ($n=3$) (\texttt{checks5d.py})\\
+Teorema \ref{t:A}, blocchi non commutanti, $n=2$; disuguaglianza \eqref{radd}; valori $45/47{,}82$ & massimo di $\Phi-N$: $-4\cdot10^{-15}$; rapporto massimo $0{,}8375$ (\texttt{checks6.py})\\
+Prop.\ \ref{p:reale} (identità reale), $D=8$, $r=4,5,6$ & accordo a $10^{-10}$ (\texttt{checks6.py})\\
+Prop.\ \ref{p:xor}, Cor.\ \ref{c:piatte}, $1{+}1$ e $2{+}2$ qubit & mai violati; massimo $F-g$: $-0{,}0062$ / $-0{,}180$ (\texttt{checks5b.py})\\
+Teorema \ref{t:soglia} (entrambi i profili), CM3, $\mathcal G$, $n=2,3$ & eccesso massimo $\le4{,}5\cdot10^{-13}$ (\texttt{checks5.py})\\
+spettro di $\hat\FF_N$: $D=8$ ($N=4..7$), $D=16$ ($N=5,6$); modello universale $N=9,10$ & $\Lambda^5$: autovalori $+1,-5$; massimi $14$ e $18{,}000000$ (\texttt{fhat.py}, \texttt{c10/})\\
+Teorema \ref{t:K}; $P_m$ per bandiere (frame comune $U$ complesso) a $n=2$, ricerca avversaria su tutte le $1995$ ottuple di ranghi & nessuna violazione (eccesso $\le4{,}5\cdot10^{-13}$) (\texttt{checks4.py}, \texttt{lin8.py})\\
+controesempi (v), (w), (m)--(o) & \texttt{majK\_perm.py}, \texttt{em\_perm.py}, \texttt{cert1\_adv.py}, \texttt{cert2\_adv.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+I test dei Teoremi \ref{t:A}--\ref{t:B} sono campionamenti casuali di coerenza (i teoremi sono dimostrati), non ricerche avversarie.
+
+\section{Stato della dimostrazione}\label{s:stato}
+\textbf{Dimostrato per ogni $n$:} $P_m$ per ranghi diadici; $P_m$ e CB per frame localmente adattivi a meno di Clifford (Teoremi \ref{t:Aad}, \ref{t:B}); CB per unitari unilaterali a
+diagonali XOR piatte; il passo induttivo $P(k)\wedge P(m)\Rightarrow P_m$ a $k+m$ qubit per proiettori diagonali a blocchi; prima soglia del livello piano; \eqref{c} per sottospazi reali di
+dimensione $\le8$ e per i ranghi del secondo addendum.
+
+\noindent\textbf{Non dimostrato:} CB in generale. Tre enunciati, ciascuno sufficiente per la parte indicata:
+\begin{enumerate}\itemsep0pt
+\item \emph{$P_m$ per frame controllati} ($W_0\ne W_1$ nella \S\ref{s:limiti}), cioè il passo $P(n-1)\Rightarrow P(n)$ senza ipotesi di blocchi: chiuderebbe CB. Il primo caso è
+la forma \eqref{kraus} con due frame per vertice; \eqref{radd} mostra che ogni argomento che tratta separatamente le $16$ combinazioni di frame perde.
+\item \emph{$\beta$-MAJ} (Congettura \ref{c:bmaj}): chiuderebbe il livello piano e il caso a sei vertici; mancano le soglie intermedie (Osservazione \ref{o:fock}).
+\item \emph{$(F_N)$} (Congettura \ref{c:FN}): chiuderebbe \eqref{c}; è un problema spettrale finito per ogni $N$ nel commutante del Clifford reale.
+\end{enumerate}
+Il livello piano \eqref{c} è \emph{necessario} per CB (è $P_m$ con quattro identità), quindi nessuna dimostrazione di CB può evitarlo.
+\end{document}
