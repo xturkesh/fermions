@@ -32,8 +32,8 @@
 \maketitle
 
 \noindent\textbf{La congettura non è chiusa.} Questo addendum contiene tre cose, tutte valide per ogni $n$:
-un nuovo teorema (\S1), un criterio sufficiente nuovo con i casi in cui lo so dimostrare (\S2), e una formulazione del problema a rango fissato
-che non dipende da $n$ (\S3). Nessun conto numerico è stato eseguito. Notazione di A3 e A4: $D=2^n$, $\Phi_n$ forma cubo, $N_n$ conteggio classico,
+un nuovo teorema (\S1), un criterio di depolarizzazione che vale in alcune famiglie ma \emph{è falso in generale} (\S2, con il controesempio), e una formulazione del problema a rango fissato
+che non dipende da $n$ (\S3). \emph{Versione corretta:} la prima stesura lasciava aperto il criterio della \S2; ora è confutato. Notazione di A3 e A4: $D=2^n$, $\Phi_n$ forma cubo, $N_n$ conteggio classico,
 $G(Y)=\Phi_n(Y,\dots,Y)$ (con le quattro coniugazioni), $g(\mu)=\Phi_n^{\cl}(\mu^\downarrow)$, $\Def(Y)=g(\sigma(Y))-G(Y)$.
 
 \section{Buche diadiche}
@@ -83,7 +83,7 @@ Per $X\ge0$ e $t\ge0$: $\frac{d}{dt}\Def(X+t\,1)=8\,\mathfrak D_7(X+t\,1)$. Quin
 \begin{equation}\label{avg}
 D\cdot\Def(X)\ \ge\ \Tr X\cdot\mathfrak D_7(X),
 \end{equation}
-allora CB vale per ogni spettro.
+allora CB vale per ogni spettro. L'ipotesi però è falsa in generale (Proposizione \ref{p:contro}).
 \end{itemize}
 \end{proposizione}
 \begin{proof}
@@ -117,7 +117,26 @@ $\frac A2\pm\frac7{12}y^3$, $b=\frac{21y^2-14y^4}{18}$ e $7-2b$, dove $A=\frac{2
 (iii) Lì $\Def=6144(7s^4+38s^2-8s+27)$ e \eqref{avg} è $6144(\frac72s^4+\frac{57}2s^2-7s+27)\ge0$.
 \end{proof}
 In (ii) CB segue quindi dalla sola positività dei pattern, senza limiti di taglio sui sei, sette e otto vertici.
-Non so dimostrare \eqref{avg} in generale; \emph{non è stata verificata numericamente}.
+
+\begin{proposizione}[controesempio]\label{p:contro}
+La \eqref{avg} è falsa in generale. Per $D=4$ sia $X=\ket{00}\bra{00}+\varepsilon\ket v\bra v$ con $v=\cos\theta\ket{01}+\sin\theta\ket{10}$ e $\sigma=\sin^22\theta$. Allora, esattamente,
+\[
+\Def(X)=14\varepsilon^4\Big(\sigma-\frac{\sigma^2}4\Big)+\varepsilon^8(1-F^2),\qquad
+\mathfrak D_7(X)=\frac{21}4\varepsilon^3\sigma+7\varepsilon^4\Big(\sigma-\frac{\sigma^2}4\Big)+\varepsilon^7(1-S),
+\]
+con $F=1-\sigma+\sigma^2$ e $F^2\le S\le1$. Per $\varepsilon\le\frac1{10}$ e $\sigma$ piccolo, $4\,\Def(X)<(1+\varepsilon)\,\mathfrak D_7(X)$.
+\end{proposizione}
+\begin{proof}
+Un cubo con alcuni vertici in $00$ e gli altri in $\{01,10\}$ ha per immagine un punto oppure una retta $\{00,x\}$ con molteplicità $4+4$: l'immagine piana richiederebbe due vertici in $11$.
+Quindi in $G(X)$ sopravvivono solo l'insieme vuoto, i $14$ piani (ampiezza $\cos^4\theta+\sin^4\theta=1-\sigma/2$) e tutto il cubo, e nella forma a sette vertici solo i pattern con
+tre o quattro fattori $v$ su un piano (ampiezze al quadrato $\cos^6\theta+\sin^6\theta=1-\frac34\sigma$ e $(1-\sigma/2)^2$) e quello con sette. Al primo ordine in $\sigma$ i due membri sono
+$56\varepsilon^4\sigma$ e $(1+\varepsilon)(\frac{21}4\varepsilon^3+7\varepsilon^4)\sigma$, a meno di termini $\varepsilon^7,\varepsilon^8$.
+\end{proof}
+Il meccanismo è generale: vicino a un punto CB, per una rotazione fra due autovettori con ampiezze $\mu_x>\mu_y$, $\Def\simeq8\theta^2(\mu_x-\mu_y)(\tau_x-\tau_y)$ e
+$\mathfrak D_7\simeq7\theta^2(\mu_x-\mu_y)(\varsigma_x-\varsigma_y)$, dove $\tau$ e $\varsigma$ sono i valori classici del vertice libero con sette e con sei fattori:
+quando $\mu_x$ è piccolo e $\mu_y=0$ il secondo ha una potenza di $\mu_x$ in meno. Il difetto normalizzato \emph{non} è quindi monotono sotto depolarizzazione.
+Un test numerico casuale a uno e due qubit ($300$ campioni ciascuno, unitari casuali) non aveva mostrato violazioni: il controesempio sta in un angolo che il campionamento casuale non vede.
+Restano vere la Proposizione \ref{p:trasl}(a),(b) e la Proposizione \ref{p:avg}.
 
 \section{Rango fissato: un problema dei momenti che non dipende da $n$}
 
@@ -146,11 +165,10 @@ $\Tr(\mathcal Q_V-2)_+\le1$ per $\mathcal Q_V=\int A^{\otimes4}d\nu_V$, insieme 
 \section{Stato}
 
 \textbf{Dimostrato in A4 e qui, per ogni $n$:} CB a $\alpha=2$ per eccesso di nullità $\le2$; $P_m$ per otto proiettori di rango $D-2^j$ con $2^j\le D/4$ (anche con l'identità in alcuni vertici) e CB per due livelli con coda diadica;
-il criterio \eqref{avg} nei casi della Proposizione \ref{p:avg}.
+la \eqref{avg} nei casi della Proposizione \ref{p:avg}, e la sua falsità in generale (Proposizione \ref{p:contro}).
 
-\noindent\textbf{Aperto:} il passo di strato $P(\ell)\Rightarrow P(\ell+1)$ (A4, Problema 6). Tre enunciati, ciascuno sufficiente per CB o per una sua parte, tutti indipendenti da $n$:
+\noindent\textbf{Aperto:} il passo di strato $P(\ell)\Rightarrow P(\ell+1)$ (A4, Problema 6). Due enunciati parziali, indipendenti da $n$:
 \begin{enumerate}\itemsep0pt
-\item la \eqref{avg} per ogni $X\ge0$ (implica CB);
 \item il livello piano per spettri generali, $\sum_W(\Tr WX)^4\le\sum_b\hat\lambda^\downarrow(b)^4$: è necessario per CB (coefficiente $\delta_4$) e nel quaderno è dimostrato per una contrazione;
 \item l'eliminazione del padding a rango fissato nella forma della \S3.
 \end{enumerate}
