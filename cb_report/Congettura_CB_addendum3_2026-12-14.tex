@@ -61,7 +61,8 @@ formano basi prodotto \emph{adattive a una via} (in particolare: prodotti di uni
 qualunque per lato, quindi circuiti Clifford con al più una porta $T$ per lato; rotazioni di Pauli commutanti con parti $X$ indipendenti).
 È il primo risultato della sessione che vale per ogni $n$, ogni spettro e una famiglia continua di unitari su entrambi i lati.
 \item[(T3)] \emph{$P_m$ per tutti i ranghi diadici} (Teorema \ref{t:diad}), \emph{teorema a un qubit} (Teorema \ref{t:n1}),
-\emph{teorema classico per ogni codice lineare} (Teorema \ref{t:cl}).
+\emph{teorema classico per ogni codice lineare} (Teorema \ref{t:cl}); \emph{$P_m$ a due qubit per tutti i proiettori}, con certificati esatti di programmazione lineare
+(Teorema \ref{t:P2}), da cui: $P_m$ per ogni $n$ con ranghi multipli di $D/4$, e CB per prodotti di unitari \emph{arbitrari a due qubit} (Corollario \ref{c:blocchi}); $P_m$ per otto proiettori di rango $D-1$ (Teorema \ref{t:buca}).
 \item[(T4)] \emph{Monotonia forte sotto misura} (\S\ref{s:mis}): bound ``XOR--diagonale'' e CB per unitari unilaterali a diagonali XOR piatte;
 identità per le rotazioni di Pauli (porta $T$).
 \item[(T5)] \emph{Livello piano} (\S\ref{s:piano}--\ref{s:reale}): teorema della prima soglia (Stone--von Neumann), interpolazione
@@ -462,13 +463,75 @@ Teorema \ref{t:soglia} (entrambi i profili), CM3, $\mathcal G$, $n=2,3$ & eccess
 spettro di $\hat\FF_N$: $D=8$ ($N=4..7$), $D=16$ ($N=5,6$); modello universale $N=9,10$ & $\Lambda^5$: autovalori $+1,-5$; massimi $14$ e $18{,}000000$ (\texttt{fhat.py}, \texttt{c10/})\\
 Teorema \ref{t:K}; $P_m$ per bandiere (frame comune $U$ complesso) a $n=2$, ricerca avversaria su tutte le $1995$ ottuple di ranghi & nessuna violazione (eccesso $\le4{,}5\cdot10^{-13}$) (\texttt{checks4.py}, \texttt{lin8.py})\\
 controesempi (v), (w), (m)--(o) & \texttt{majK\_perm.py}, \texttt{em\_perm.py}, \texttt{cert1\_adv.py}, \texttt{cert2\_adv.py}\\
+Teorema \ref{t:P2}: programma lineare, $n=2$, tutte le $271$ classi; $n=3,4$ (campioni) & $n=2$: stretto, certificati esatti; $n=3$: $38/158$ non stretti; $n=4$: $63$ contro $45$ (\texttt{lp2\_exact*.py}, \texttt{lpcube*.py})\\
 \bottomrule
 \end{tabular}
 \end{center}
 I test dei Teoremi \ref{t:A}--\ref{t:B} sono campionamenti casuali di coerenza (i teoremi sono dimostrati), non ricerche avversarie.
 
+\section{Programmazione lineare sui marginali esatti}\label{s:lp}
+
+Per proiettori $P_\varepsilon$ di rango $r_\varepsilon$ sia $\mu$ la distribuzione su $\{0,1\}^8$ degli esiti ``dentro/fuori'' delle misure $\{P_\varepsilon,1-P_\varepsilon\}$ sullo stato--cubo,
+$x_\varepsilon\in\{0,1\}$, $x_T=\prod_{\varepsilon\in T}x_\varepsilon$, $p_\varepsilon=r_\varepsilon/D$; allora $\Phi_n(P)=D^4\mu(1^8)$. Per ogni $n$ e ogni scelta dei proiettori valgono \emph{esattamente}:
+\begin{itemize}\itemsep0pt
+\item[(i)] $\mathbb E[x_S]=\prod_{\varepsilon\in S}p_\varepsilon$ per ogni $S$ indipendente ($|S|\le3$, oppure $|S|=4$ non complanare): il marginale dello stato--cubo su $S$ è massimamente misto;
+\item[(ii)] $\mathbb E[x_\pi x_v]=p_v\,\mathbb E[x_\pi]$ per ogni piano $\pi$ e ogni vertice $v\notin\pi$: le sole parole di $\RM(1,3)$ con supporto in $\pi\cup\{v\}$ sono $0$ e $1_\pi$, quindi $\rho_{\pi\cup v}=\rho_\pi\otimes1/D$.
+\end{itemize}
+Sia $L(p)$ il massimo di $\mu(1^8)$ sulle distribuzioni che soddisfano (i)--(ii) (un programma lineare in $256$ variabili, indipendente da $n$). Allora $\Phi_n(P)\le D^4L(r/D)$ per ogni $n$.
+
+\begin{teorema}[$P(2)$]\label{t:P2}
+Per ogni $k\in\{1,2,3,4\}^8$: $\ 4^4L(k/4)=N_2(k)$. Quindi \textbf{la Congettura \ref{c:Pm} vale a due qubit per tutte le ottuple di proiettori}, e
+\textbf{per ogni $n$ vale per tutte le ottuple di ranghi multipli di $D/4$}, $r_\varepsilon\in\{D/4,D/2,3D/4,D\}$.
+\end{teorema}
+\begin{proof}
+Dimostrazione assistita dal calcolatore, in aritmetica esatta: per ciascuna delle $271$ orbite di $\{1,2,3,4\}^8$ sotto il gruppo affine del cubo (ordine $1344$) si esibisce un certificato duale razionale,
+cioè coefficienti $y$ con $\sum_ky_kA_k(\omega)\ge1[\omega=1^8]$ per ogni $\omega\in\{0,1\}^8$ e $\sum_ky_kb_k=N_2(k)/4^4$, dove $(A_k,b_k)$ sono i vincoli (i)--(ii)
+(script \texttt{lp2\_exact.py}, \texttt{lp2\_exact2.py}: $243+28$ certificati verificati con frazioni esatte). Per $r_\varepsilon=k_\varepsilon D/4$ si usa $N_n(kD/4)=(D/4)^4N_2(k)$.
+\end{proof}
+
+\begin{corollario}[blocchi di due qubit]\label{c:blocchi}
+I Teoremi \ref{t:Aad} e \ref{t:B} valgono con basi adattive \emph{a blocchi di uno o due qubit}: i qubit sono divisi in blocchi ordinati di taglia $\le2$ e la base (arbitraria) di ciascun blocco
+dipende dalle etichette dei blocchi precedenti. In particolare, per ogni $n$ e ogni spettro, $F\le g(\mu)$ per
+$U_A=C_A(V_1\otimes V_2\otimes\cdots)$, $U_B=C_B(V'_1\otimes V'_2\otimes\cdots)$ con $V_i,V_i'$ unitari \emph{arbitrari} su uno o due qubit e $C_A,C_B$ Clifford.
+\end{corollario}
+\begin{proof} Teorema \ref{t:A} con $k\le2$, usando $P(1)$ e $P(2)$. \end{proof}
+
+\begin{teorema}[una buca]\label{t:buca}
+Per ogni $n$, $P_m$ vale per otto proiettori di rango $D-1$.
+\end{teorema}
+\begin{proof}
+Sia $x_\varepsilon$ l'indicatore dell'esito ``buca'' $\ket{h_\varepsilon}\bra{h_\varepsilon}$ e sia $\hat H=\sum_\varepsilon x_\varepsilon$.
+Per inclusione--esclusione, usando (i)--(ii) e il valore classico $D^{-\mathrm{rk}\,T}$ di $\mathbb E[x_T]$ per gli insiemi $T$ che non contengono un piano,
+\begin{multline*}
+\frac{N_n(D-1)-\Phi_n(1-h_\varepsilon)}{D^4}=\Big(1-\frac4D\Big)\sum_\pi\big(D^{-3}-\mathbb E[x_\pi]\big)\\
++\frac{21}{D^4}-\mathbb E\Big[\tbinom{\hat H}6-\tbinom{\hat H}7+\tbinom{\hat H}8\Big].
+\end{multline*}
+Il primo termine è $\ge0$ per il bound di taglio. La funzione $\binom{\hat H}6-\binom{\hat H}7+\binom{\hat H}8$ vale $0,1,6,21$ per $\hat H\le5,=6,=7,=8$, mentre il numero di insiemi d'informazione contenuti
+nell'insieme delle buche vale $\ge0,12,28,56$: quindi è $\le\frac38\sum_Ix_I$, la cui media è $\frac38\cdot56\,D^{-4}=21D^{-4}$.
+\end{proof}
+
+\begin{osservazione}[limiti del metodo]
+A $n=3$ il programma (i)--(ii) non è stretto ($38$ ottuple su $158$; per esempio $325$ contro $313$ per $r_\varepsilon=5$); aggiungendo come ipotesi il livello piano con quattro proiettori (per tutti i pattern dentro/fuori)
+resta non stretto in $17$ casi su $408$ (scarti $\le12$), e a $n=4$ fallisce già per $r_\varepsilon=3$ ($63$ contro $45$). \emph{Il livello cubo non segue quindi dal livello piano più i marginali}: per ranghi piccoli
+i vincoli sui marginali ammettono strutture di tipo $\mathbb Z_3$ (cubi latini), escluse solo dalla struttura di parità dei Pauli (Kramers, Stone--von Neumann).
+\end{osservazione}
+
+\begin{proposizione}[$\beta$-MAJ per ranghi uguali $2^k-1$]\label{p:bmaj}
+Per coppie di proiettori dello stesso rango $r\in\{2^k-1,2^k\}$ la Congettura \ref{c:bmaj} vale per ogni $n$ (entrambi i profili). Ne seguono, per ogni $n$, il livello piano con quattro proiettori indipendenti
+e il caso a sei vertici di $P_m$ quando le coppie hanno ranghi uguali di questo tipo.
+\end{proposizione}
+\begin{proof}
+Per $r=2^k$ il profilo classico è il più concentrato compatibile con $0\le\beta\le r$, $\sum_W\beta=Dr^2$. Per $r=2^k-1$, con $\tau=\sum_W(\beta-(r-1))_+\le D$ (Teorema \ref{t:soglia}) e
+$(x-t)_+\le x\frac{r-1-t}{r-1}$ su $[0,r-1]$: $\sum_W(\beta-t)_+\le\tau+\frac{r-1-t}{r-1}(Dr^2-\tau)\le D[1+(r+1)(r-1-t)]$, che è il valore classico
+($c_{r,r}(0)=r$, $c_{r,r}(a)=r-1$ per $0<a<2^k$). I profili classici sono co-ordinati in $a$, quindi la maggiorazione passa ai prodotti.
+\end{proof}
+Per ranghi diversi la soglia più alta richiede un bound di \emph{impacchettamento}: per esempio per ranghi $(3,2)$ segue dal bound di Kramers
+($\sum_W(\beta-1)_+\le\sum_W\|\Lambda^2K_W\|_F^2=D^2\sum_{V\in\fa}a_Vb_V\le2D$), e in generale da
+$\|\Tr_{\rm cm}\Lambda^{k}P\|_\infty\le\#\{a:[0,k)\oplus a\subset[0,r)\}$ ($k$ dispari), che resta congetturale.
+
 \section{Stato della dimostrazione}\label{s:stato}
-\textbf{Dimostrato per ogni $n$:} $P_m$ per ranghi diadici; $P_m$ e CB per frame localmente adattivi a meno di Clifford (Teoremi \ref{t:Aad}, \ref{t:B}); CB per unitari unilaterali a
+\textbf{Dimostrato per ogni $n$:} $P_m$ per ranghi diadici, per ranghi multipli di $D/4$ e per otto proiettori di rango $D-1$ (Teoremi \ref{t:diad}, \ref{t:P2}, \ref{t:buca});
+$P_m$ e CB per frame localmente adattivi, anche a blocchi di due qubit arbitrari, a meno di Clifford (Teoremi \ref{t:Aad}, \ref{t:B}, Corollario \ref{c:blocchi}); CB per unitari unilaterali a
 diagonali XOR piatte; il passo induttivo $P(k)\wedge P(m)\Rightarrow P_m$ a $k+m$ qubit per proiettori diagonali a blocchi; prima soglia del livello piano; \eqref{c} per sottospazi reali di
 dimensione $\le8$ e per i ranghi del secondo addendum.
 
