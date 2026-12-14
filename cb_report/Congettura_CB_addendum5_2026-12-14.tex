@@ -162,6 +162,13 @@ Ma hanno $\int(\det A)^2d\nu=3>1$: sono escluse da (b), cioè dal fatto che il g
 $\Tr(\mathcal Q_V-2)_+\le1$ per $\mathcal Q_V=\int A^{\otimes4}d\nu_V$, insieme a $\mathcal Q_V\le3$ e $\Tr\mathcal Q_V\le21$ (già noti).
 \end{osservazione}
 
+\begin{osservazione}[controllo numerico del padding]
+Su autorizzazione esplicita ho eseguito una sola ricerca avversaria in dimensione $16$ (ascesa del gradiente sulla varietà di Stiefel, partenze casuali e partenze CB perturbate;
+script \texttt{scripts/addendum5/pad.py}). Per i ranghi piatti $r=3,5,6,7$ il massimo trovato di $G(P)$ è $45$, $313$, $720$, $1477$, uguale a $N(r)$ a sei cifre;
+per due spettri casuali di rango $3$ il massimo trovato non supera il valore CB (rapporti $0{,}991$ e $1{,}000$). Nessun superamento.
+È il primo controllo del regime con padding non piatto: la verifica a $3+n_B$ qubit e il \S273 del quaderno non lo coprono. Non è una dimostrazione.
+\end{osservazione}
+
 \section{Stato}
 
 \textbf{Dimostrato in A4 e qui, per ogni $n$:} CB a $\alpha=2$ per eccesso di nullità $\le2$; $P_m$ per otto proiettori di rango $D-2^j$ con $2^j\le D/4$ (anche con l'identità in alcuni vertici) e CB per due livelli con coda diadica;
