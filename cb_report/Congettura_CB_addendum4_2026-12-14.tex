@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+\theoremstyle{definition}
+\newtheorem{osservazione}[teorema]{Osservazione}
+\newtheorem{problema}[teorema]{Problema}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\NL}{\mathrm{NL}}
+\newcommand{\Ut}{U^3}
+
+\title{Congettura CB --- Quarto addendum\\[2pt]
+\large dalla nullità non locale all'ordine $\alpha=2$: il nucleo magico}
+\author{}
+\date{14 dicembre 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{La congettura non è chiusa.} Non ho una dimostrazione di $H\le g$ per ogni $n$ e ogni spettro.
+Questo addendum risponde alla domanda ``partire dalla nullità non locale e portare la soglia a $\alpha=2$''.
+Gli enunciati valgono per ogni $n$ e ogni spettro e non dipendono da conti a taglie piccole.
+Notazione e riferimenti (``A3'') come nel terzo addendum: $F$ purezza stabilizzatrice, $g(\mu)=F(\sum_i\mu_i\ket{ii})$,
+$\Phi_n$ forma cubo, $P(\ell)$ = ``la Congettura $P_m$ vale a $\ell$ qubit per tutte le ottuple di proiettori''.
+Sono teoremi: $P(1)$ (A3, teorema a un qubit) e $P(2)$ (A3, Teorema $P(2)$: certificati esatti di programmazione lineare, assistito dal calcolatore).
+
+\section{Il risultato: per nullità data, $\alpha=2$ è un enunciato finito}
+
+Nel teorema di soglia delle note sulla nullità la soglia $a_*=2+(k+6)\ln2/\varepsilon$ dipende dallo spettro attraverso il gap $\Delta$.
+A $\alpha=2$ la dipendenza dallo spettro e da $n$ si può eliminare del tutto, stratificando l'orbita secondo le simmetrie di Pauli esatte dello stato.
+
+\begin{teorema}[nucleo magico]\label{t:nucleo}
+Sia $\psi$ uno stato puro di $n_A+n_B$ qubit con spettro di Schmidt $\mu$. Sia $\mathfrak s_A$ il massimo numero di operatori di Pauli su $A$
+indipendenti, commutanti fra loro e commutanti con $\rho_A$; analogamente $\mathfrak s_B$. Poniamo $\ell_A=n_A-\mathfrak s_A$, $\ell_B=n_B-\mathfrak s_B$
+(\emph{taglie dei nuclei}). Se valgono $P(\ell_A)$ e $P(\ell_B)$, allora
+\[
+F(\psi)\le g(\mu).
+\]
+In particolare, senza ipotesi, $F(\psi)\le g(\mu)$ ogni volta che $\ell_A,\ell_B\le2$, per ogni $n_A,n_B$ e ogni $\mu$.
+\end{teorema}
+\begin{proof}
+Sia $M$ la matrice dei coefficienti, $\rho_A=MM^\dagger$. Per A3, proposizione sulla forma di Gowers, punto (iv) (Cauchy--Schwarz fra $A$ e $B$; se $n_A\ne n_B$ si aggiungono qubit $\ket0$ al lato più piccolo: $F$, $\mu$ e le taglie dei nuclei non cambiano),
+$F(\psi)^2\le F(\mathrm{vec}\,\rho_A^{1/2})\,F(\mathrm{vec}\,(\rho_B^{T})^{1/2})$; la trasposizione manda Pauli in $\pm$Pauli, quindi basta trattare $Y=\rho_A^{1/2}$.
+Siano $W_1,\dots,W_{\mathfrak s}$ i Pauli commutanti con $\rho_A$ (quindi con $Y$) e $C$ un Clifford con $CW_iC^\dagger=Z_i$.
+Per l'invarianza di Clifford (stessa proposizione, punto (iii)) possiamo sostituire $Y$ con $CYC^\dagger$, che commuta con $Z_1,\dots,Z_{\mathfrak s}$:
+\[
+Y=\sum_{z\in\F_2^{\mathfrak s}}\ket z\bra z\otimes Y_z,\qquad Y_z\ge0\ \text{su}\ \ell_A\ \text{qubit}.
+\]
+I proiettori spettrali $1[Y>t]=\sum_z\ket z\bra z\otimes1[Y_z>t]$ sono diagonali a blocchi. Per il layer cake (A3, \S1), $F(\mathrm{vec}\,Y)$ è l'integrale su
+$t\in\mathbb R_+^8$ di $\Phi_n$ calcolata su otto di questi proiettori (quattro coniugati). Il teorema di disaccoppiamento di A3 con $k=\mathfrak s$, $m=\ell_A$ e basi computazionali
+richiede $P(\ell_A)$ per le ottuple di blocchi e il teorema classico di A3 sui $\mathfrak s$ qubit di etichetta, e dà $\Phi_n\le N_n(\mathrm{rk}\,1[Y>t_\varepsilon])$.
+Integrando, $F(\mathrm{vec}\,Y)\le\Phi_n^{\cl}(\lambda^\downarrow(Y))=g(\mu)$.
+\end{proof}
+
+\begin{corollario}[eccesso di nullità]\label{c:ecc}
+Sia $\nu(\psi)=n-\log_2|G_\psi|$ la nullità stabilizzatrice e $\nu_\NL(\mu)=k=\lceil\log_2r\rceil-e$ la nullità non locale. Allora
+$\max(\ell_A,\ell_B)\le\nu(\psi)-\nu_\NL(\mu)$. Quindi
+\[
+P(j)\ \Longrightarrow\ F(\psi)\le g(\mu)\ \text{ per ogni $n$, ogni $\mu$ e ogni stato dell'orbita con }\ \nu(\psi)\le\nu_\NL(\mu)+j ,
+\]
+e \textbf{senza ipotesi CB vale a $\alpha=2$ su tutti gli stati dell'orbita con $\nu(\psi)\le\nu_\NL+2$}.
+\end{corollario}
+\begin{proof}
+Per la forma normale bipartita del \emph{Code lemma} il gruppo $G_\psi$ è, a meno di Clifford locali, generato da $z_A+z_B$ zeri locali, $b$ coppie di Bell e $c$ controlli condivisi $ZZ$,
+con $\ell'_A,\ell'_B$ qubit liberi e $\nu(\psi)=c+\ell'_A+\ell'_B$. Se $P_A\otimes P_B\in G_\psi$ allora $P_A\rho_AP_A=\rho_A$: gli $z_A$ zeri, un generatore per coppia di Bell
+e i $c$ controlli danno $n_A-\ell'_A$ Pauli commutanti che commutano con $\rho_A$, cioè $\ell_A\le\ell'_A$. Il rango soddisfa $r\le2^{b+c+\min(\ell'_A,\ell'_B)}$ e
+ogni molteplicità è divisibile per $2^b$, quindi $b\le e$ e $k\le c+\min(\ell'_A,\ell'_B)$; allora $\max(\ell'_A,\ell'_B)=\nu(\psi)-c-\min(\ell'_A,\ell'_B)\le\nu(\psi)-k$.
+\end{proof}
+
+\begin{corollario}[Clifford più rotazioni]\label{c:rot}
+Sia $U_A=C_A\prod_{j}e^{i\theta_jP_j}$ con $C_A$ Clifford, angoli arbitrari e Pauli $P_j$ le cui parti $X$ generano uno spazio di dimensione $h_A$; analogamente $U_B$.
+Allora $\ell_A\le h_A$, $\ell_B\le h_B$. In particolare CB vale a $\alpha=2$, per ogni $n$ e ogni $\mu$, per circuiti locali Clifford con al più due porte $T$
+(o due rotazioni di Pauli arbitrarie) per lato, e più in generale se $h_A,h_B\le2$ con un numero qualunque di rotazioni.
+\end{corollario}
+\begin{proof}
+$\rho_A=U_A\Lambda^2U_A^\dagger$; gli $Z^b$ con $b$ ortogonale alle parti $X$ dei $P_j$ commutano con le rotazioni e con $\Lambda^2$, quindi $C_AZ^bC_A^\dagger$ commuta con $\rho_A$:
+$\mathfrak s_A\ge n_A-h_A$.
+\end{proof}
+
+\paragraph{Lettura.} La dimostrazione di soglia dice: dato lo spettro e la nullità minima $k$, esiste $a_*$. Il Teorema \ref{t:nucleo} dice: dato l'\emph{eccesso} di nullità $j$ dello stato concorrente,
+$\alpha=2$ vale per ogni $n$ e ogni spettro non appena vale l'enunciato finito $P(j)$, in dimensione $2^j$. Lo strato $j=0$ è il teorema in codice (disuguaglianze di Walsh);
+$j=1,2$ sono dimostrati. Lo strato generico ha $j=n_A$: la soglia $2$ per tutti gli stati segue da $P(j)$ per ogni $j$, cioè dalla Congettura $P_m$.
+
+\section{Perché la soglia non scende a $2$ stringendo le costanti}
+
+Nei quattro passi della dimostrazione di soglia, $\alpha$ entra in due punti.
+\emph{Passo 1} (trovare il codice): si usa $(1-\varepsilon)^{\alpha-2}\le2^{-k-6}$ per forzare più di $T/2$ quasi-controlli. A $\alpha=2$ il fattore vale $1$: un concorrente generico non ha alcun
+quasi-controllo e non è vicino ad alcun codice.
+\emph{Passi 3--4} (guadagno fuori dai controlli contro perdita sui controlli): il guadagno è stimato con $8D\alpha\eta(1-\varepsilon)^{\alpha-2}$, la perdita con $T\alpha\eta/(1+4\alpha\eta)$;
+a $\alpha=2$ il rapporto delle due stime è $8D/T=2^{k+3}>1$. Il confronto vero al primo ordine in $\eta$ è l'ottimalità locale al secondo ordine dell'ottimo in codice nelle direzioni trasverse:
+se vale, vale per cancellazioni esatte e non per stime di taglia.
+Il \emph{Passo 2} invece sopravvive a $\alpha=2$ in forma più forte (Proposizione \ref{p:sind}), e il Passo 1 è sostituito dalla stratificazione del Teorema \ref{t:nucleo}, che usa i controlli esatti e non la vicinanza.
+
+\section{Il Passo 2 a $\alpha=2$ e il lemma che manca}
+
+$F^{1/8}=\|\cdot\|_{\Ut}$ è la norma di Gowers $\Ut$ del vettore delle ampiezze in una base stabilizzatrice (A3, forma di Gowers, punto (i)); in particolare è convessa e invariante per Pauli. Scrivo $\langle f_\omega\rangle_{\Ut}$ per la forma $8$-lineare associata, somma sui cubi $x$ di $\F_2^N$ di $\prod_\omega f_\omega(x_\omega)$ con quattro fattori coniugati, così che $F(\phi)=\langle\phi,\dots,\phi\rangle_{\Ut}$.
+
+\begin{lemma}[sindromi]\label{l:sind}
+Sia $\phi$ uno stato, $G$ un gruppo abeliano di Pauli, $\phi=\sum_z\phi_z$ la decomposizione in sindromi ($\phi_z=\Pi_z\phi$, non normalizzati, $\pi_z=\|\phi_z\|^2$).
+\begin{itemize}\itemsep0pt
+\item[(a)] $\|\phi_z\|_{\Ut}\le\|\phi\|_{\Ut}$, cioè $\pi_z^4F(\hat\phi_z)\le F(\phi)$ per ogni $z$.
+\item[(b)] $F(\phi)=\sum_{Z}\langle\phi_{Z_\omega}\rangle_{\Ut}$, somma sui cubi $Z=(z\oplus\omega\cdot h)_{\omega\in\{0,1\}^3}$ del gruppo delle sindromi, con
+$|\langle\phi_{Z_\omega}\rangle_{\Ut}|\le\prod_\omega\|\phi_{Z_\omega}\|_{\Ut}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) $\Pi_z=|G|^{-1}\sum_{g\in G}\chi_z(g)g$ è una media di Pauli con segni: convessità e invarianza. (b) A meno di un Clifford $G$ è generato da $Z_1,\dots,Z_c$; in un cubo di $\F_2^N$ i primi $c$ bit
+formano un cubo di $\F_2^c$; la stima è Gowers--Cauchy--Schwarz.
+\end{proof}
+(a) è il complemento della monotonia forte di Leone--Bittel $F(\phi)\le\sum_z\pi_zF(\hat\phi_z)$.
+
+\begin{proposizione}[ogni componente di sindrome di ogni stato dell'orbita]\label{p:sind}
+Sia $\Pi$ il proiettore di un codice con $c$ controlli condivisi $Z_iZ_i$ e nuclei liberi di $\ell_A,\ell_B$ qubit ($n_A=c+\ell_A$, $n_B=c+\ell_B$), a meno di Clifford locali, e valgano $P(\ell_A),P(\ell_B)$
+(nessuna ipotesi se $\ell_A,\ell_B\le2$). Allora per \emph{ogni} stato $\psi$ dell'orbita di $\mu$, di nullità qualunque, e ogni sindrome $z$:
+\[
+\|\Pi_z\psi\|_{\Ut}^8=\pi_z^4\,F(\hat\psi_z)\ \le\ g(\mu).
+\]
+\end{proposizione}
+\begin{proof}
+$\Pi_z=P\Pi_0P$ con $P$ Pauli (locale) e $P\psi$ sull'orbita: basta $z=0$. La matrice di $\Pi_0\psi$ è il pinching a blocchi $X=\oplus_yX_y$ di una matrice dell'orbita, quindi $\sigma(X)\prec_w\mu$.
+Decomponendo ai valori singolari ogni blocco, il vettore $s$ dei valori singolari di $X$ sta nell'inviluppo convesso delle permutazioni con segno di $(\mu_1,\dots,\mu_q)$, $q=\min(2^{n_A},2^{n_B})$ (tutti i valori non nulli di $\mu$);
+quindi $X$ è combinazione convessa di matrici a blocchi con valori singolari $(\mu_1,\dots,\mu_q)$, cioè di stati \emph{nel codice}. Per il Teorema \ref{t:nucleo} (omogeneo di grado $8$)
+ciascuno ha $\|\cdot\|_{\Ut}^8\le g(\mu)$, e si conclude per convessità.
+\end{proof}
+
+Per $\ell_A=\ell_B=0$ è il teorema in codice applicato a ciascuna diagonale XOR di $M$. Insieme al Lemma \ref{l:sind}(b) dà $F(\psi)\le\sum_Z\prod_\omega u(Z_\omega)$ con $u(z)\le\min(g(\mu)^{1/8},\sqrt{\pi_z})$,
+che da solo non basta (il massimo di questo rilassamento può valere $1$): Gowers--Cauchy--Schwarz perde la coerenza fra sindromi diverse.
+
+\begin{problema}[passo di strato, $P(\ell)\Rightarrow P(\ell+1)$]\label{pb}
+Sia $\chi$ uno stato dell'orbita su $(\ell+1)+(\ell+1)$ qubit e $\chi=\chi_0+\chi_1$ la decomposizione rispetto a un controllo condiviso $Z_1Z_1$. Per il Lemma \ref{l:sind}(b)
+\[
+F(\chi)=\|\chi_0\|_{\Ut}^8+\|\chi_1\|_{\Ut}^8+\sum_{\pi\ \text{piano}}\langle\chi_0\ (\text{fuori da }\pi),\ \chi_1\ (\text{su }\pi)\rangle_{\Ut}\qquad(14\ \text{piani}),
+\]
+e per la Proposizione \ref{p:sind} (dato $P(\ell)$) $\|\chi_0\|_{\Ut}^8,\|\chi_1\|_{\Ut}^8\le g(\mu)$. Serve: \emph{la somma dei tre contributi è $\le g(\mu)$}. La stima dei $14$ termini misti con
+Gowers--Cauchy--Schwarz dà solo $u_0^8+u_1^8+14u_0^4u_1^4$ con $u_s=\|\chi_s\|_{\Ut}$, che può valere $1$.
+\end{problema}
+È la forma, nel linguaggio della nullità, del passo aperto del terzo addendum (controllo congiunto dei due frame del nucleo).
+
+\section{Programma a taglie grandi e stato delle altre vie}
+
+\paragraph{Certificati indipendenti da $n$.} Il certificato di $P(2)$ è un programma lineare sui momenti della distribuzione dei pattern del cubo, con vincoli validi per ogni $n$; perciò dà anche
+$P_m$ per ranghi multipli di $D/4$ a ogni $n$. Lo stesso schema al livello $j$ (ranghi multipli di $D/2^j$) darebbe $P(j)$ e quindi, per il Corollario \ref{c:ecc}, CB a $\alpha=2$ per eccesso di nullità $\le j$,
+per ogni $n$ e ogni spettro. Al livello $3$ i soli vincoli lineari usati per $P(2)$ non sono stretti: vanno aggiunti vincoli validi per ogni $n$ già disponibili (positività di riflessione sulle $7$ coppie di piani complementari,
+teorema del piano per una contrazione e vertice libero del quaderno, \S234 e \S237). Una dimostrazione per ogni $j$ richiede un certificato autosimile, cioè il Problema \ref{pb}.
+
+\begin{osservazione}[$\alpha=2$ come problema dei momenti delle fedeltà stabilizzatrici]\label{o:mom}
+Sia $p_s=|\langle s|\psi\rangle|^2$ per $s$ stato stabilizzatore e $\mathrm{Stab}_j$ la classe con rango di Schmidt $2^j$ sul taglio. Allora:
+(i) $F(\psi)=\big(\mathbb E_s[p_s^4]-\beta\big)D/(\alpha'-\beta)$ con $\alpha'=6/[D(D+1)(D+2)]$ e $\beta=(1-1/D)/[\binom{D+3}{4}-(D+1)(D+2)/6]<\alpha'$: $F$ è funzione affine crescente del quarto momento;
+(ii) $\mathrm{Stab}_j$ è una sola orbita dei Clifford locali, che sono $3$-design: $\mathbb E_{s\in\mathrm{Stab}_j}[p_s^k]$ per $k\le3$ dipende solo da $\mu$;
+(iii) $\max_{s\in\mathrm{Stab}_j}p_s\le2^{-j}(\sum_{i\le2^j}\mu_i)^2$ con uguaglianza in CB (disuguaglianza della traccia).
+Quindi CB a $\alpha=2$ dice: a primi tre momenti fissati in ogni classe, e con il massimo di ogni classe già ottimo in CB, CB massimizza il quarto momento.
+Gli enunciati di nullità e fedeltà sono l'estremo superiore di questa distribuzione; $\alpha=2$ è il suo quarto momento.
+La dominanza convessa classe per classe della distribuzione di $p_s$ da parte di quella di CB implicherebbe CB; \emph{non è né dimostrata né verificata}.
+\end{osservazione}
+
+\paragraph{Vie escluse in questa parte.}
+(1) Amplificazione per potenze tensoriali della costante $3/2$ del quaderno: non porta a $1$, perché $g$ non è moltiplicativa (l'ordine di un prodotto non è l'ordine prodotto).
+(2) La maggiorazione dello spettro di $QN^{\otimes4}Q$ che avevo riconsiderato è già falsa (A3, risultato negativo (v)).
+(3) Il rilassamento classico del passo a un qubit che stima separatamente blocchi diagonali e fuori diagonale è falso (controesempi numerici trovati all'inizio di questa parte).
+(4) La monotonia sotto misura applicata a un controllo del nucleo non è stretta già per il dimero ruotato di $\pi/4$.
+
+\paragraph{Ordini pari.} Per $\alpha$ pari $D^{-2}\sum_PP^{\otimes2\alpha}$ è un proiettore di codice, quindi la forma a $4\alpha$ vertici è positiva e l'argomento di disaccoppiamento dovrebbe trasportarsi (non l'ho scritto in dettaglio); servirebbero gli analoghi di $P(1),P(2)$.
+Per $\alpha$ dispari l'operatore non è positivo e l'argomento non si trasporta.
+
+\end{document}
