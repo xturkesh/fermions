@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+\theoremstyle{definition}
+\newtheorem{osservazione}[teorema]{Osservazione}
+\newtheorem{problema}[teorema]{Problema}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\Def}{\mathrm{Def}}
+
+\title{Congettura CB --- Quinto addendum\\[2pt]
+\large buche diadiche, criterio di depolarizzazione, rango fissato}
+\author{}
+\date{14 dicembre 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{La congettura non è chiusa.} Questo addendum contiene tre cose, tutte valide per ogni $n$:
+un nuovo teorema (\S1), un criterio sufficiente nuovo con i casi in cui lo so dimostrare (\S2), e una formulazione del problema a rango fissato
+che non dipende da $n$ (\S3). Nessun conto numerico è stato eseguito. Notazione di A3 e A4: $D=2^n$, $\Phi_n$ forma cubo, $N_n$ conteggio classico,
+$G(Y)=\Phi_n(Y,\dots,Y)$ (con le quattro coniugazioni), $g(\mu)=\Phi_n^{\cl}(\mu^\downarrow)$, $\Def(Y)=g(\sigma(Y))-G(Y)$.
+
+\section{Buche diadiche}
+
+\begin{teorema}[buche diadiche]\label{t:buche}
+Sia $n$ qualunque, $h=2^j\le D/4$, $p=h/D$ e $S\subseteq\{0,1\}^3$. Per proiettori $H_\varepsilon$ ($\varepsilon\in S$) di rango $h$, non necessariamente uguali,
+\[
+\Phi_n\big(1-H_\varepsilon\ (\varepsilon\in S),\ 1\ (\varepsilon\notin S)\big)\ \le\ N_n\big(D-h\ \text{su }S,\ D\ \text{fuori da }S\big).
+\]
+\end{teorema}
+\begin{proof}
+Sia $x_\varepsilon$ l'indicatore dell'esito ``buca'' al vertice $\varepsilon\in S$ nella misura dello stato--cubo. Per A3 (sezione sulla programmazione lineare), $\mathbb E[x_T]=p^{|T|}$ per $T$ indipendente,
+$\mathbb E[x_\pi x_v]=p\,\mathbb E[x_\pi]$ per ogni piano $\pi$ e $v\notin\pi$, e $\mathbb E[x_T]\le p^{\mathrm{rk}\,T}$ per ogni $T$ (taglio).
+Per la buca classica $[D-h,D)$ ogni strato di bit è una parola di $\mathrm{RM}(1,3)$ uguale a $1$ su $T$, quindi $\mathbb E^{\cl}[x_T]=p^{\mathrm{rk}\,T}$.
+Inclusione--esclusione su $T\subseteq S$ dà
+\[
+\frac{N_n-\Phi_n}{D^4}=\sum_{\pi\subseteq S}\big(1-p\,|S\setminus\pi|\big)\big(p^3-\mathbb E[x_\pi]\big)+\big(n_6-n_7+n_8\big)p^4-\mathbb E[b_S],
+\]
+dove $n_k$ è il numero di $k$-sottoinsiemi di $S$ e $b_S=\sum_{|T|=6}x_T-\sum_{|T|=7}x_T+x_{\{0,1\}^3}$ (somme su $T\subseteq S$).
+Il primo termine è $\ge0$ perché $p\le1/4$. Se $k$ è il numero di buche, $b_S$ vale $0,1,6,21$ per $k\le5,6,7,8$. Il numero $\iota$ di insiemi d'informazione contenuti
+nell'insieme delle buche ha media $i(S)p^4$, con $i(S)=56,28,12$ per $|S|=8,7,6$, e vale almeno $12,28,56$ per $k=6,7,8$. Quindi
+$b_S\le\lambda_S\,\iota$ con $\lambda_S=\frac38,\frac3{14},\frac1{12}$, e $\lambda_S\,i(S)=21,6,1=n_6-n_7+n_8$. Per $|S|\le5$, $b_S=0$.
+\end{proof}
+
+Per $h=1$ e $S$ tutto il cubo è il teorema ``una buca'' di A3. I ranghi di un singolo proiettore per cui $P_m$ è ora dimostrata a ogni $n$ sono:
+$2^j$, i multipli di $D/4$, e $D-2^j$ con $2^j\le D/4$.
+
+\begin{corollario}[due livelli con coda diadica]\label{c:coda}
+Per ogni $n_A=n_B=n$, ogni $h=2^j\le D/4$ e ogni $a\ge b\ge0$: CB vale a $\alpha=2$ per lo spettro con $D-h$ ampiezze uguali ad $a$ e $h$ uguali a $b$.
+\end{corollario}
+\begin{proof}
+Per A3, Prop.\ sulla forma di Gowers (iv), basta $Y=b\,1+(a-b)(1-H)$ con $H$ di rango $h$. Sviluppando, $G(Y)=\sum_S(a-b)^{|S|}b^{8-|S|}\Phi_n(1-H\text{ su }S,1\text{ fuori})$
+con coefficienti non negativi, e si applica il Teorema \ref{t:buche} termine a termine.
+\end{proof}
+
+\section{Traslazione dello spettro e criterio di depolarizzazione}
+
+Per $X\ge0$ poniamo $\mathfrak D_7(X)=\frac18\sum_\varepsilon\big[\Phi^{\cl}_n(1\text{ in }\varepsilon;\ \sigma^\downarrow(X)\text{ altrove})-\Phi_n(1\text{ in }\varepsilon;\ X\text{ altrove})\big]$,
+il difetto della forma a sette vertici.
+
+\begin{proposizione}[monotonia per traslazione]\label{p:trasl}
+Per $X\ge0$ e $t\ge0$: $\frac{d}{dt}\Def(X+t\,1)=8\,\mathfrak D_7(X+t\,1)$. Quindi:
+\begin{itemize}\itemsep0pt
+\item[(a)] se la disuguaglianza a sette vertici vale lungo il cammino, $\Def(X+t1)\ge\Def(X)$;
+\item[(b)] CB per tutti gli spettri segue da: disuguaglianza a sette vertici per tutti gli spettri, più CB per gli spettri con ampiezza minima nulla;
+\item[(c)] \emph{criterio di depolarizzazione}: se per ogni $X\ge0$
+\begin{equation}\label{avg}
+D\cdot\Def(X)\ \ge\ \Tr X\cdot\mathfrak D_7(X),
+\end{equation}
+allora CB vale per ogni spettro.
+\end{itemize}
+\end{proposizione}
+\begin{proof}
+La derivata è la multilinearità di $\Phi_n$ e $\Phi_n^{\cl}$ (l'ordine di $\mu+t$ non cambia). Per (c) sia $\varphi(t)=\Def(X+t1)/(\Tr X+tD)^8$.
+Le forme con al più tre vertici non identici coincidono con le classiche, quindi $\Def(X+t1)$ è un polinomio di grado $\le4$ in $t$ e $\varphi(t)\to0$.
+Per \eqref{avg} applicata a $X+t1$, $\varphi'\le0$. Dunque $\varphi(0)\ge0$.
+\end{proof}
+
+La \eqref{avg} dice che il difetto normalizzato $\Def/(\Tr X)^8$ non cresce lungo il canale depolarizzante $X\mapsto X+t1$.
+Con $\tilde X=X-(\Tr X/D)1$ e $\tilde\lambda$ la parte a traccia nulla dello spettro ordinato, \eqref{avg} equivale a
+\[
+\sum_\varepsilon\Phi_n(\tilde X\text{ in }\varepsilon;\ X\text{ altrove})\ \le\ \sum_\varepsilon\Phi_n^{\cl}(\tilde\lambda\text{ in }\varepsilon;\ \mu\text{ altrove}),
+\]
+cioè a un limite sulla \emph{covarianza} fra $X$ e il suo gradiente $\nabla G(X)/8$. Il test (269.1) del quaderno chiede invece tutte le somme di Ky Fan del gradiente.
+La \eqref{avg} è più forte di CB e non ne segue. Con $X=s+\tilde X$ il difetto è il quartico $14\delta_4s^4+28\delta_6s^2+8\delta_7s+\delta_8$ nei difetti
+delle forme di $\tilde X$ (sviluppo esatto già nel quaderno), e \eqref{avg} è $7\delta_4s^4+21\delta_6s^2+7\delta_7s+\delta_8\ge0$.
+
+\begin{proposizione}\label{p:avg}
+La \eqref{avg} vale: (i) a un qubit; (ii) per ogni $n$ e ogni $X=\alpha+\beta R$ con $R$ riflessione a traccia nulla e $\alpha\ge\beta\ge0$ (due livelli, metà e metà);
+(iii) nell'esempio a due qubit del quaderno in cui il coefficiente di ordine sette ruotato supera quello diagonale.
+\end{proposizione}
+\begin{proof}
+(i) Per $X=\alpha+\beta\,\vec n\cdot\vec\sigma$, $|\vec n|=1$, $\alpha\ge\beta\ge0$, con $p_2=\sum_an_a^4$ ed $e_3=n_x^2n_y^2n_z^2\le(1-p_2)/18$, il calcolo diretto dà
+$\Def=224(1-p_2)\alpha^4\beta^4-384e_3\alpha^2\beta^6+[32(1-p_2)(2p_2-1)+384e_3]\beta^8$ e $\mathfrak D_7=\frac18\partial_\alpha\Def$. Quindi
+$\Def-\alpha\,\mathfrak D_7=112(1-p_2)\alpha^4\beta^4-288e_3\alpha^2\beta^6+[32(1-p_2)(2p_2-1)+384e_3]\beta^8$, che è crescente in $\alpha\ge\beta$ e in $\alpha=\beta$ vale
+$[(1-p_2)(80+64p_2)+96e_3]\beta^8\ge0$.
+(ii) Siano $q_4,q_6,q_7,q_8$ le medie di $\bra{C_n}R^{\otimes T}\ket{C_n}$ sui $T$ che sono piani, di sei, sette, otto vertici; le altre sono nulle. Con $y=\beta/\alpha$,
+\eqref{avg} equivale a $7q_4+21y^2q_6+7y^3q_7+y^4q_8\le7+y^4$ per $y\in[0,1]$. La positività delle probabilità dei pattern con uno, sette e quattro (non complanari) segni negativi dà
+$14q_6\pm6q_7+q_8\le1$ e $2q_4+4q_6-q_8\le1$; inoltre $q_4\le1$. La combinazione con pesi
+$\frac A2\pm\frac7{12}y^3$, $b=\frac{21y^2-14y^4}{18}$ e $7-2b$, dove $A=\frac{21y^2+4y^4}{18}$, tutti $\ge0$ su $[0,1]$, dà esattamente la tesi.
+(iii) Lì $\Def=6144(7s^4+38s^2-8s+27)$ e \eqref{avg} è $6144(\frac72s^4+\frac{57}2s^2-7s+27)\ge0$.
+\end{proof}
+In (ii) CB segue quindi dalla sola positività dei pattern, senza limiti di taglio sui sei, sette e otto vertici.
+Non so dimostrare \eqref{avg} in generale; \emph{non è stata verificata numericamente}.
+
+\section{Rango fissato: un problema dei momenti che non dipende da $n$}
+
+Sia $V:\C^r\to\C^D$ un'isometria, $A_W=V^\dagger WV$ per $W$ Pauli hermitiano, e $\nu_V=D^{-1}\sum_W\delta_{A_W}$, misura sulle contrazioni hermitiane $r\times r$.
+Per $Y=V\Lambda V^\dagger$, da $G(Y)=D^{-2}\sum_{W,W'}\Tr(YWYW')^4$,
+\[
+G(Y)=\iint\big\langle\Lambda^{1/2}A\Lambda^{1/2},\Lambda^{1/2}A'\Lambda^{1/2}\big\rangle^4\,d\nu_V(A)\,d\nu_V(A') .
+\]
+\begin{proposizione}[vincoli indipendenti da $n$]\label{p:vinc}
+(a) $\int\ket A\bra A\,d\nu_V=1$ su $\mathrm{Herm}(r)$. (b) Per ogni $k$ dispari e ogni coppia di vettori unitari $\Theta,\Theta'\in(\C^r)^{\otimes k}$:
+$\int|\bra{\Theta'}A^{\otimes k}\ket\Theta|^2d\nu_V\le1$. In particolare, per $r$ dispari, $\int(\det A)^2d\nu_V\le1$.
+\end{proposizione}
+\begin{proof}
+(a) è la completezza dei Pauli, $\sum_WW\,\Tr(WZ)=D\,Z$, applicata a $Z=VXV^\dagger$. (b) Per $k$ dispari $W\mapsto W^{\otimes k}$ ha le stesse relazioni di commutazione di $W$; per Stone--von Neumann $(\C^D)^{\otimes k}\cong\C^D\otimes\mathcal M$ con $W^{\otimes k}=W\otimes1$,
+quindi $\sum_W|\bra{\Omega'}W^{\otimes k}\ket\Omega|^2=D\,\Tr(\rho'_{\mathcal M}\rho_{\mathcal M})\le D$. Il determinante è il caso $k=r$, $\Theta=\Theta'$ antisimmetrico.
+\end{proof}
+Dunque, per $r$ fissato, ``CB per tutti gli spettri di rango $\le r$ e per ogni $n$'' è un solo problema estremale sulla chiusura dell'insieme $\{\nu_V\}$,
+e ogni certificato che usa solo vincoli come (a), (b), il limite $\lambda_{\max}\le r$ e il teorema del piano vale per ogni $n$: è la forma che deve avere l'eliminazione del padding.
+
+\begin{osservazione}[perché il taglio non è raggiunto]
+Il limite di taglio $r^4$ sarebbe raggiunto da $\nu=r^{-1}\sum_{k\le r^2}\delta_{R_k}$ con $R_k$ unitari hermitiani ortogonali. Per $r=3$ esistono: le riflessioni $1-2\ket{v_k}\bra{v_k}$ di un SIC.
+Ma hanno $\int(\det A)^2d\nu=3>1$: sono escluse da (b), cioè dal fatto che il gruppo di Pauli è un $2$-gruppo. Per $r=3$, $G\le45$ per ogni $n$ seguirebbe da
+$\Tr(\mathcal Q_V-2)_+\le1$ per $\mathcal Q_V=\int A^{\otimes4}d\nu_V$, insieme a $\mathcal Q_V\le3$ e $\Tr\mathcal Q_V\le21$ (già noti).
+\end{osservazione}
+
+\section{Stato}
+
+\textbf{Dimostrato in A4 e qui, per ogni $n$:} CB a $\alpha=2$ per eccesso di nullità $\le2$; $P_m$ per otto proiettori di rango $D-2^j$ con $2^j\le D/4$ (anche con l'identità in alcuni vertici) e CB per due livelli con coda diadica;
+il criterio \eqref{avg} nei casi della Proposizione \ref{p:avg}.
+
+\noindent\textbf{Aperto:} il passo di strato $P(\ell)\Rightarrow P(\ell+1)$ (A4, Problema 6). Tre enunciati, ciascuno sufficiente per CB o per una sua parte, tutti indipendenti da $n$:
+\begin{enumerate}\itemsep0pt
+\item la \eqref{avg} per ogni $X\ge0$ (implica CB);
+\item il livello piano per spettri generali, $\sum_W(\Tr WX)^4\le\sum_b\hat\lambda^\downarrow(b)^4$: è necessario per CB (coefficiente $\delta_4$) e nel quaderno è dimostrato per una contrazione;
+\item l'eliminazione del padding a rango fissato nella forma della \S3.
+\end{enumerate}
+Ho anche considerato la monotonia del difetto sotto pinching di un Pauli, $\Def(Y)\ge\Def(\frac12(Y+WYW))$, che iterata su una base stabilizzatrice implicherebbe CB.
+Vale al second'ordine vicino ai punti CB quando $W$ è una loro simmetria. Non può valere per $W$ arbitrario senza altre ipotesi: per $Y$ diagonale ordinata e $W$ non diagonale
+il pinching è una matrice diagonale in generale non ordinata, e la monotonia richiederebbe che quella disposizione sia ancora ottima. Va quindi scelta la simmetria approssimata migliore, come nel Passo 1 della dimostrazione di soglia.
+
+\end{document}
