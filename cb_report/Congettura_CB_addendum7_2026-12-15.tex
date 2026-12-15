@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm]{geometry}
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}[theorem]{Proposizione}
+\newtheorem{corollary}[theorem]{Corollario}
+\newtheorem{conj}[theorem]{Congettura}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Osservazione}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cl}{\mathrm{cl}}
+\title{Congettura CB --- settimo addendum\\[2pt]\large Polarizzazione iterata: un maggiorante classico tangente alla CB, per ogni $n$ e ogni spettro}
+\date{15 dicembre 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Stato.} La congettura non \`e chiusa. Qui si dimostra, senza alcuna ipotesi su dimensione, rango o spettro, che
+$G(Y)$ \`e maggiorata dalla norma $U^3$ classica di una funzione nonnegativa $\fa_Y$ su $\FF^{2m}$ costruita da $Y$ con valori
+assoluti a blocchi. Il maggiorante coincide con $G$ sulla CB, ha la stessa variazione seconda di $G$ sulla CB, e riduce la
+congettura a un solo enunciato di tipo classico (Congettura \ref{cj:main}). Notazione degli addenda precedenti:
+$G(Y)=\langle C|Y^{\otimes8}|C\rangle$, $\Phi_m$ forma multilineare del cubo su $m$ qubit, $\Phi^{\cl}$ il suo valore sulle funzioni,
+$g(\mu)=\Phi^{\cl}(\mu^{\downarrow})$.
+
+\section{Famiglie etichettate e passo di polarizzazione}
+Per una famiglia $\mathcal A=\{A_c\}_{c\in\FF^t}$ di operatori \emph{positivi} su $m$ qubit poniamo
+\[
+\cG(\mathcal A)=\sum_{c:\{0,1\}^3\to\FF^t\ \mathrm{affine}}\Phi_m\bigl((A_{c(\omega)})_\omega\bigr)\ \ge0 ,\qquad \cG(\{Y\})=G(Y).
+\]
+Sia $W=X^uZ^v$ un Pauli. Scriviamo $A_c=\tilde A_c+N_c$ con $\tilde A_c=\tfrac12(A_c+WA_cW^\dagger)\ge0$ e
+$N_c=\tfrac12(A_c-WA_cW^\dagger)$, e definiamo la famiglia su $\FF^{t+1}$
+\[
+\mathcal A'=\{A'_{(c,0)}=\tilde A_c,\ \ A'_{(c,1)}=|N_c|\}.
+\]
+\begin{theorem}[passo di polarizzazione]\label{t:step}
+$\cG(\mathcal A)\le\cG(\mathcal A')$. Tutti gli operatori di $\mathcal A'$ sono positivi, commutano con $W$ e con ogni Pauli che
+commutava con tutti gli $A_c$. Inoltre $\sum_c\|A_c\|_2^2$ non cambia.
+\end{theorem}
+\begin{proof}
+Sviluppando $\Phi_m((\tilde A+N)_{c(\omega)})$ si ottiene una somma sui sottoinsiemi $S$ di slot che portano $N$. Per ogni parola
+$\kappa$ di $RM(1,3)$ si ha $W^{\otimes\kappa}|C\rangle=|C\rangle$; coniugando gli slot di $\kappa$ il termine cambia segno per
+$(-1)^{|S\cap\kappa|}$, quindi sopravvivono solo gli $S$ nel duale di $RM(1,3)$, che \`e $RM(1,3)$ stesso. Per tali $S$, scrivendo
+$N=N_+-N_-$ e usando che $\Phi_m$ \`e $\ge0$ su argomenti positivi, il termine \`e maggiorato da quello con $|N_{c(\omega)}|$ sugli
+slot di $S$. Le coppie (cubo $c$ in $\FF^t$, parola $S$) sono esattamente i cubi di $\FF^{t+1}$, e la somma dei maggioranti \`e
+$\cG(\mathcal A')$. $N_c^2$ commuta con $W$, quindi anche $|N_c|$; $\|\tilde A\|_2^2+\|N\|_2^2=\|A\|_2^2$.
+\end{proof}
+\begin{remark}
+In termini di ancille: $16\,\cG(\{\tilde Y,|N|\})=G(\tilde Y\otimes\mathbf 1+|N|\otimes Z)$. Non serve che questo operatore sia positivo:
+la positivit\`a \`e richiesta solo ai coefficienti $\tilde Y$, $|N|$, e si conserva a ogni passo.
+\end{remark}
+
+\section{Il maggiorante classico}
+Applicando il Teorema \ref{t:step} con $W=Z_1,\dots,Z_m$ (in una qualunque base stabilizer e in qualunque ordine) tutti gli
+operatori finali sono diagonali: $A_c=\operatorname{diag}(\fa_Y(x,c))$, con $\fa_Y\ge0$ funzione su $\FF^m\times\FF^m$.
+Esplicitamente, al primo passo il blocco $(x_1,y_1)$ di $Y$ \`e sostituito da $|Y_{x_1y_1}^\dagger|=(Y_{x_1y_1}Y_{x_1y_1}^\dagger)^{1/2}$,
+e si itera sui qubit successivi.
+\begin{theorem}[polarizzazione iterata]\label{t:main}
+Per ogni $Y\ge0$ su $m$ qubit e ogni base stabilizer:
+\[
+G(Y)\ \le\ \Phi^{\cl}_{2m}(\fa_Y)=\sum_{\text{cubi di }\FF^{2m}}\ \prod_\omega\fa_Y .
+\]
+Inoltre: (i) $\sum_{x,c}\fa_Y^2=\Tr Y^2$; (ii) $\fa_Y(x,0)=Y_{xx}$ e $\sum_c\fa_Y(x,c)^2=(Y^2)_{xx}$; (iii) se $Y$ \`e diagonale nella
+base, $\fa_Y(x,c)=Y_{xx}\delta_{c,0}$ e vale l'uguaglianza; (iv) per $Y_\theta=e^{i\theta H}\operatorname{diag}(\mu)e^{-i\theta H}$,
+\[
+\Phi^{\cl}_{2m}(\fa_{Y_\theta})=g(\mu)-8\theta^2\sum_{x<y}|H_{xy}|^2(\mu_x-\mu_y)(\tau_x-\tau_y)+O(\theta^3),
+\]
+cio\`e il maggiorante ha la stessa variazione seconda di $G$ sulla CB.
+\end{theorem}
+\begin{proof}
+La disuguaglianza \`e l'iterazione del Teorema \ref{t:step}; alla fine $\cG$ \`e la somma classica sui cubi di etichette e posizioni.
+(i) \`e la conservazione della norma. (ii): la parte con etichetta nulla \`e la pinzatura completa; per le righe,
+$\sum_{y_1}|Y_{x_1y_1}^\dagger|^2=(Y^2)_{x_1x_1}$ e si itera. (iv): i valori con $c\ne0$ sono $O(\theta)$, e in un cubo di $\FF^{2m}$ la
+coordinata $c$ \`e affine, quindi i vertici con $c\ne0$ sono almeno quattro: contribuiscono da $\theta^4$. Resta
+$\Phi^{\cl}_m(\operatorname{diag}Y_\theta)$, la cui variazione \`e $8\sum_x\tau_x\,\delta(Y_{xx})$.
+\end{proof}
+\begin{corollary}\label{c:diag2}
+$G(Y)\le\Phi^{\cl}_m\bigl((\operatorname{diag}Y^2)^{1/2}\bigr)$ in ogni base stabilizer; migliora la stima di Lieb--Jensen del sesto
+addendum, che aveva $(\operatorname{diag}Y^4)^{1/4}$.
+\end{corollary}
+\begin{proof}
+Per un cubo fissato nelle posizioni, la somma sui cubi di etichette \`e una forma $U^3$ multilineare delle righe di $\fa_Y$, maggiorata
+dal prodotto delle loro norme $\ell^2$, che per (ii) sono $(Y^2)_{xx}^{1/2}$.
+\end{proof}
+\begin{remark}[casi di uguaglianza]
+Un passo \`e un'uguaglianza quando $N=P\,|N|$ con $P$ Pauli che commuta con $|N|$. Questo accade a ogni passo per la CB ruotata dalle
+Clifford che ho controllato (Hadamard, fase, CNOT su un qubit della diagonale ordinata). Per un qubit e $Y$ reale il maggiorante
+coincide con $G(Y)$. Per stati puri reali nonnegativi su due qubit vale $G\le\Phi^{\cl}(\fa)\le1$.
+\end{remark}
+
+\section{A che cosa si riduce la congettura}
+\begin{conj}\label{cj:main}
+Per ogni $Y\ge0$ con spettro $\mu$ esiste una base stabilizer in cui $\Phi^{\cl}_{2m}(\fa_Y)\le g(\mu)$.
+\end{conj}
+Per il Teorema \ref{t:main} la Congettura \ref{cj:main} implica la CB a un registro, e quindi quella bipartita. \`E un enunciato sulla
+norma $U^3$ classica di una funzione nonnegativa esplicita. Due avvertenze, entrambe dimostrate nel corso del lavoro:
+\begin{itemize}
+\item non si pu\`o dimenticare la struttura delle etichette. Se si riordinano i valori di $\fa_Y$, o gli spettri dei singoli operatori
+della famiglia, il valore classico pu\`o superare $g(\mu)$ gi\`a al primo ordine (cubi con sette vertici sul supporto), mentre con le
+etichette il primo e il secondo ordine sono quelli giusti;
+\item non si pu\`o usare Cauchy--Schwarz del cubo fra i blocchi a ogni livello: gi\`a sulla diagonale ordinata d\`a
+$g(M_0)+g(M_1)+14\sqrt{g(M_0)g(M_1)}$, che in generale supera $g(\mu)$.
+\end{itemize}
+Quindi una prova della Congettura \ref{cj:main} per induzione sui qubit richiede un'ipotesi induttiva \emph{multilineare che ricordi
+l'allineamento} fra i quattro operatori $Y_{00},Y_{11},|Y_{01}^\dagger|,|Y_{01}|$ prodotti da un passo. Questo \`e il punto su cui
+sto lavorando. La Congettura \ref{cj:main} \`e pi\`u forte della CB e potrebbe essere falsa anche se la CB \`e vera: per ora \`e
+verificata sulla CB, nei suoi intorni (variazione seconda), per un qubit e per gli stati puri reali nonnegativi su due qubit.
+\end{document}
