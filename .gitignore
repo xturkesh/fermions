@@ -5,3 +5,8 @@ driver
 __pycache__/
 thesis_checks/search_*_q*_seed*.json
 thesis_checks/nohup.out
+driver_hp
+thesis_checks/notes/*.aux
+thesis_checks/notes/*.log
+thesis_checks/notes/*.out
+thesis_checks/notes/*.toc

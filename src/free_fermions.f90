@@ -9,12 +9,17 @@ type fermions
     complex(dp), allocatable, dimension(:,:) :: umat, cmat, umat0
     complex(dp), allocatable, dimension(:,:) :: hmat, exph
     complex(dp), allocatable, dimension(:) :: hj, jj 
+    complex(dp), allocatable, dimension(:,:) :: evecs
+    real(dp), allocatable, dimension(:) :: evals
     logical :: bc 
 contains 
     procedure :: init 
     procedure :: init_state
     procedure :: build_ham 
     procedure :: exp_ham 
+    procedure :: diag_ham 
+    procedure :: exp_ham_diag 
+    procedure :: hayden_preskill 
     procedure :: normalize 
     procedure :: entropy 
     procedure :: negativity 
@@ -50,6 +55,10 @@ if (allocated(state%jj)) deallocate(state%jj)
 allocate(state%jj(1:lsys))
 if (allocated(state%hj)) deallocate(state%hj)
 allocate(state%hj(1:lsys))
+if (allocated(state%evecs)) deallocate(state%evecs)
+allocate(state%evecs(1:lsys,1:lsys))
+if (allocated(state%evals)) deallocate(state%evals)
+allocate(state%evals(1:lsys))
 end subroutine 
 
 subroutine dest(state)
@@ -61,6 +70,8 @@ if (allocated(state%hmat)) deallocate(state%hmat)
 if (allocated(state%exph)) deallocate(state%exph)
 if (allocated(state%jj)) deallocate(state%jj)
 if (allocated(state%hj)) deallocate(state%hj)
+if (allocated(state%evecs)) deallocate(state%evecs)
+if (allocated(state%evals)) deallocate(state%evals)
 end subroutine 
 
 subroutine build_ham(state,jcoup,hmag)
@@ -72,11 +83,13 @@ hmat = zero
 do i =1,ls
     jj(i) = jcoup(i)
     hj(i) = hmag(i)
-    hmat(i,i+1) = -ii*jcoup(i)
-    hmat(i+1,i) = -ii*jcoup(i)
     hmat(i,i) = -ii*hmag(i)
 end do
-hmat(ls,ls) = -ii*hmag(ls)
+! bonds (i,i+1): the loop must stop at ls-1, hmat(ls,ls+1) is out of bounds
+do i =1,ls-1
+    hmat(i,i+1) = -ii*jcoup(i)
+    hmat(i+1,i) = -ii*jcoup(i)
+end do
 if (state%bc) then
     hmat(ls,1) = -ii*jcoup(ls)
     hmat(1,ls) = -ii*jcoup(ls)
@@ -104,6 +117,63 @@ associate(hmat=>state%hmat,exph=>state%exph,uin=>state%umat0,uout=>state%umat)
 call expm(t,hmat,exph)
 uout = matmul(exph,uin)
 end associate
+end subroutine 
+
+subroutine diag_ham(state)
+! eigen-decomposition of the single-particle Hamiltonian H = i*hmat (hmat = -i H)
+class(fermions) :: state
+associate(ls=>state%sites,hmat=>state%hmat,evecs=>state%evecs,evals=>state%evals)
+evecs = ii*hmat
+call eigh(ls,evecs,evals)
+end associate
+end subroutine 
+
+subroutine exp_ham_diag(state, t)
+! same as exp_ham, but exp(-i H t) is built from the eigen-decomposition of diag_ham:
+! stable for arbitrarily long times (no scaling and squaring)
+class(fermions) :: state
+real(dp) :: t
+integer :: k
+complex(dp), allocatable, dimension(:,:) :: tmp
+associate(ls=>state%sites,exph=>state%exph,evecs=>state%evecs,evals=>state%evals, &
+          uin=>state%umat0,uout=>state%umat)
+allocate(tmp(ls,ls))
+do k=1,ls
+    tmp(:,k) = evecs(:,k)*exp(-ii*evals(k)*t)
+end do
+exph = matmul(tmp,conjg(transpose(evecs)))
+uout = matmul(exph,uin)
+deallocate(tmp)
+end associate
+end subroutine 
+
+subroutine hayden_preskill(state,la,ld,dec,mi)
+! Hayden-Preskill recovery through the Gaussian unitary exph = exp(-i H t).
+! Alice = sites 1..la, Bob's region D = last ld sites, C = sites 1..ls-ld.
+! With s_k the singular values of the block exph(C,A):
+!   dec = prod_k (1+s_k^2)^2 - 1            (Renyi-2 decoding error, dA*dC*tr[rho_{A'C}^2]-1)
+!   mi  = 2 sum_k [ln 2 - H2((1+s_k)/2)]    (von Neumann mutual information I(A':C))
+class(fermions) :: state
+integer :: la, ld, lc, k
+real(dp) :: dec, mi, x, p
+real(dp), allocatable, dimension(:) :: sv
+complex(dp), allocatable, dimension(:,:) :: blk
+lc = state%sites - ld
+allocate(blk(lc,la),sv(min(lc,la)))
+blk = state%exph(1:lc,1:la)
+call svdvals(lc,la,blk,sv)
+dec = 1._dp
+mi = 0._dp
+do k=1,min(lc,la)
+    x = min(sv(k),1._dp)
+    dec = dec*(1._dp+x*x)**2
+    p = 0.5_dp*(1._dp+x)
+    mi = mi + 2._dp*log(2._dp)
+    if (p>0._dp) mi = mi + 2._dp*p*log(p)
+    if (p<1._dp) mi = mi + 2._dp*(1._dp-p)*log(1._dp-p)
+end do
+dec = dec - 1._dp
+deallocate(blk,sv)
 end subroutine 
 
 subroutine normalize(state)

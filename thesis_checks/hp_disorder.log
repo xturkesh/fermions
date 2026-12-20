@@ -1,0 +1,21 @@
+accuracy check (L=512, delta=3): sum ln sigma = -830.316191, sum ln J_odd = -830.316191, smallest sigma = 2.063e-60
+   same matrix without the transpose trick: sum ln sigma = -732.234, smallest sigma = 9.609e-18
+  t=0.7: P_D chiral 0.000000000001  direct 0.000000000001
+  t=13: P_D chiral 0.020332500886  direct 0.020332500886
+  t=4000: P_D chiral 0.007985118623  direct 0.007985118623
+  infinite time: chiral 0.2981088352  diagonal ensemble 0.2981088352
+delta=0 L=  32 (1 samples, 0s): D=right half: <P_D^inf> = 5.000e-01 +- 0.0e+00, typical 5.000e-01, <delta_inf> = 1.2500 | D=last site: mean 4.545e-02 typical 4.545e-02
+delta=0 L=  64 (1 samples, 0s): D=right half: <P_D^inf> = 5.000e-01 +- 0.0e+00, typical 5.000e-01, <delta_inf> = 1.2500 | D=last site: mean 2.308e-02 typical 2.308e-02
+delta=0 L= 128 (1 samples, 0s): D=right half: <P_D^inf> = 5.000e-01 +- 0.0e+00, typical 5.000e-01, <delta_inf> = 1.2500 | D=last site: mean 1.163e-02 typical 1.163e-02
+delta=0 L= 256 (1 samples, 0s): D=right half: <P_D^inf> = 5.000e-01 +- 0.0e+00, typical 5.000e-01, <delta_inf> = 1.2500 | D=last site: mean 5.837e-03 typical 5.837e-03
+delta=0 L= 512 (1 samples, 1s): D=right half: <P_D^inf> = 5.000e-01 +- 0.0e+00, typical 5.000e-01, <delta_inf> = 1.2500 | D=last site: mean 2.924e-03 typical 2.924e-03
+delta=1 L=  32 (300 samples, 0s): D=right half: <P_D^inf> = 6.378e-02 +- 6.2e-03, typical 3.101e-03, <delta_inf> = 2.7603 | D=last site: mean 1.085e-02 typical 1.113e-05
+delta=1 L=  64 (300 samples, 0s): D=right half: <P_D^inf> = 4.478e-02 +- 5.9e-03, typical 8.725e-05, <delta_inf> = 2.8334 | D=last site: mean 4.731e-03 typical 1.454e-08
+delta=1 L= 128 (300 samples, 1s): D=right half: <P_D^inf> = 2.068e-02 +- 3.7e-03, typical 7.139e-07, <delta_inf> = 2.9219 | D=last site: mean 1.920e-03 typical 6.537e-12
+delta=1 L= 256 (300 samples, 4s): D=right half: <P_D^inf> = 1.717e-02 +- 4.2e-03, typical 6.926e-10, <delta_inf> = 2.9368 | D=last site: mean 2.715e-04 typical 1.776e-17
+delta=1 L= 512 (150 samples, 121s): D=right half: <P_D^inf> = 1.382e-02 +- 5.5e-03, typical 1.799e-12, <delta_inf> = 2.9494 | D=last site: mean 2.362e-04 typical 4.838e-22
+delta=3 L=  32 (300 samples, 0s): D=right half: <P_D^inf> = 7.315e-02 +- 9.2e-03, typical 2.370e-08, <delta_inf> = 2.7383 | D=last site: mean 2.150e-02 typical 6.710e-15
+delta=3 L=  64 (300 samples, 0s): D=right half: <P_D^inf> = 4.091e-02 +- 6.8e-03, typical 2.374e-11, <delta_inf> = 2.8521 | D=last site: mean 8.539e-03 typical 3.927e-20
+delta=3 L= 128 (300 samples, 1s): D=right half: <P_D^inf> = 3.610e-02 +- 6.9e-03, typical 9.337e-18, <delta_inf> = 2.8713 | D=last site: mean 3.942e-03 typical 5.400e-30
+delta=3 L= 256 (300 samples, 4s): D=right half: <P_D^inf> = 2.581e-02 +- 5.9e-03, typical 5.668e-21, <delta_inf> = 2.9078 | D=last site: mean 4.506e-03 typical 2.109e-34
+delta=3 L= 512 (150 samples, 63s): D=right half: <P_D^inf> = 2.352e-02 +- 8.1e-03, typical 4.967e-26, <delta_inf> = 2.9162 | D=last site: mean 4.180e-03 typical 5.394e-42

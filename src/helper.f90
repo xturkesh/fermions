@@ -17,6 +17,32 @@ lwork =2*n*n
 call zheev('N','U',n,mat,n,eigs,w,lwork,rw,info)
 end subroutine eigvalsh
 
+subroutine eigh(n,mat,eigs)
+! Hermitian eigenproblem: on exit mat holds the eigenvectors (columns)
+integer :: n, lwork, info
+complex(dp) :: mat(1:n,1:n)
+real(dp) :: eigs(1:n)
+complex(dp), allocatable :: w(:)
+real(dp), allocatable :: rw(:)
+lwork = 2*n*n
+allocate(w(lwork), rw(max(1,3*n-2)))
+call zheev('V','U',n,mat,n,eigs,w,lwork,rw,info)
+deallocate(w,rw)
+end subroutine eigh
+
+subroutine svdvals(m,n,mat,s)
+! singular values of an m x n complex matrix (mat is destroyed)
+integer :: m, n, lwork, info
+complex(dp) :: mat(1:m,1:n), udum(1,1), vdum(1,1)
+real(dp) :: s(1:min(m,n))
+complex(dp), allocatable :: w(:)
+real(dp), allocatable :: rw(:)
+lwork = 4*max(m,n) + 2*min(m,n)
+allocate(w(lwork), rw(5*min(m,n)))
+call zgesvd('N','N',m,n,mat,m,s,udum,1,vdum,1,w,lwork,rw,info)
+deallocate(w,rw)
+end subroutine svdvals
+
 subroutine  qr(m,n,mat)
 integer :: m,n, info, lwork
 complex(dp) :: mat(1:m,1:n), tau(1:n), work(n*(3+n/2))

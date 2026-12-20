@@ -1,0 +1,5 @@
+  eps        z1       1-z1 | n=2: lambda_1 (cluster of 2) | n=3: lambda_1 (cluster of 3) | n=4: lambda_1 (Arnoldi)
+ 0.10  0.001329   0.998671 | 0.998671 (spread 9.8e-10, next |ev| 0.8485) | 0.998671 (spread 3.2e-07, next |ev| 0.8485) | 0.998671 (spread 2.8e-06, next |ev| 0.8485)
+ 0.20  0.004919   0.995081 | 0.995091 (spread 4.0e-10, next |ev| 0.8456) | 0.995091 (spread 4.9e-07, next |ev| 0.8456) | 0.995091 (spread 9.4e-06, next |ev| 0.8456)
+ 0.40  0.016976   0.983024 | 0.983340 (spread 9.4e-10, next |ev| 0.8309) | 0.983340 (spread 1.2e-06, next |ev| 0.8309) | 0.983340 (spread 1.7e-05, next |ev| 0.8309)
+ 0.60  0.033957   0.966043 | 0.967930 (spread 2.2e-09, next |ev| 0.8167) | 0.967930 (spread 1.8e-06, next |ev| 0.8167) | 0.967930 (spread 1.8e-05, next |ev| 0.8167)

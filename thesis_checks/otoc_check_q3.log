@@ -1,0 +1,4 @@
+
+=== q=3 eps=0.30: z1=0.00416 z2=0.00412  min p_j=2.1e-193 | v_B all steps 0.99068 (1-step 0.99170)  D 0.02294 (1-step 0.01638)
+    n=1 M=700 (28s): max|exact-projected| for m>M/10 = 0.0019 ; m_1/2: exact 196.2, all steps 195.3, 1-step 195.3
+    n=2 M=700 (157s): max|exact-projected| for m>M/10 = 0.0053 ; m_1/2: exact 404.6, all steps 404.0, 1-step 432.8
