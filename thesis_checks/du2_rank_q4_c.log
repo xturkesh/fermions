@@ -1,0 +1,4 @@
+q=4 R=12 : best F = 6.990e-02, #exact solutions 0/6, DU2 residual of best 6.32e-02, its Schmidt^2 [2.031 2.031 1.014 1.014 1.007 1.007 0.987 0.987 0.987 0.987 0.987 0.987
+ 0.987 0.987 0.    0.   ]  [72s]
+q=4 R=13 : best F = 6.045e-02, #exact solutions 0/6, DU2 residual of best 5.62e-02, its Schmidt^2 [1.826 1.826 1.    1.    1.    1.    1.    1.    1.    1.    1.    1.
+ 1.    1.    0.174 0.174]  [73s]

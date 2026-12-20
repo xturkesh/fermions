@@ -21,8 +21,8 @@ for eps in (0.3, 0.6):
     print("\n=== q=3 eps=%.2f: z1=%.5f z2=%.5f  min p_j=%.1e | v_B all steps %.5f (1-step %.5f)  D %.5f (1-step %.5f)"
           % (eps, z[0], z[1], p.min(), vB, v1, D, v1 * (1 - v1 ** 2)), flush=True)
     res = {}
-    for n in (1, 2, 3):
-        M = int(min(700, 4.0 * n / mu + 40))
+    for n in (1, 2):
+        M = int(min(900, 3.0 * n / mu + 40))
         T = O.LCTM(U, q, n)
         v = q ** (n / 2) * O.kron_list([sq] * (n - 1) + [r_sq])
         L = q ** (n / 2) * O.kron_list([s_ci] + [ci] * (n - 1))

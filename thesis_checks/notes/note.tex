@@ -15,6 +15,7 @@
 \usepackage[section]{placeins}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
 
+\hypersetup{pdftitle={Note sulla tesi di M. A. Rampp: problemi aperti, risultati nuovi e verifiche numeriche}}
 \graphicspath{{../}}
 \setlist{itemsep=2pt,topsep=4pt}
 
@@ -311,7 +312,7 @@ $\varepsilon=0.4$ dà $D=0.097$, mentre il troncamento a due passi trattato esat
 (\eqref{eq:vBD} con $z_{k\ge3}=0$) dà $0.109$ e il valore a tutti gli ordini è $0.137$.
 Questo spiega la «discrepanza maggiore per la costante di diffusione» di \thesis{§2.3.2}.
 \item Il risultato è esatto \emph{dentro} la proiezione su MCS. La proiezione nel limite denso
-resta un'ipotesi, qui validata per $q=2,3$, un gate per ciascun $q$ e $n\le4$.
+resta un'ipotesi, qui validata per un gate con $q=2$ ($n\le4$) e uno con $q=3$ ($n\le2$).
 \item Non abbiamo trattato la parità dispari $C^-$, i cui bordi dipendono dall'operatore.
 \end{itemize}
 
@@ -462,9 +463,9 @@ se e solo se lo spettro è piatto di rango $R$ (\file{search\_du2\_rank.py}).
 
 \input{tab_rango.tex}
 
-\noindent Per $q=3$ l'unico rango non banale è $3$; per $q=4$ compaiono esattamente i ranghi
-$2,4,8$ previsti. In entrambi i casi con lo stesso peso di penalità i ranghi ammessi si
-trovano quasi a ogni partenza e gli altri mai.
+\noindent Per $q=3$ l'unico rango non banale è $3$; per $q=4$ i ranghi $2,4,8$ previsti si
+trovano quasi a ogni partenza e nessuno degli altri ranghi provati compare. Resta evidenza
+numerica: da sei a venti partenze per rango non escludono soluzioni isolate.
 
 \paragraph{Gate DU2 con $(q,R)=(4,2)$ e $(4,8)$.} La tesi \thesis{§4.4} dispone solo di
 esempi non ergodici e ritiene «likely» che ne esistano di ergodici. Le soluzioni numeriche
@@ -795,7 +796,7 @@ File & Contenuto\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
 \file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{quench.py}, \file{quench\_scan.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
-\file{magic\_ac.py} & §\ref{sec:magia}\\
+\file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
 \file{plot\_otoc.py}, \file{plot\_notes.py}, \file{make\_tables.py} & figure e tabelle\\
 \bottomrule
 \end{tabular}

@@ -102,5 +102,5 @@ if "magic" in which:
         a.grid(axis="y", color=GRID, lw=1); a.set_axisbelow(True); a.legend(frameon=False, fontsize=8, loc="upper right")
         b.set_yscale("log"); b.set_ylim(3e-3, 15); b.set_xlabel("layers t"); b.set_ylabel("M$_2^{Haar}$ − M$_2$(t)")
         b.set_title("Stabiliser-entropy deficit, L = %d" % L, fontsize=9.5, loc="left")
-        b.grid(axis="y", color=GRID, lw=1); b.set_axisbelow(True); b.legend(frameon=False, fontsize=8, loc="lower left")
+        b.grid(axis="y", color=GRID, lw=1); b.set_axisbelow(True); b.legend(frameon=False, fontsize=8, loc="upper right")
         fig.tight_layout(); fig.savefig("fig_magic.png"); plt.close(fig)

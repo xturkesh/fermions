@@ -8,6 +8,22 @@ verifica numerica riproducibile in questa cartella, (2) il **catalogo completo d
 aperti**, dichiarati o impliciti, capitolo per capitolo, e (3) una **classifica** di dove
 conviene investire.
 
+> **Aggiornamento.** Le note complete, con derivazioni, tabelle e figure, sono in
+> [`notes/note.pdf`](notes/note.pdf) (sorgente `notes/note.tex`) e sostituiscono questo file
+> dove i due differiscono. Rispetto a quanto scritto sotto, le note aggiungono:
+>
+> * la line tension di Rényi-2 dalla funzione di Cramér del random walk, che riproduce
+>   esattamente il risultato Haar; la verifica per qutrit; lo spettro esatto della LCTM;
+> * la congettura sul rango DU2 provata anche per q = 4 (ranghi 2, 4, 8 trovati, nessun altro)
+>   e gate DU2 con (q, R) = (4, 2) e (4, 8) senza solitoni;
+> * l'assenza di gate FDUk propri per k ≥ 4 su qubit;
+> * i quench da coppie di Bell nei reticoli completamente riducibili: crescita esatta
+>   dell'entanglement pari a min_v E(v), che per i reticoli asimmetrici **non** è E(0)
+>   (in §1.2 e §1.3 qui sotto "v_E" indica E(0));
+> * Hayden–Preskill nella catena a hopping casuale del repository, con routine Fortran
+>   (`src/main_hp.f90`, `makefile.gnu`) e due difetti trovati nel codice esistente;
+> * la numerica su anticoncentrazione e magia.
+
 Avvertenze valide per tutto il documento:
 
 * "nuovo" significa *rispetto alla tesi*. Una ricerca per parole chiave su arXiv non ha
@@ -231,8 +247,8 @@ penalità che impone spettro piatto di rango R.
 (peso della penalità 300 per tutte le righe tranne R = 2, peso 1.) Con lo stesso peso il
 controllo R = 3 trova una soluzione esatta in ogni partenza, mentre per ogni altro rango
 l'ottimizzatore si ferma lontano da zero: **per i qutrit l'unico rango non banale è 3**,
-in accordo con la congettura. Resta evidenza numerica, non una dimostrazione, e q = 4
-(dove la congettura ammette 2, 4, 8) non è stato provato.
+in accordo con la congettura. Resta evidenza numerica, non una dimostrazione. Per q = 4
+vedi le note: i ranghi 2, 4, 8 si trovano, gli altri provati no.
 
 ### 1.5 Cap. 3 — Hayden–Preskill con fermioni liberi, a L ~ 2000
 

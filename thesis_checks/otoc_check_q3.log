@@ -1,4 +1,8 @@
 
 === q=3 eps=0.30: z1=0.00416 z2=0.00412  min p_j=2.1e-193 | v_B all steps 0.99068 (1-step 0.99170)  D 0.02294 (1-step 0.01638)
-    n=1 M=700 (28s): max|exact-projected| for m>M/10 = 0.0019 ; m_1/2: exact 196.2, all steps 195.3, 1-step 195.3
-    n=2 M=700 (157s): max|exact-projected| for m>M/10 = 0.0053 ; m_1/2: exact 404.6, all steps 404.0, 1-step 432.8
+    n=1 M=681 (1s): max|exact-projected| for m>M/10 = 0.0019 ; m_1/2: exact 196.2, all steps 195.3, 1-step 195.3
+    n=2 M=900 (95s): max|exact-projected| for m>M/10 = 0.0048 ; m_1/2: exact 404.6, all steps 404.0, 1-step 432.8
+
+=== q=3 eps=0.60: z1=0.01624 z2=0.01562  min p_j=7.3e-194 | v_B all steps 0.96427 (1-step 0.96804)  D 0.08429 (1-step 0.06089)
+    n=1 M=204 (0s): max|exact-projected| for m>M/10 = 0.0032 ; m_1/2: exact 50.4, all steps 50.5, 1-step 50.5
+    n=2 M=369 (38s): max|exact-projected| for m>M/10 = 0.0117 ; m_1/2: exact 103.5, all steps 104.3, 1-step 111.5

@@ -1,1 +1,34 @@
-\noindent (Testo provvisorio: dati in arrivo.)
+\noindent Osservazioni (medie su 60, 40 e 16 realizzazioni per $L=8,10,16$; la magia solo
+fino a $L=10$):
+\begin{itemize}
+\item \textbf{DU2 (Kagome) anticoncentra più in fretta dei circuiti Haar}: 5, 5, 7 strati
+contro 7, 8, 10. Dopo il primo strato la distribuzione è esattamente piatta
+($2^L\sum p^2=1$), poi oscilla fra strati pari e dispari e si assesta sul valore di
+Porter--Thomas. Nella magia è invece più lento di Haar (8 strati contro 5--6).
+\item \textbf{Il kicked Ising inclinato (FDU3) è il più lento in entrambe le quantità},
+circa il doppio dei circuiti Haar, con forti oscillazioni della probabilità di collisione
+(a $L=16$ vale ancora $3.0$ dopo 12 strati). Metà dei gate a un qubit sono diagonali e non
+ridistribuiscono peso nella base computazionale.
+\item I gate DU generici e la classe CZ generica stanno in mezzo e si comportano in modo
+simile fra loro: la risolubilità non è ciò che decide la velocità.
+\item Per DU2 e FDU3 l'entropia di metà catena assume valori interi esatti ai primi tempi
+(spettro piatto): per queste famiglie anche lo stato prodotto $\ket{0\dots0}$ si comporta da
+stato risolubile.
+\end{itemize}
+I tempi crescono lentamente con $L$ per tutte le famiglie; con $L\le16$ non si distingue una
+crescita logaritmica da una lineare.
+
+\paragraph{Dove sta la casualità.} Per quantificare l'osservazione iniziale abbiamo contato,
+per il brickwork DU su un anello di $L=12$ con stato di Bell risolubile, i sottoinsiemi $A$
+la cui purezza è completamente riducibile (\file{subsets\_reducible.py}):
+\begin{center}\small
+\begin{tabular}{@{}l|cccccc@{}}
+\toprule
+strati $t$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+sottoinsiemi riducibili (su $4096$) & 4096 & 1644 & 944 & 572 & 146 & 38\\
+\bottomrule
+\end{tabular}
+\end{center}
+A $t=5$ restano solo i blocchi contigui. Tutto il resto, cioè quasi tutta la somma che
+definisce la probabilità di collisione, dipende dal gate.
