@@ -558,8 +558,9 @@ lo stato $b$. Un gate DU si rimuove quando due gambe \emph{adiacenti} (le due d'
 le due d'uscita, le due sinistre o le due destre) portano lo stesso stato, che passa alle
 altre due. Il diagramma è \emph{completamente riducibile} se si rimuovono tutti i gate, e
 allora $Z_\alpha=d^{-(\alpha-1)N_{ab}}$ con $N_{ab}$ il numero di fili che uniscono un
-estremo $a$ a un estremo $b$. L'implementazione (\file{reducibility.py}) è una riscrittura
-di grafi con lista di lavoro, lineare nel numero di gate.
+estremo $a$ a un estremo $b$. È la riduzione al bordo descritta in \thesis{§6.5}; la nostra
+implementazione (\file{reducibility.py}) è una riscrittura di grafi con lista di lavoro,
+lineare nel numero di gate.
 
 \paragraph{Validazione.} Sugli esempi della tesi: brickwork DU, Kagome, 4-pyramid, 4-rocket
 e 5-ray risultano completamente riducibili con i raggi e le line tension di
@@ -617,7 +618,10 @@ dimostrazione: nel disco con il bordo diviso nei due archi $a$ e $b$, la rimozio
 gate è la cancellazione di un incrocio fra due fili adiacenti sullo stesso arco che si
 incrociano prima di incontrare altro; in un arrangiamento di pseudo-segmenti un tale
 «orecchio» esiste sempre e la mossa conserva la proprietà. Resta da controllare che
-l'orecchio non sia a cavallo delle due giunzioni fra gli archi.
+l'orecchio non sia a cavallo delle due giunzioni fra gli archi. Nel linguaggio di
+\thesis{§6.5}, dove la completa riducibilità equivale a sciogliere il link associato con sole
+mosse di Reidemeister~II, la congettura dice che per gli arrangiamenti di pseudo-rette queste
+mosse bastano sempre.
 
 Il viceversa è \emph{falso}: esistono reticoli completamente riducibili in cui due worldline
 si incontrano più volte, anche escludendo i gate doppi sullo stesso legame. Un criterio
