@@ -24,6 +24,31 @@ conviene investire.
 >   (`src/main_hp.f90`, `makefile.gnu`) e due difetti trovati nel codice esistente;
 > * la numerica su anticoncentrazione e magia.
 
+> **Controllo finale del 20 dicembre 2026.** Le note sono state rilette riga per riga contro
+> la tesi, i log e arXiv. Quello che è cambiato rispetto al testo qui sotto:
+>
+> * **§1.2 va ridimensionato.** Il gate su qubit non è nuovo: è il gate «sheared square
+>   lattice» di RRC24 (eq. (83)–(84)), con un rappresentante di Clifford in Sommers et al.
+>   2024. Inoltre Wuttig, Sous e Sommers, *All Gates in the Two-Qutrit Dual-Unitary
+>   Hierarchy*, arXiv:2612.13676 (8 dicembre 2026), classificano in modo rigoroso tutti i
+>   gate della gerarchia su qubit e qutrit e dimostrano che per q = 2, 3 ogni gate FDUk
+>   soddisfa almeno una condizione DU2: la nostra classificazione numerica coincide con la
+>   loro, ma è una conferma, non un risultato nuovo. **Resta nostro**: la verifica che quel
+>   gate soddisfa *tutte* le condizioni FDU3 (per q = 2, 3, 4, 5), mentre la tesi (§7.3.2)
+>   scrive che ne soddisfa solo due su quattro, e che la ricerca sui Clifford di
+>   arXiv:2606.23803, che riporta zero gate FDU3 su qubit, non conta i 2304 gate con una
+>   sola condizione DU2, che le soddisfano tutte (`clifford_q2.py` riproduce alla lettera i
+>   conteggi pubblicati 10944 / 8640 / 576).
+> * **§1.4, q = 3**: la congettura sul rango è dimostrata nello stesso lavoro. La nostra
+>   evidenza numerica resta nuova solo per q = 4.
+> * La tabella di classificazione su qubit è stata rifatta con invarianti di gauge
+>   (`classify_q2.py`): la riga «solo DU3» aveva conteggi dipendenti dalla soglia.
+> * Pseudo-rette: 767 casi su 24 855 (non 759 su circa 23 000).
+> * Nella tabella dei reticoli i raggi sono ora quelli dell'esempio riportato, non della
+>   sua immagine speculare.
+> * Per gli altri risultati (OTOC, quench da coppie di Bell, Hayden–Preskill, censimento)
+>   la ricerca su arXiv non ha trovato sovrapposizioni.
+
 Avvertenze valide per tutto il documento:
 
 * "nuovo" significa *rispetto alla tesi*. Una ricerca per parole chiave su arXiv non ha
@@ -114,7 +139,10 @@ Costanti del fronte per lo stesso gate (ε = 0.4): `v_B` = 0.9560 (esatto) contr
 un'approssimazione, che qui abbiamo validato numericamente solo per q = 2, un gate, n ≤ 4;
 i transienti a tempi brevi (m ≲ 50) non sono catturati.
 
-### 1.2 Cap. 7 — Gate FDU3 su qubit: esistono
+### 1.2 Cap. 7 — Il gate «sheared» su qubit soddisfa tutte le condizioni FDU3
+
+> Stato aggiornato: il gate è noto (RRC24, Sommers et al.) e la classificazione su qubit è
+> dimostrata in arXiv:2612.13676; vedi il riquadro in cima e `notes/note.pdf`, §4.2–4.3.
 
 **Cosa dice la tesi** (§7.3.2 e §7.4): "The existence of FDUk gates for qubits remains an
 open question"; "the minimal local Hilbert space dimension for which FDUk gates exist is
@@ -149,13 +177,21 @@ gate DU *generici* (q = 4) soddisfa anch'esso tutte le condizioni FDU3.
   `v_E = 1/2`, velocità butterfly asimmetriche 1 e 1/3. Un gate della stessa classe locale
   con dressing generico dà valori non interi e spettro non piatto.
 * *Classificazione numerica su qubit* (minimizzazione multi-start su U(4), tutte le
-  partenze convergono a zero esatto):
+  partenze convergono a residuo < 10⁻¹⁶). Le soluzioni di rango 2, `(a⊗b)e^{−iJZZ}(c⊗d)`,
+  sono classificate con tre invarianti di gauge del brickwork (`classify_q2.py`): `J` e le
+  polarizzazioni `c_L`, `c_R` del dressing sui due fili (1 = diagonale, 0 = Hadamard).
 
-| condizione imposta | partenze | DU | DU2 | prodotto | DU2 da un lato solo (famiglia sopra) | altro |
-|---|---|---|---|---|---|---|
-| FDU3 = DU3 + DU\*3 | 4000 | 2957 | 500 | 479 | 64 | **0** |
-| solo DU\*3 | 1500 | 1132 | 187 | 162 | 19 | **0** |
-| solo DU3 | 1500 | 599 | 257 | 442 (con tolleranza) | 52 | 150, tutte nella classe nota `(a⊗b)e^{−iJZZ}` |
+| condizione imposta | partenze | DU | DU2 `(π/4; 0, 0)` | famiglia sopra `(π/4; 0, 1)` | prodotti | diagonali e (4.11) `(J; 1, 1)` | altro |
+|---|---|---|---|---|---|---|---|
+| FDU3 = DU3 + DU\*3 | 4000 | 2957 | 500 | 64 | 479 | 0 | **0** |
+| solo DU\*3 | 1500 | 1132 | 187 | 19 | 162 | 0 | **0** |
+| solo DU3 | 1500 | 599 | 261 | 47 | 362 (secondo valore di Schmidt < 10⁻³) | 231 | **0** |
+
+  Tutte le 130 soluzioni «da un lato» hanno invarianti `(π/4; 0, 1)` a sei cifre: sono
+  esattamente la famiglia sopra. La famiglia è un punto particolare della classe «diagonale
+  con una gamba vestita» della tesi (§4.3.1), che in generale soddisfa DU3 in una sola
+  direzione: a `J = π/4` con dressing non polarizzato vale DU2 nell'altra direzione, e quindi
+  anche la seconda condizione DU3.
 
 Quindi, per quanto mostra la ricerca: **su qubit le uniche soluzioni di FDU3 sono DU, DU2,
 prodotti e il kicked Ising inclinato**. Esiste un gate FDU3 su qubit, ma non uno con fisica
@@ -206,8 +242,8 @@ Cose che la tesi non ha:
 
 **Un criterio geometrico sufficiente.** Se le worldline del circuito di SWAP associato
 formano un arrangiamento di pseudo-rette (nessuna coppia si incontra in più di un gate),
-il reticolo è completamente riducibile: 759 reticoli pseudo-retta su circa 23 000 (N = 2, 3, 4),
-**nessuna eccezione**. Generalizza l'osservazione di Kasim–Prosen sulle rette. Il viceversa
+il reticolo è completamente riducibile: 7 + 77 + 683 = 767 reticoli pseudo-retta sui 24 855
+base gate del censimento (N = 2, 3, 4), **nessuna eccezione**. Generalizza l'osservazione di Kasim–Prosen sulle rette. Il viceversa
 è falso: esistono reticoli completamente riducibili in cui due worldline si incontrano più
 volte, anche senza gate doppi. Un criterio necessario e sufficiente resta aperto.
 
@@ -218,6 +254,9 @@ diagrammi fino a 5×5 o 6×6 base gate.
 
 **Congettura (RRC24, §4.1 e §5.5):** i ranghi di Schmidt ammessi per gate DU2 entangling
 sono i fattori non banali di q²; per q primo solo R = q, cioè `v_E = 1/2`.
+
+> Stato aggiornato: per q = 3 è dimostrata in arXiv:2612.13676. La tabella qui sotto è una
+> conferma numerica indipendente; l'evidenza nuova è quella per q = 4 (nelle note).
 
 **Riformulazione esatta** (derivata qui, verificata numericamente). Con la decomposizione
 di Schmidt `U = Σ_i λ_i X_i ⊗ Y_i` e il canale `K(σ) = tr₂[U(σ ⊗ 1/q)U†]`:
@@ -313,13 +352,13 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 
 | # | problema | dove | stato nella tesi | valutazione |
 |---|---|---|---|---|
-| 14 | congettura sui ranghi di Schmidt DU2 | §4.1, §5.5 | congettura | q = 3: confermata numericamente (§1.4); q = 4: **A**; dimostrazione: **B/C**, la riformulazione di §1.4 è il punto di partenza |
+| 14 | congettura sui ranghi di Schmidt DU2 | §4.1, §5.5 | congettura | q = 3: **dimostrata** in arXiv:2612.13676; q = 4: evidenza numerica nelle note; dimostrazione per q ≥ 4: **B/C** |
 | 15 | gate DU2 ergodici con (q, R) = (4, 2) e (4, 8) | §4.4 | "likely exist" | **A**: ricerca mirata con `search_du2_rank.py` a q = 4 |
 | 16 | `v_E` nei circuiti DUk≥3 | §4.2.3 | solo i limiti (4.36)–(4.39) | **B** |
-| 17 | `v_B = 1/3` nei DU3 vestiti, blocchi di Jordan che crescono come αn | §4.3.1 | solo numerica | **B** |
+| 17 | `v_B = 1/3` nei DU3 vestiti, blocchi di Jordan che crescono come αn | §4.3.1 | solo numerica | **B**; arXiv:2612.13676 dimostra `v_B < 1` per q = 2, 3 |
 | 18 | completezza degli autovettori leading della LCTM in DUk; OTOC esatto in DU2 | §4.3.1 | "we expect"; overlap non calcolabili | **C** in generale; **A** per le realizzazioni completamente riducibili |
 | 19 | informazione tripartita in DU2 | §4.3.2 | sotto un'ipotesi spettrale | **B** |
-| 20 | soluzioni DU3 su qubit | §4.1 | "no general strategy" | ricerca su U(4): solo classi note più la famiglia di §1.2 |
+| 20 | soluzioni DU3 su qubit | §4.1 | "no general strategy" | **chiuso**: classificazione completa in arXiv:2612.13676; la ricerca su U(4) la conferma |
 
 ### Cap. 5 — Biunitarietà
 
@@ -344,7 +383,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 
 | # | problema | dove | stato | valutazione |
 |---|---|---|---|---|
-| 30 | esistenza di gate FDUk su qubit, dimensione minima | §7.3.2, §7.4 | aperto | k = 3: **risolto**, q = 2 (§1.2); k ≥ 4 su qubit: **A** con `res_DUstark` |
+| 30 | esistenza di gate FDUk su qubit, dimensione minima | §7.3.2, §7.4 | aperto | **chiuso** da arXiv:2612.13676: per q = 2, 3 solo gate con DU2 da un lato (§1.2); quattro o cinque raggi richiedono q ≥ 4 |
 | 31 | gate FDU3 con `v_E` dipendente dall'indice di Rényi | §7.2.1 | nessuno noto | **B** |
 | 32 | famiglie extra a 1 e 3 parametri viste nello spazio tangente | §7.3.3 | non identificate | **A/B**: seguire le direzioni tangenti e misurare `v_E^(α)` |
 | 33 | quench da stati risolubili, SFF, deep thermalization | §7.4 | aperto | **B** |
@@ -369,8 +408,8 @@ Nota editoriale: nel PDF depositato quasi tutti i riferimenti incrociati compaio
 4. **Classificazione dei reticoli (n. 23, 34).** Il censimento è pronto; restano il criterio
    necessario e sufficiente e il legame sistematico con le condizioni DUk/DU\*k. I reticoli
    asimmetrici a tre e quattro raggi sono esempi nuovi da descrivere.
-5. **Congettura DU2 (n. 14).** q = 3 è fatto; q = 4 costa poco; una dimostrazione
-   sarebbe un risultato a sé.
+5. **Congettura DU2 (n. 14).** q = 3 è ormai dimostrata (arXiv:2612.13676); resta q ≥ 4,
+   dove abbiamo solo evidenza numerica.
 
 Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 
@@ -382,10 +421,10 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 |---|---|
 | `otoc_mcs.py`, `run_otoc_check.py`, `otoc_summary.py`, `plot_otoc.py` | §1.1 |
 | `hierarchy.py` | condizioni DU, DUk, DU\*k come mappe su operatori, per ogni q |
-| `search_hierarchy.py`, `qubit_fdu3.py`, `lattice_gates.py` | §1.2 |
+| `search_hierarchy.py`, `classify_q2.py`, `clifford_q2.py`, `appendixC_gates.py`, `qubit_fdu3.py`, `lattice_gates.py` | §1.2 |
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
 | `search_du2_rank.py` | §1.4 |
 | `hp_free_fermions.py` | §1.5 |
-| `*.log`, `census_*.json`, `otoc_check_results.json`, `fig_otoc_check.png` | risultati (`search_q2_summary.log`: ricerche su qubit; `qubit_fdu3.log`: tabella dell'entanglement operatoriale) |
+| `*.log`, `census_*.json`, `otoc_check_results.json`, `fig_otoc_check.png` | risultati (`classify_q2.log`: classificazione delle ricerche su qubit; `qubit_fdu3.log`: tabella dell'entanglement operatoriale) |
 
 Dipendenze: `numpy`, `scipy`, `jax` (solo per le ricerche), `matplotlib` (solo per la figura).

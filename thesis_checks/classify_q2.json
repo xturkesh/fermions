@@ -1,0 +1,26 @@
+{
+ "FDU3": {
+  "DU": 2957,
+  "DU2": 500,
+  "DU2 one side": 64,
+  "product": 479,
+  "diagonal class": 0,
+  "other": 0
+ },
+ "DU*3": {
+  "DU": 1132,
+  "DU2": 187,
+  "DU2 one side": 19,
+  "product": 162,
+  "diagonal class": 0,
+  "other": 0
+ },
+ "DU3": {
+  "DU": 599,
+  "DU2": 261,
+  "DU2 one side": 47,
+  "product": 362,
+  "diagonal class": 231,
+  "other": 0
+ }
+}

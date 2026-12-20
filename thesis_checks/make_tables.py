@@ -130,7 +130,34 @@ if os.path.exists("du2_q4_ergodic.json"):
       r"$\cM_\pm$ hanno autovalori subleading di modulo $%.2f$ e $%.2f$. In nessun canale compaiono autovalori non banali di modulo $1$: "
       r"non ci sono solitoni." "\n") % (e["2"]["M_1 = K_R K"][1], e["8"]["M_+"][1], e["8"]["M_-"][1]))
 
+# ---------------------------------------------------------------- qubit classification
+if os.path.exists("classify_q2.json"):
+    c = json.load(open("classify_q2.json"))
+    lab = {"FDU3": "FDU3", "DU*3": r"solo $\DUs3$", "DU3": "solo DU3"}
+    rows = []
+    for cond in ("FDU3", "DU*3", "DU3"):
+        k = c[cond]; tot = sum(k.values())
+        star = r"$^{\ast}$" if (cond == "DU3" and k["product"]) else ""
+        rows.append(r"%s & %d & %d & %d & %d & %d%s & %d & \textbf{%d}\\" % (lab[cond], tot, k["DU"], k["DU2"], k["DU2 one side"],
+                                                                         k["product"], star, k["diagonal class"], k["other"]))
+    w("tab_classi.tex", r"""\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}lr|rrrrr|r@{}}
+\toprule
+ & & & DU2 & eq.~\eqref{eq:gate} & & diagonali, \thesis{(4.11)} & \\
+condizione & partenze & DU & $(\tfrac\pi4;0,0)$ & $(\tfrac\pi4;0,1)$ & prodotti & $(J;1,1)$ & altro\\
+\midrule
+%s
+\bottomrule
+\end{tabular}
+\caption{Soluzioni su due qubit trovate imponendo ciascuna condizione, classificate con gli
+invarianti $(J;c_L,c_R)$ della \eqref{eq:inv}, a meno di riflessione.
+$^{\ast}$Secondo valore di Schmidt $<10^{-3}$: prodotti, oppure limite $J\to0$ della linea
+$(J;1,1)$, verso cui la minimizzazione converge lentamente.}\label{tab:classi}
+\end{table}
+""" % "\n".join(rows))
+
 # ---------------------------------------------------------------- census
+from reducibility import worldlines, elt_from_worldlines, EXAMPLES
 def merged(N, D):
     rows = json.load(open("census_N%d_D%d.json" % (N, D)))
     out = {}
@@ -140,10 +167,13 @@ def merged(N, D):
         rays = [(Fraction(v), k) for v, k in r["rays"]]
         mir = sorted((-v, k) for v, k in rays)
         key = min(tuple(rays), tuple(mir), key=lambda t: [(float(v), k) for v, k in t][::-1])
-        e = out.setdefault(key, dict(count=0, example=r["example"], ng=r["ngates"]))
+        e = out.setdefault(key, dict(count=0, example=r["example"], ng=r["ngates"], rays=tuple(rays)))
         e["count"] += r["count"]
         if r["ngates"] < e["ng"]:
-            e.update(example=r["example"], ng=r["ngates"])
+            e.update(example=r["example"], ng=r["ngates"], rays=tuple(rays))
+    for e in out.values():                      # the rays printed next to an example are those of that example,
+        vel, _ = worldlines(e["example"], N)    # not of its mirror image
+        assert tuple(elt_from_worldlines(vel, N)[0]) == e["rays"], (e["example"], e["rays"])
     return out
 def E(rays, v, N):
     return sum(k * abs(Fraction(v) - vi) for vi, k in rays) / (2 * N)
@@ -162,9 +192,10 @@ for N, D in ((2, 5), (3, 6), (4, 5), (5, 5)):
         for key in sorted(mg, key=lambda t: (len(t), [float(v) for v, k in t])):
             if len(key) < 2 or (N == 4 and len(key) < 4):
                 continue
-            e0 = E(key, 0, N); emin = min(E(key, vi, N) for vi, k in key)
+            rr = mg[key]["rays"]
+            e0 = E(rr, 0, N); emin = min(E(rr, vi, N) for vi, k in rr)
             detail.append(r"%d & $\{%s\}$ & $(%s)$ & $%s$ & $%s$ & %d & \texttt{%s}\\" % (
-                N, r",\,".join(frac(v) for v, k in key), ",".join(str(k) for v, k in key), frac(e0), frac(emin), mg[key]["count"],
+                N, r",\,".join(frac(v) for v, k in rr), ",".join(str(k) for v, k in rr), frac(e0), frac(emin), mg[key]["count"],
                 str(mg[key]["example"]).replace(" ", "")))
 w("tab_censimento.tex", r"""\begin{table}[t]\centering\small
 \begin{tabular}{@{}ccrc|cccc@{}}
@@ -193,7 +224,6 @@ completamente riducibili per $N\le3$ e quelle a quattro raggi per $N=4$, con la 
 """ % ("\n".join(summ), "\n".join(detail)))
 
 # ---------------------------------------------------------------- quench scan
-from reducibility import worldlines, elt_from_worldlines, EXAMPLES
 lat = dict(EXAMPLES)
 lat.update({'sheared (C.11)': (2, [[1], [0]]), '3-ray asym. {-1,0,1/3}': (3, [[0, 2], [1], [0]]),
             '3-ray asym. {-1,-1/3,1}': (3, [[0, 2], [1, 3], [0, 2, 4]]), '4-ray asym.': (4, [[0, 2, 4, 6], [1, 3], [2, 4], [1, 3, 5]])})
@@ -241,14 +271,14 @@ if os.path.exists("hp_disorder.json"):
     w("tab_hpdis.tex", r"""\begin{table}[t]\centering\small
 \begin{tabular}{@{}c|ccc|ccc@{}}
 \toprule
- & \multicolumn{3}{c|}{$\delta=1$} & \multicolumn{3}{c}{$\delta=3$}\\
+ & \multicolumn{3}{c|}{$\Delta=1$} & \multicolumn{3}{c}{$\Delta=3$}\\
 $L$ & $P_D^{\rm typ}$ & $\langle P_D\rangle$ & $\langle\delta_\infty\rangle$ & $P_D^{\rm typ}$ & $\langle P_D\rangle$ & $\langle\delta_\infty\rangle$\\
 \midrule
 %s
 \bottomrule
 \end{tabular}
 \caption{Trasmissione a tempo infinito dal sito $1$ alla metà destra della catena a hopping casuale e
-errore di decodifica medio ($L_A=1$). Tipico: $\exp\langle\ln P_D\rangle$.}\label{tab:hpdis}
+errore di decodifica medio ($L_A=1$), per accoppiamenti $J_i=u_i^{\Delta}$. Tipico: $\exp\langle\ln P_D\rangle$.}\label{tab:hpdis}
 \end{table}
 """ % "\n".join(rows))
 

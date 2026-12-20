@@ -1,0 +1,38 @@
+1) check against brute force (L=10, J=pi/5)
+   t= 3 LA=1 LD=2 : delta free-fermion 3.0000000000  brute force 3.0000000000 | I(A:C) 1.3862943611 vs 1.3862943611
+   t= 9 LA=1 LD=3 : delta free-fermion 0.1636647178  brute force 0.1636647178 | I(A:C) 0.0798000483 vs 0.0798000483
+   t=14 LA=2 LD=3 : delta free-fermion 0.2974813410  brute force 0.2974813410 | I(A:C) 0.1384465242 vs 0.1384465242
+   t=25 LA=2 LD=5 : delta free-fermion 11.7283973353  brute force 11.7283973353 | I(A:C) 2.3179168537 vs 2.3179168537
+   t=40 LA=3 LD=4 : delta free-fermion 17.9726053198  brute force 17.9726053198 | I(A:C) 2.4547935219 vs 2.4547935219
+
+2) late-time plateau for LA=1: delta = (1-P_D)(3-P_D), P_D -> LD/L : no scrambling
+   L=  12 LD/L=0.25 : time-averaged delta = 2.0100   prediction (1-f)(3-f) = 2.0625
+   L=  12 LD/L=0.50 : time-averaged delta = 1.2202   prediction (1-f)(3-f) = 1.2500
+   L=  12 LD/L=0.75 : time-averaged delta = 0.6779   prediction (1-f)(3-f) = 0.5625
+   L= 100 LD/L=0.25 : time-averaged delta = 2.1078   prediction (1-f)(3-f) = 2.0625
+   L= 100 LD/L=0.50 : time-averaged delta = 1.3377   prediction (1-f)(3-f) = 1.2500
+   L= 100 LD/L=0.75 : time-averaged delta = 0.6706   prediction (1-f)(3-f) = 0.5625
+   L=1000 LD/L=0.25 : time-averaged delta = 2.1172   prediction (1-f)(3-f) = 2.0625
+   L=1000 LD/L=0.50 : time-averaged delta = 1.3427   prediction (1-f)(3-f) = 1.2500
+   L=1000 LD/L=0.75 : time-averaged delta = 0.6688   prediction (1-f)(3-f) = 0.5625
+
+3) scaling limit (LA = L/8, LD = L/4, t = 0.9 L): exact I(A:C) versus quasiparticle formula (3.52)
+        L          I/L         qp/L   (qp-I)/lnL  ln(1+delta)/L
+       64     0.080639     0.083460     0.043420       0.085311
+      128     0.074063     0.075641     0.041616       0.076737
+      256     0.070873     0.071757     0.040837       0.072400
+      512     0.071276     0.071769     0.040477       0.072122
+     1024     0.071500     0.071769     0.039802       0.071961
+     2048     0.071138     0.071284     0.039354       0.071388
+
+4) fixed small LA: the quasiparticle formula is NOT exact (LA=1, L=400, LD=100)
+   t= 100 : P_C = 1.0000  I exact = 1.3863  qp formula = 1.3863  delta = 3.0000
+   t= 250 : P_C = 1.0000  I exact = 1.3863  qp formula = 1.3863  delta = 3.0000
+   t= 300 : P_C = 1.0000  I exact = 1.3863  qp formula = 1.3863  delta = 3.0000
+   t= 340 : P_C = 0.2617  I exact = 0.2745  qp formula = 0.3628  delta = 0.5919
+   t= 380 : P_C = 0.1159  I exact = 0.1183  qp formula = 0.1607  delta = 0.2453
+   t= 420 : P_C = 0.0686  I exact = 0.0695  qp formula = 0.0952  delta = 0.1420
+   t= 500 : P_C = 0.0322  I exact = 0.0324  qp formula = 0.0447  delta = 0.0655
+   t= 800 : P_C = 0.9679  I exact = 1.2923  qp formula = 1.3418  delta = 2.8727
+   t=1200 : P_C = 0.4002  I exact = 0.4324  qp formula = 0.5547  delta = 0.9605
+exit 0

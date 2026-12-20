@@ -1,0 +1,12 @@
+DU brickwork, ring of L=12, Bell pairs with offset 1
+  t | reducible subsets (of 4096) | of which contiguous blocks | sum_A d^-N_ab over reducible / (d+1)^L for d=2  [PT: 4.88e-04, SWAP circuit: 1.37e-03]
+  0 |  4096 |  134 | 1.372e-03
+  1 |  1644 |  134 | 2.862e-04
+  2 |   944 |  134 | 1.990e-04
+  3 |   572 |  128 | 1.465e-04
+  4 |   146 |   86 | 6.727e-05
+  5 |    38 |   38 | 3.199e-05
+  6 |     2 |    2 | 3.763e-06
+  7 |     2 |    2 | 3.763e-06
+  8 |     2 |    2 | 3.763e-06
+exit 0

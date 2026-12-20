@@ -65,8 +65,8 @@ if "hp" in which and os.path.exists("hp_disorder.json"):
         typ = [d["%s_%d" % (delta, L)]["Pinf_typ"] for L in Ls]; mean = [d["%s_%d" % (delta, L)]["Pinf_mean"] for L in Ls]
         a.plot(np.sqrt(Ls), typ, color=c, lw=2, marker="o", ms=5, mec="white", mew=1)
         a.plot(np.sqrt(Ls), mean, color=c, lw=2, ls=(0, (4, 3)), marker="s", ms=5, mec="white", mew=1)
-        a.annotate("typical, δ = %s" % delta, (np.sqrt(Ls[3]), typ[3]), xytext=(8, 6), textcoords="offset points", ha="left", fontsize=8)
-        a.annotate("mean, δ = %s" % delta, (np.sqrt(Ls[-1]), mean[-1]), xytext=(-4, 7 if delta == "3" else -13), textcoords="offset points", ha="right", fontsize=8)
+        a.annotate("typical, Δ = %s" % delta, (np.sqrt(Ls[3]), typ[3]), xytext=(8, 6), textcoords="offset points", ha="left", fontsize=8)
+        a.annotate("mean, Δ = %s" % delta, (np.sqrt(Ls[-1]), mean[-1]), xytext=(-4, 7 if delta == "3" else -13), textcoords="offset points", ha="right", fontsize=8)
     a.plot([], [], color=MUTED, lw=2, marker="o", ms=5, mec="white", label=r"typical  $\exp\langle \ln P\rangle$")
     a.plot([], [], color=MUTED, lw=2, ls=(0, (4, 3)), marker="s", ms=5, mec="white", label=r"mean  $\langle P\rangle$")
     a.set_yscale("log"); a.set_ylim(1e-27, 3); a.set_xlabel(r"$\sqrt{L}$"); a.set_ylabel(r"transmission  $P_D^{\infty}$  (D = right half)")
@@ -79,7 +79,7 @@ if "hp" in which and os.path.exists("hp_disorder.json"):
         b.annotate("L = %d" % L, (ts[ok][-1], y[ok][-1]), xytext=(4, {32: 3, 64: -8}.get(L, -3)), textcoords="offset points", fontsize=8)
     b.set_xscale("log"); b.set_yscale("log"); b.set_xlim(1, 3e13); b.set_ylim(1e-7, 0.3)
     b.set_xlabel("time t"); b.set_ylabel(r"mean transmission  $\langle P_D(t)\rangle$")
-    b.set_title("Activated dynamics, δ = 1 (J = u, u uniform)", fontsize=9.5, loc="left")
+    b.set_title("Activated dynamics, Δ = 1 (J = u, u uniform)", fontsize=9.5, loc="left")
     b.grid(axis="y", color=GRID, lw=1); b.set_axisbelow(True)
     fig.tight_layout(); fig.savefig("fig_hp_disorder.png"); plt.close(fig)
 

@@ -65,23 +65,4 @@
    4-pyramid (6.5)      offset 1 t=2 ell=3 : NOT reducible (30 gates left)      brute force S_2 = 2.999331  S_vN = 2.999665
    4-pyramid (6.5)      offset 1 t=2 ell=6 : NOT reducible (33 gates left)      brute force S_2 = 4.796008  S_vN = 5.201169
    4-pyramid (6.5)      offset 1 t=2 ell=8 : NOT reducible (40 gates left)      brute force S_2 = 6.318027  S_vN = 6.790795
-
-2) entanglement growth of a block of ell = 12 N wires on a ring of 48 q-sites (units of log d)
-   DU brickwork (6.3)   offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1)   [* = not completely reducible]
-   DU brickwork (6.3)   offset 1: S(t)= 2 2 6 6 10 10 12 12 12 12 12 12 12 12 12 | rate/(cut N log d) = 1.000  (v_E = 1)
-   Kagome (6.4)         offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
-   Kagome (6.4)         offset 1: S(t)= 2 2 6 6 10 10 2* 2* 2* 2* 2* 2* 2* 2* 2* | rate/(cut N log d) = 0.500  (v_E = 1/2)   [* = not completely reducible]
-   3-pyramid (6.12)     offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1/3)   [* = not completely reducible]
-   3-pyramid (6.12)     offset 1: S(t)= 2 2 10 10 6* 6* 2* 2* 2* 2* 2* 2* 2* 2* 2* | rate/(cut N log d) = -0.333  (v_E = 1/3)   [* = not completely reducible]
-   unsolvable (6.14)    offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 0)   [* = not completely reducible]
-   unsolvable (6.14)    offset 1: S(t)= 2 2 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 0)   [* = not completely reducible]
-   4-pyramid (6.5)      offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
-   4-pyramid (6.5)      offset 1: S(t)= 2 2 10 10 18 18 2* 2* 4* 4* 6* 6* 2* 2* 4* | rate/(cut N log d) = 0.500  (v_E = 1/2)   [* = not completely reducible]
-   4-rocket (6.9)       offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
-   4-rocket (6.9)       offset 1: S(t)= 2 2 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
-   5-ray (6.10)         offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 2/5)   [* = not completely reducible]
-   5-ray (6.10)         offset 1: S(t)= 2 2 4* 4* 12* 12* 2* 2* 2* 2* 4* 4* 2* 2* 2* | rate/(cut N log d) = 0.400  (v_E = 2/5)   [* = not completely reducible]
-   sheared (C.11)       offset 0: S(t)= 0 0 4 4 8 8 8 8 12 12 9* 9* 6* 6* 7* | rate/(cut N log d) = 0.500  (v_E = 1/2)   [* = not completely reducible]
-   sheared (C.11)       offset 1: S(t)= 2 2 0* 0* 0* 0* 2* 2* 0* 0* 0* 0* 1* 1* 0* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
-   4-ray asym.          offset 0: S(t)= 0 0 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* 0* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
-   4-ray asym.          offset 1: S(t)= 2 2 10 10 10* 10* 18* 18* 4* 4* 2* 2* 4* 4* 4* | rate/(cut N log d) = 0.000  (v_E = 1/2)   [* = not completely reducible]
+exit 0

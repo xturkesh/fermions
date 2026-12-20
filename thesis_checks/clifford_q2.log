@@ -1,0 +1,13 @@
+two-qubit Clifford gates modulo phase: 11520
+satisfy at least one DU2 condition: 10944   (published: 10944)
+satisfy both DU2 conditions:        8640   (published: 8640)
+satisfy neither:                    576   (published: 576)
+   of these: both DU3 conditions 576, all four DU*3 conditions 0, at least one DU*3 condition 0   (published: 576, 0)
+gates with both DU2 conditions: all four DU*3 conditions hold for 8640 of 8640  (DU2 => DU*3);  DU 5760, product 576, rank-2 2304
+
+gates with exactly one DU2 condition: 2304
+   both DU3 conditions: 2304;  all four DU*3 conditions: 2304;  Schmidt ranks: [2]
+   invariants: J/(pi/4) in [1.000000, 1.000000], min(c_L,c_R) max 2.2e-16, max(c_L,c_R) min 1.000000
+   DU*4 residual (first 200): min 4.00 max 4.00
+
+example (H x 1) CZ:  DU2 conditions [0.9999999999999991, 4.9303806576313227e-32], DU3 [4.9303806576313205e-32, 2.465190328815661e-32], DU*3 (U, SUS, U^T, SU^TS) [1.9721522630525269e-31, 9.860761315262634e-32, 9.860761315262634e-32, 1.980095182118181e-31]

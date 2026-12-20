@@ -1,0 +1,15 @@
+(C.11) as drawn [[2],[1]]                DU2 (I,II) 3e+00 1e-30 | DU3 (I,II) 1e-30 3e-31 | DU*3 (U,SUS,U^T,SU^TS) 2e-29 4e-30 4e-30 2e-29 | rank 4
+        worldline velocities: [('-1', 1), ('1/3', 3)]
+(C.11) translated [[1],[0]]              DU2 (I,II) 3e+00 2e-30 | DU3 (I,II) 2e-30 4e-31 | DU*3 (U,SUS,U^T,SU^TS) 2e-29 7e-30 6e-30 3e-29 | rank 4
+        worldline velocities: [('-1', 1), ('1/3', 3)]
+(C.12) Kagome [[1],[2],[1]]              DU2 (I,II) 9e-31 8e-31 | DU3 (I,II) 2e-31 2e-31 | DU*3 (U,SUS,U^T,SU^TS) 4e-30 3e-30 3e-30 4e-30 | rank 4
+        worldline velocities: [('-1', 1), ('0', 2), ('1', 1)]
+(C.13) [[2],[1],[2],[1]]                 DU2 (I,II) 6e-30 1e+00 | DU3 (I,II) 2e-30 2e-01 | DU*3 (U,SUS,U^T,SU^TS) 2e-29 4e+00 4e+00 2e-29 | rank 4
+        worldline velocities: [('-1/3', 3), ('1', 1)]
+(C.14) [[0],[1],[2],[1]]                 DU2 (I,II) 1e+00 7e-30 | DU3 (I,II) 2e-01 2e-30 | DU*3 (U,SUS,U^T,SU^TS) 3e+00 3e-29 3e-29 3e+00 | rank 4
+        worldline velocities: [('-1', 1), ('1/3', 3)]
+
+RRC24 eq.(84), q=2                       DU2 (I,II) 1e+00 5e-32 | DU3 (I,II) 5e-32 2e-32 | DU*3 (U,SUS,U^T,SU^TS) 2e-31 1e-31 1e-31 2e-31 | rank 2
+RRC24 eq.(83), q=3, dephased Fourier     DU2 (I,II) 2e+00 1e-31 | DU3 (I,II) 2e-31 4e-32 | DU*3 (U,SUS,U^T,SU^TS) 1e-30 4e-31 4e-31 1e-30 | rank 3
+RRC24 eq.(83), q=4, dephased Fourier     DU2 (I,II) 3e+00 6e-32 | DU3 (I,II) 7e-32 2e-32 | DU*3 (U,SUS,U^T,SU^TS) 1e-30 3e-31 3e-31 1e-30 | rank 4
+RRC24 eq.(83), q=5, dephased Fourier     DU2 (I,II) 4e+00 1e-31 | DU3 (I,II) 1e-31 2e-32 | DU*3 (U,SUS,U^T,SU^TS) 3e-30 5e-31 6e-31 3e-30 | rank 5

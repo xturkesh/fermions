@@ -55,12 +55,16 @@
 \begin{abstract}
 \noindent Queste note raccolgono i risultati ottenuti rileggendo criticamente la tesi e
 attaccando i problemi che lascia aperti. I riferimenti \thesis{$\cdot$} sono a equazioni e
-sezioni della tesi. Ogni affermazione è accompagnata dal suo statuto: \emph{derivazione}
+sezioni della tesi~\cite{T}. Ogni affermazione è accompagnata dal suo statuto: \emph{derivazione}
 (dimostrata qui), \emph{verifica} (controllata numericamente a precisione macchina o contro
 forza bruta), \emph{evidenza} (ricerca numerica, non una dimostrazione). Gli script che
 riproducono ogni numero sono nella cartella \file{thesis\_checks/} e sono elencati
-nell'Appendice~\ref{app:file}. «Nuovo» significa sempre \emph{rispetto alla tesi}: un
-controllo bibliografico sistematico non è stato fatto.
+nell'Appendice~\ref{app:file}. «Nuovo» significa sempre \emph{rispetto alla tesi}. Una
+ricerca mirata su arXiv (20 dicembre 2026) ha trovato un lavoro recente, Wuttig, Sous e
+Sommers~\cite{WSS26}, che \emph{dimostra} due risultati qui ottenuti numericamente: la
+classificazione dei gate su qubit (§\ref{sec:class}) e il caso $q=3$ della congettura sul
+rango (§\ref{sec:rango}). Per gli altri risultati quella ricerca non ha trovato riscontri, ma
+non sostituisce un controllo bibliografico sistematico.
 \end{abstract}
 
 \tableofcontents
@@ -77,12 +81,12 @@ Risultato & Statuto & Dove \\
 OTOC proiettato su MCS = random walk a passi i.i.d.; $\vB$ e $D$ in forma chiusa a tutti gli ordini & derivazione + verifica & §\ref{sec:otoc}, Prop.~\ref{prop:walk} \\
 Line tension di Rényi-2 dalla funzione di Cramér; riproduce esattamente il risultato Haar & derivazione & Prop.~\ref{prop:elt} \\
 Autovalore subleading esatto della LCTM: indipendente da $n$, uguale a $1-z_1+O(z_1^2)$ & verifica & §\ref{sec:spettro} \\
-Esiste un gate FDU3 su qubit (kicked Ising auto-duale inclinato) & verifica ($10^{-30}$) & Prop.~\ref{prop:fdu3} \\
-Su qubit non ci sono altre soluzioni di FDU3, né gate FDU$k$ propri per $k\ge4$ & evidenza & §\ref{sec:class} \\
+Il gate «sheared» noto, cioè il kicked Ising su reticolo inclinato, soddisfa \emph{tutte} le condizioni FDU3 ($q\le5$; su qubit $2304$ gate di Clifford), contro quanto afferma la tesi & verifica ($10^{-30}$) & Prop.~\ref{prop:fdu3} \\
+Classificazione dei gate su qubit della gerarchia: coincide con quella dimostrata in~\cite{WSS26} & conferma di un risultato noto & §\ref{sec:class} \\
 DU2 $\Leftrightarrow$ $\cK(Y_iY_j^\dagger)=\delta_{ij}\id/q$ sul supporto di Schmidt & derivazione & Prop.~\ref{prop:du2} \\
-Congettura sui ranghi di Schmidt DU2 confermata per $q=3$ e $q=4$ & evidenza & §\ref{sec:rango} \\
+Congettura sui ranghi di Schmidt DU2: evidenza per $q=4$ (per $q=3$ è dimostrata in~\cite{WSS26}) & evidenza & §\ref{sec:rango} \\
 Censimento dei reticoli completamente riducibili fino a $N=5$; nuovi reticoli asimmetrici & verifica & §\ref{sec:censimento} \\
-Pseudo-rette $\Rightarrow$ completa riducibilità & evidenza (759 casi) & §\ref{sec:pseudo} \\
+Pseudo-rette $\Rightarrow$ completa riducibilità & evidenza (767 casi) & §\ref{sec:pseudo} \\
 Quench da coppie di Bell: crescita esatta $=\min_v\cE(v)$ & verifica & Prop.~\ref{prop:quench} \\
 Hayden--Preskill gaussiano: formule chiuse; congettura \thesis{(3.52)} nel limite di scaling & derivazione + verifica & Prop.~\ref{prop:hp} \\
 Hayden--Preskill nella catena a hopping casuale: trasmissione tipica $\sim e^{-c\sqrt L}$ & verifica numerica & §\ref{sec:hpdis} \\
@@ -169,17 +173,19 @@ $a(w)=\sum_{j\ge0}a_jw^j$, $a_0=1-z_1$, $a_j=(q^2z_j-z_{j+1})/q^j$; quindi
 $(T^m)_{1n}=[w^{n-1}]\,a(w)^m$. La prima riga è $b(w)=\sum_{k\ge1}b_kw^k$ con
 $b_k=\sqrt{q^2-1}\,z_k/q^{k-1}$ e, poiché $T_{00}=1$,
 $(T^m)_{0n}=[w^n]\,b(w)\sum_{s=0}^{m-1}a(w)^s=[w^n]\,b(w)\frac{1-a(w)^m}{1-a(w)}$.
-Con $Z(u)=\sum_{k\ge1}z_ku^k$ e $u=w/q$ si ha $b(w)=\sqrt{q^2-1}\,q\,Z(u)$ e
+Con $Z(s)=\sum_{k\ge1}z_ks^k$ e $s=w/q$ si ha $b(w)=\sqrt{q^2-1}\,q\,Z(s)$ e
 \[
-1-a(w)=z_1-q^2Z(u)+\frac{Z(u)-z_1u}{u}=Z(u)\,\frac{1-q^2u}{u},
+1-a(w)=z_1-q^2Z(s)+\frac{Z(s)-z_1s}{s}=Z(s)\,\frac{1-q^2s}{s},
 \qquad\text{quindi}\qquad
 \frac{b(w)}{1-a(w)}=\sqrt{q^2-1}\,\frac{w}{1-qw},
 \]
-indipendente dal gate. Inserendo le sovrapposizioni con i bordi,
+indipendente dal gate. Inserendo le sovrapposizioni con i bordi e
+$[w^{n-1}](1-qw)^{-1}=q^{n-1}$,
 \[
 C^+(n,m)=1-\sum_{j=0}^{n-1}q^{-j}[w^j]a(w)^m-\frac{q^{1-n}}{q^2-1}[w^{n-1}]a(w)^m .
 \]
-Infine $q^{-j}[w^j]a(w)^m=[u^j]A(u)^m$ con $A(u)=a(u/q)=\sum_jp_ju^j$, e
+Infine, con una nuova variabile formale $u$, $q^{-j}[w^j]a(w)^m=[u^j]A(u)^m$ dove
+$A(u)=a(u/q)=\sum_jp_ju^j$, e
 $A(1)=1-z_1+\sum_{j\ge1}z_jq^{2-2j}-\sum_{j\ge2}z_jq^{2-2j}=1$: $A$ è la funzione generatrice
 di \eqref{eq:passi} e $[u^j]A(u)^m=P(S_m=j)$.
 \end{proof}
@@ -223,10 +229,11 @@ Sostituendo in \eqref{eq:passi} si trova una legge geometrica pura,
 \begin{equation}
 P(X=j)=(1-\bar z_1)\,\bar z_1^{\,j},\qquad j\ge0,
 \end{equation}
-e la \eqref{eq:vBD} dà $\vB=(q^2-1)/(q^2+1)$ e $D=4q^2/(q^2+1)^2$: i valori esatti dei circuiti
-random, in unità di siti e strati (la \thesis{(1.80)} usa variabili coarse-grained su due
-siti e due strati, in cui $D=2q^2/(q^2+1)^2$). La tesi osserva soltanto che il troncamento a un
-passo riproduce lo \emph{scaling} per $\vB\to1$.
+e la \eqref{eq:vBD} dà $\vB=(q^2-1)/(q^2+1)$ e $D=4q^2/(q^2+1)^2=1-\vB^2$: i valori esatti
+dei circuiti random~\cite{Key18,NVH18}, in unità di siti e strati e nella convenzione
+$\langle\delta x^2\rangle=Dt$ della \thesis{(2.28)} (la \thesis{(1.80)--(1.81)} usa variabili
+coarse-grained su due siti e due strati, in cui $D=2q^2/(q^2+1)^2$). La tesi osserva soltanto
+che il troncamento a un passo, $D_1=\vB(1-\vB^2)$, riproduce lo \emph{scaling} per $\vB\to1$.
 
 \subsection{Line tension dalle grandi deviazioni}
 
@@ -237,7 +244,7 @@ Nella teoria proiettata, per $v<\vB$,
 I(a)=\sup_{\theta}\big[\theta a-\ln A(e^\theta)\big],
 \end{equation}
 con $A$ data dalla \eqref{eq:A}. Per i circuiti Haar la \eqref{eq:elt} coincide con il
-risultato noto
+risultato noto~\cite{JHN18,ZN20}
 $\cE_2(v)=\log_q\frac{q^2+1}{q}+\frac{1+v}{2}\log_q\frac{1+v}{2}+\frac{1-v}{2}\log_q\frac{1-v}{2}$.
 \end{prop}
 
@@ -298,8 +305,9 @@ $\lambda_1=1-z_1$ di molteplicità algebrica $n$. Lo spettro esatto (Tabella~\re
 mostra che $\lambda_1$ è effettivamente indipendente da $n$ e $n$ volte degenere entro
 la risoluzione attesa per un blocco di Jordan, e che $\lambda_1=1-z_1$ a meno di termini di
 ordine superiore: la
-struttura è quella sostenuta da Huang \emph{et al.}, il valore è corretto all'ordine dominante
-(lo scarto cresce come $\varepsilon^{4\div5}$, mentre $z_1\sim\varepsilon^2$).
+struttura è quella sostenuta da Huang \emph{et al.}~\cite{Hua23}, il valore è corretto
+all'ordine dominante (lo scarto cresce come $\varepsilon^{4\div5}$ mentre
+$z_1\sim\varepsilon^2$: è di ordine $z_1^2$ o superiore).
 Il gap verso il resto dello spettro è $0.15$--$0.18$.
 
 \input{tab_spettro.tex}
@@ -310,7 +318,9 @@ Il gap verso il resto dello spettro è $0.15$--$0.18$.
 passi: il punto di sella sul numero di passi doppi ne trascura le fluttuazioni. Per
 $\varepsilon=0.4$ dà $D=0.097$, mentre il troncamento a due passi trattato esattamente
 (\eqref{eq:vBD} con $z_{k\ge3}=0$) dà $0.109$ e il valore a tutti gli ordini è $0.137$.
-Questo spiega la «discrepanza maggiore per la costante di diffusione» di \thesis{§2.3.2}.
+La «discrepanza maggiore per la costante di diffusione» di \thesis{§2.3.2}, che la tesi
+attribuisce ai passi lunghi, ha quindi due origini: i passi lunghi ($0.109\to0.137$) e questa
+approssimazione ($0.097\to0.109$).
 \item Il risultato è esatto \emph{dentro} la proiezione su MCS. La proiezione nel limite denso
 resta un'ipotesi, qui validata per un gate con $q=2$ ($n\le4$) e uno con $q=3$ ($n\le2$).
 \item Non abbiamo trattato la parità dispari $C^-$, i cui bordi dipendono dall'operatore.
@@ -320,7 +330,9 @@ resta un'ipotesi, qui validata per un gate con $q=2$ ($n\le4$) e uno con $q=3$ (
 \section{La gerarchia DU$k$ e FDU$k$ (Cap.~4 e 7)}\label{sec:fdu}
 
 \subsection{Le condizioni come mappe su operatori}
-Tradurre i diagrammi ripiegati in mappe lineari su operatori evita di costruire tensori di
+La gerarchia DU$k$ è quella di Yu, Wang e Kos~\cite{YWK24}; le condizioni complementari
+$\DUs k$ e la gerarchia completa FDU$k$ sono introdotte nella tesi. Tradurre i diagrammi
+ripiegati in mappe lineari su operatori evita di costruire tensori di
 dimensione $q^{16}$ e permette controlli per $q$ fino a $16$. Con le definizioni del
 §\ref{sec:not} (pedici = siti su cui agisce la mappa):
 \begin{align}
@@ -341,23 +353,66 @@ DU2 né $\DUs3$. Come controllo positivo su un gate che non è né DU né DU2, i
 $4\cdot10^{-32}$ (DU3, due versioni) e $2\cdot10^{-32}$ ($\DUs3$, quattro versioni), con
 spettro di Schmidt piatto di rango $16$.
 
-\subsection{Un gate FDU3 su qubit}
+\subsection{Il gate «sheared» su qubit soddisfa tutte le condizioni FDU3}
 
-La tesi \thesis{§7.3.2, §7.4} lascia aperta l'esistenza di gate FDU$k$ su qubit e la
-dimensione locale minima. Gli esempi espliciti hanno $q=4$.
+La tesi \thesis{§7.3.2, §7.4} e l'articolo corrispondente~\cite{RRC26} lasciano aperta
+l'esistenza di gate FDU$k$ su qubit e la dimensione locale minima. Gli esempi espliciti hanno
+$q=4$.
 
 \begin{prop}[verifica numerica]\label{prop:fdu3}
-Sia $u_H=R_z(\varphi_a)R_y(\pi/2)R_z(\varphi_a')$ (quindi $|\bra{a}u_H\ket{b}|^2=\tfrac12$) e
-$u_D$ diagonale. Il gate su due qubit
+Sia $u_H=R_z(\varphi)R_y(\pi/2)R_z(\varphi')$ (quindi $|\bra{a}u_H\ket{b}|^2=\tfrac12$) e
+$u_D$ diagonale oppure antidiagonale. Il gate su due qubit
 \begin{equation}\label{eq:gate}
 U=(u_H\otimes u_D)\,\mathrm{CZ}
 \end{equation}
 e il suo riflesso soddisfano DU3 (due versioni) e $\DUs3$ (quattro versioni) con residui
-$\sim10^{-30}$; non sono DU (rango di Schmidt $2$), soddisfano DU2 in una sola direzione
-(residuo $1$ nell'altra) e non soddisfano $\DUs4$ né $\DUs5$ (residui $2$ e $1$ in due
-versioni su quattro). Secondo la definizione di \thesis{§7.1.2} sono gate $\DUs3$ propri,
-quindi gate FDU3 su qubit.
+$\le4\cdot10^{-30}$ per $200$ scelte casuali delle fasi; non sono DU (rango di Schmidt $2$),
+soddisfano DU2 in una sola direzione (residuo $1$ nell'altra) e non soddisfano $\DUs4$ né
+$\DUs5$ (residui $2$ e $1$ in due versioni su quattro). Secondo la definizione di
+\thesis{§7.1.2} sono gate $\DUs3$ propri, quindi gate FDU3 su qubit.
 \end{prop}
+
+\paragraph{Perché era sfuggito.} La \eqref{eq:gate} sta dentro una classe che la tesi conosce:
+i gate diagonali con una sola gamba vestita, $(u\otimes u_D)e^{-iJZZ}$ con $u$ generico, che
+soddisfano DU3 in \emph{una} direzione di cono di luce per ogni $J$ e ogni $u$
+\thesis{§4.3.1} (lo ritroviamo: residuo $10^{-31}$ da un lato, finito dall'altro). Nel punto
+$J=\pi/4$ con $u$ non polarizzato vale in più DU2 nell'\emph{altra} direzione
+(Prop.~\ref{prop:du2}), e DU2 da un lato implica DU3 da quel lato: le due condizioni DU3 sono
+soddisfatte per ragioni diverse. Le quattro condizioni $\DUs3$ valgono solo in quel punto:
+spostando di $x$ l'accoppiamento $J$ o la polarizzazione di uno dei due dressing, il residuo
+cresce come $x^2$.
+
+\paragraph{Stato rispetto alla letteratura.} Tre precisazioni, emerse solo a note quasi
+finite.
+
+\emph{(i) Il gate non è nuovo.} La \eqref{eq:gate} è, a meno di gauge, il gate «sheared
+square lattice» $U_{ab,cd}=\delta_{ac}H_{ab}H_{bd}/\sqrt q$ di~\cite{RRC24} (eq.~(83)--(84)),
+di cui quell'articolo dà già la line tension e la proprietà «DU2 da un lato, DU3 dall'altro»;
+un rappresentante di Clifford è in~\cite{Som24}. Nuova rispetto alla tesi è solo
+l'osservazione che soddisfa anche le quattro condizioni $\DUs3$: lo verifichiamo sulla matrice
+(84) così come è stampata e sulla (83) per $q=3,4,5$ (\file{appendixC\_gates.py}).
+
+\emph{(ii) La ricerca sui gate di Clifford.} L'articolo~\cite{RRC26} riporta una ricerca
+esaustiva sui $11520$ gate di Clifford a due qubit e conclude che nessuno è FDU3. Riproduciamo
+i suoi conteggi alla lettera (\file{clifford\_q2.py}): $10944$ gate soddisfano almeno una
+delle due condizioni DU2, $8640$ entrambe, e i $576$ che non ne soddisfano nessuna soddisfano
+DU3 ma nessuna delle condizioni $\DUs3$. È un controllo indipendente della nostra
+implementazione. Quella ricerca però conta come candidati solo i $576$ gate che non
+soddisfano \emph{nessuna} condizione DU2. I $10944-8640=2304$ gate con \emph{una sola}
+condizione DU2, che non sono DU2 nel senso della definizione (servono entrambe), soddisfano
+tutti le due condizioni DU3 e le quattro $\DUs3$, e violano $\DUs4$: sono la \eqref{eq:gate}
+con fasi di Clifford, per esempio $(H\otimes\id)\,\mathrm{CZ}$. Se chiamarli «gate FDU3 su
+qubit» è questione di definizione; che soddisfino tutte le condizioni è un fatto.
+
+\emph{(iii) Wuttig, Sous e Sommers.} Il lavoro~\cite{WSS26}, successivo alla tesi, classifica
+tutti i gate a due qubit e a due qutrit della gerarchia DU$k$. Osserva che il nucleo
+$J=\pi/4$ vestito con una matrice di Hadamard complessa su un filo e una permutazione con
+fasi sull'altro appartiene a DU3 pur mancando dall'elenco di~\cite{YWK24} (lo chiama
+DU$_{2,3}$), e dimostra che per $q=2,3$ ogni gate FDU$k$ soddisfa almeno una condizione DU2,
+con questa classe, cioè i circuiti dual-unitari su reticolo inclinato, come unica candidata
+oltre DU2. La Prop.~\ref{prop:fdu3} aggiunge a quel quadro la verifica esplicita che le
+candidate soddisfano davvero le quattro condizioni $\DUs3$. La domanda della tesi ha quindi
+risposta: su qubit i gate FDU esistono, ma solo in questa forma, con DU2 da un lato.
 
 \paragraph{Interpretazione.} $\mathrm{CZ}$ è una matrice di Hadamard $(-1)^{ab}$ tesa fra due
 tensori $\delta$ sulle due linee. Un gate diagonale commuta con le CZ e si fonde con i
@@ -388,7 +443,7 @@ $t\backslash x$ & $-5$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$
 \end{tabular}
 \end{center}
 \noindent cioè
-\begin{equation}
+\begin{equation}\label{eq:eltgate}
 \cE(v)=\begin{cases}\tfrac12(1-v) & -1\le v\le\tfrac13,\\ v & v\ge\tfrac13,\end{cases}
 \qquad \cE(0)=\tfrac12,\qquad \min_v\cE=\cE(\tfrac13)=\tfrac13,
 \end{equation}
@@ -396,41 +451,59 @@ con velocità butterfly asimmetriche $1$ (a sinistra) e $\tfrac13$ (a destra). U
 stessa classe locale con dressing generico dà valori non interi e spettro non piatto.
 
 \subsection{Classificazione numerica su qubit}\label{sec:class}
-Minimizzazione multi-start del residuo su $U(4)$ (\file{search\_hierarchy.py}); tutte le
-partenze convergono a zero esatto.
+Questa classificazione è stata ottenuta numericamente prima di conoscere~\cite{WSS26}, che
+la dimostra; la riportiamo come conferma indipendente. Minimizzazione multi-start del residuo
+su $U(4)$ (\file{search\_hierarchy.py}); tutte le partenze convergono a residuo $<10^{-16}$. Per classificare le soluzioni senza dipendere da
+soglie servono invarianti. Un gate su due qubit ha rango di Schmidt $1$, $2$ o $4$
+\thesis{§4.2.1}, e ogni gate di rango $2$ è $(a\otimes b)\,e^{-iJZZ}(c\otimes d)$. Nel
+brickwork la gamba sinistra d'uscita di un gate è la gamba destra d'ingresso del successivo,
+quindi sono invarianti di gauge (non un insieme completo, ma sufficiente a separare le classi)
+\begin{equation}\label{eq:inv}
+J\in(0,\tfrac\pi4],\qquad
+c_L=\big|\hat n(aZa^\dagger)\cdot\hat n(d^\dagger Zd)\big|,\qquad
+c_R=\big|\hat n(bZb^\dagger)\cdot\hat n(c^\dagger Zc)\big|,
+\end{equation}
+con $\hat n$ il vettore di Bloch: $J$ fissa i valori di Schmidt $(2\cos J,2\sin J)$ e
+$c_{L,R}$ misurano la polarizzazione del dressing sui due fili ($c=1$: diagonale o
+antidiagonale; $c=0$: non polarizzato, cioè una matrice di Hadamard complessa). Gli assi si
+leggono dai vettori singolari dei canali $\cK$ e $\cK_R$ (\file{classify\_q2.py}).
 
-\begin{center}\small
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-condizione & partenze & DU & DU2 & prodotto & DU2 da un lato \eqref{eq:gate} & altro\\
-\midrule
-FDU3 & 4000 & 2957 & 500 & 479 & 64 & \textbf{0}\\
-solo $\DUs3$ & 1500 & 1132 & 187 & 162 & 19 & \textbf{0}\\
-solo DU3 & 1500 & 599 & 257 & 442 & 52 & 150$^{\ast}$\\
-\bottomrule
-\end{tabular}\\[2pt]
-{\footnotesize $^{\ast}$ tutte di rango $2$ non piatto, cioè nella classe nota $(a\otimes b)e^{-iJZZ}$ (diagonali e \thesis{(4.11)}).}
-\end{center}
+\input{tab_classi.tex}
 
-\noindent Per quanto mostra la ricerca, su qubit le soluzioni di FDU3 (e già di $\DUs3$) sono
-DU, DU2, prodotti e la famiglia \eqref{eq:gate}. Poiché $\DUs(k{+}1)\Rightarrow\DUs k$
-\thesis{§7.1.2} e tutte le $83$ soluzioni «da un lato» trovate violano $\DUs4$ (residuo
-totale $4.0$), mentre DU, DU2 e prodotti la soddisfano:
+\noindent Tutte le soluzioni di rango $2$ cadono, con sei cifre, in tre insiemi
+(Tabella~\ref{tab:classi}): il punto $(\tfrac\pi4;0,0)$, cioè i gate DU2 della classe CNOT; i
+punti $(\tfrac\pi4;0,1)$ e $(\tfrac\pi4;1,0)$, cioè la \eqref{eq:gate} e il suo riflesso; la
+linea $(J;1,1)$, cioè i gate diagonali e la classe \thesis{(4.11)}, che compare solo quando si
+impone DU3 da sola. Per quanto mostra la ricerca, su qubit le soluzioni di FDU3 (e già di
+$\DUs3$) sono dunque DU, DU2, prodotti e la famiglia \eqref{eq:gate}. Poiché
+$\DUs(k{+}1)\Rightarrow\DUs k$ \thesis{§7.1.2} e tutte le $83$ soluzioni della famiglia
+\eqref{eq:gate} trovate imponendo FDU3 o $\DUs3$ violano $\DUs4$ (residuo totale $4.0$),
+mentre DU, DU2 e prodotti la soddisfano:
 
-\begin{cor}[evidenza numerica]
-Su qubit non esistono gate FDU$k$ propri per $k\ge4$, e l'unico gate FDU3 proprio è il
-kicked Ising inclinato \eqref{eq:gate}: nessun circuito brickwork di qubit della gerarchia
-FDU ha quattro o cinque raggi.
-\end{cor}
+\begin{oss}[confronto con~\cite{WSS26}]
+Su qubit non esistono gate FDU$k$ propri per $k\ge4$, e l'unico gate FDU3 che non sia DU o DU2
+è il kicked Ising inclinato \eqref{eq:gate}: nessun circuito brickwork di qubit della
+gerarchia FDU ha quattro o cinque raggi. Qui è evidenza numerica; in~\cite{WSS26} è un
+teorema (Prop.~S10 e Cor.~S10.1), valido anche per $q=3$. Le tre classi di rango $2$ della
+Tabella~\ref{tab:classi} sono le loro DU$_{2,2}$, DU$_{2,3}$ e DU$_{3,3}$, e la line tension
+che ricavano per DU$_{2,3}$ è l'immagine speculare della \eqref{eq:eltgate}.
+\end{oss}
 
-\noindent La tesi scrive che i gate «sheared dual-unitary» soddisfano \thesis{(7.2)} solo per
-$U$ e $SU^TS$. Lo ritroviamo per il gate \thesis{(C.13)} (due versioni su quattro, DU2 e DU3
-da un lato solo); il reticolo \thesis{(C.11)} invece le soddisfa tutte.
+\noindent La tesi scrive che i gate «sheared dual-unitary» di~\cite{RRC24,Som24} soddisfano
+una sola delle due condizioni DU3 \thesis{§5.5.4} e la \thesis{(7.2)} solo per $U$ e $SU^TS$
+\thesis{§7.3.2}. È esattamente ciò che troviamo per il base gate \thesis{(C.13)}: DU2 e DU3
+da un lato solo, e le versioni $U$ e $SU^TS$ della \thesis{(7.2)}. Non vale invece per il gate
+«sheared square lattice» di~\cite{RRC24}, né per il base gate \thesis{(C.11)} che la tesi
+descrive come reticolo quadrato inclinato: entrambi soddisfano DU3 dai due lati e tutte e
+quattro le versioni (\file{appendixC\_gates.log}).
 
 \subsection{La congettura sul rango di Schmidt dei gate DU2}\label{sec:rango}
 
 La congettura \thesis{§4.1, (5.77)}: i ranghi ammessi per gate DU2 entangling sono i fattori
-non banali di $q^2$ (per $q$ primo solo $R=q$, quindi $\vE=\tfrac12$).
+non banali di $q^2$ (per $q$ primo solo $R=q$, quindi $\vE=\tfrac12$). Per $q=3$ è ora un
+teorema~\cite{WSS26}: i gate DU2 non DU su due qutrit sono prodotti oppure unitarie
+controllate con $R=3$. La colonna $q=3$ della Tabella~\ref{tab:rango} è quindi una conferma
+numerica indipendente; quella per $q=4$ resta evidenza nuova.
 
 \begin{prop}[riformulazione]\label{prop:du2}
 Sia $U=\sum_i\lambda_iX_i\otimes Y_i$ la decomposizione di Schmidt. Allora
@@ -450,7 +523,7 @@ $X_i\otimes\bar X_j$ sono ortonormali), per cui la somma si annulla per ogni $X$
 se si annulla ogni coefficiente.
 \end{proof}
 
-\noindent Con lo spettro piatto ($\lambda_k^2=q^2/R$, dimostrato in [FKB24]) la
+\noindent Con lo spettro piatto ($\lambda_k^2=q^2/R$, dimostrato in~\cite{FKB24}) la
 \eqref{eq:du2ref} diventa $\sum_{k\le R}X_k(Y_iY_j^\dagger)X_k^\dagger=\frac{R}{q^2}\delta_{ij}\id$:
 una condizione su due sottospazi di operatori di dimensione $R$. I casi noti si rileggono
 subito: se $\operatorname{span}\{X_k\}$ sono i proiettori diagonali il twirl è un dephasing e
@@ -468,8 +541,10 @@ trovano quasi a ogni partenza e nessuno degli altri ranghi provati compare. Rest
 numerica: da sei a venti partenze per rango non escludono soluzioni isolate.
 
 \paragraph{Gate DU2 con $(q,R)=(4,2)$ e $(4,8)$.} La tesi \thesis{§4.4} dispone solo di
-esempi non ergodici e ritiene «likely» che ne esistano di ergodici. Le soluzioni numeriche
-generiche trovate sopra lo confermano nel senso delle funzioni di correlazione:
+esempi non ergodici, quelli di~\cite{RRC24}, e ritiene «likely» che esistano gate ergodici
+localmente equivalenti. Le soluzioni numeriche generiche trovate sopra (non necessariamente
+equivalenti a quegli esempi) mostrano che in entrambe le classi esistono gate ergodici, nel
+senso delle funzioni di correlazione:
 \input{num_ergodico.tex}
 
 %======================================================================
@@ -533,9 +608,11 @@ Se le worldline del circuito di SWAP associato formano un arrangiamento di pseud
 riducibile.
 \end{congettura}
 
-\noindent Evidenza (\file{pseudoline.py}): $7+69+683=759$ reticoli pseudo-retta fra i circa
-$23\,000$ base gate con $N=2,3,4$, tutti completamente riducibili, nessuna eccezione. Il
-criterio generalizza l'osservazione di Kasim e Prosen sulle rette. L'idea della
+\noindent Evidenza (\file{pseudoline.py}): $7+77+683=767$ reticoli pseudo-retta fra i
+$24\,855$ base gate del censimento con $N=2,3,4$, tutti completamente riducibili, nessuna
+eccezione. Il criterio generalizza l'osservazione, fatta dalla tesi a proposito delle
+geometrie casuali di Kasim e Prosen~\cite{KP23}, che i reticoli di rette sono completamente
+riducibili \thesis{§6.6}. L'idea della
 dimostrazione: nel disco con il bordo diviso nei due archi $a$ e $b$, la rimozione di un
 gate è la cancellazione di un incrocio fra due fili adiacenti sullo stesso arco che si
 incrociano prima di incontrare altro; in un arrangiamento di pseudo-segmenti un tale
@@ -581,7 +658,7 @@ per ogni $t\le T$.
 coincidono nei reticoli simmetrici per riflessione, ma differiscono in quelli asimmetrici:
 $\tfrac13$ contro $\tfrac12$ per \thesis{(C.11)}, $\tfrac59$ contro $\tfrac23$ per
 $\{-1,-\tfrac13,1\}$. È la previsione della teoria di membrana con estremo libero sulla
-fetta iniziale, qui verificata esattamente. La tesi identifica $\vE\equiv\cE(0)$
+fetta iniziale~\cite{JHN18}, qui verificata esattamente. La tesi identifica $\vE\equiv\cE(0)$
 \thesis{(1.86)}, corretto solo con simmetria di riflessione.
 \item Tutti gli accoppiamenti risolubili di un dato reticolo danno la stessa velocità.
 \item Gli stati risolubili esistono per ogni reticolo completamente riducibile provato, ma
@@ -649,8 +726,10 @@ $\simeq0.04\ln L$;
 
 \subsection{Catena a hopping casuale}\label{sec:hpdis}
 È il modello del repository: $H=\sum_iJ_i(c_i^\dagger c_{i+1}+\mathrm{h.c.})$,
-$J_i=u_i^{\,\delta}$ con $u_i$ uniforme in $(0,1)$, catena aperta, $L_A=1$. La tesi indica
-l'effetto della localizzazione su Hayden--Preskill come questione aperta \thesis{§3.5}.
+$J_i=u_i^{\,\Delta}$ con $u_i$ uniforme in $(0,1)$, catena aperta, $L_A=1$. L'esponente
+$\Delta$ è il parametro \texttt{delta} del codice; qui lo indichiamo con la maiuscola per non
+confonderlo con l'errore di decodifica $\delta$. La tesi elenca l'effetto della
+localizzazione su Hayden--Preskill fra le questioni aperte \thesis{§3.5}.
 
 La struttura chirale $H=\big(\begin{smallmatrix}0&M\\M^T&0\end{smallmatrix}\big)$, con $M$
 bidiagonale e $M=W\Sigma Z^T$, dà per l'ampiezza dal sito $1$
@@ -676,28 +755,32 @@ in funzione del tempo.}\label{fig:hpdis}
 \noindent Risultati (Fig.~\ref{fig:hpdis}; 300 realizzazioni, 150 per $L=512$):
 \begin{itemize}
 \item la trasmissione \textbf{tipica} decade come esponenziale stirato,
-$\ln P_D^{\rm typ}\simeq-1.3\sqrt L$ per $\delta=1$ e $\simeq-2.4\sqrt L$ per $\delta=3$,
-come ci si aspetta dalla fisica di random singlet;
+$\ln P_D^{\rm typ}\simeq-1.3\sqrt L$ per $\Delta=1$ e $\simeq-2.4\sqrt L$ per $\Delta=3$,
+come ci si aspetta dalla fisica di random singlet~\cite{Fis94};
 \item la \textbf{media} è dominata da campioni rari e decade lentamente, compatibile con
-una legge di potenza $L^{-0.6}$ ($\delta=1$) entro errori grandi;
+una legge di potenza $L^{-0.6}$ ($\Delta=1$) entro errori grandi;
 \item l'errore di decodifica tende a $3$ (nessun recupero): $2.76\to2.95$ per $L=32\to512$;
-\item la dinamica è attivata: per $L=512$ la trasmissione media a $t=10^{11}$ è ancora
-quaranta volte sotto il valore asintotico.
+\item la dinamica è attivata: per $L=512$ la trasmissione media fra $t=10^{11}$ e $10^{12}$ è
+ancora da venti a quarantacinque volte sotto il valore asintotico.
 \end{itemize}
 Nel caso pulito $P_D^\infty=\tfrac12$ esattamente per simmetria di riflessione.
 
 \paragraph{Un'avvertenza numerica.} Le energie minime scalano come $e^{-c\sqrt L}$ e
-scendono sotto $10^{-16}$ già per $L\sim250$. Una SVD densa di $M$ perde tutto ciò che sta
-sotto la precisione macchina (per $L=512$, $\delta=3$: $\sum\ln\sigma_k=-732$ invece di
+scendono sotto la precisione macchina: per $\Delta=3$ il valore tipico è $10^{-19}$ già a
+$L=128$, per $\Delta=1$ succede in un campione su cinque a $L=512$. Una SVD densa di $M$ perde
+tutto ciò che sta
+sotto la precisione macchina (per $L=512$, $\Delta=3$: $\sum\ln\sigma_k=-732$ invece di
 $-830.316$). Passando a LAPACK \texttt{gesvd} la trasposta $M^T$, che è bidiagonale
 \emph{superiore}, la riduzione viene saltata e l'algoritmo QR bidiagonale conserva
 l'accuratezza relativa: l'identità $\sum_k\ln\sigma_k=\sum_i\ln J_{2i-1}$ è soddisfatta a
 $10^{-13}$ con valori singolari fino a $10^{-60}$.
 
 \subsection{Codice Fortran}\label{sec:fortran}
-In \file{src/free\_fermions.f90} sono state aggiunte tre procedure, senza modificare quelle
-esistenti: \texttt{diag\_ham}, \texttt{exp\_ham\_diag} (propagatore dalla decomposizione
-spettrale) e \texttt{hayden\_preskill} (le \eqref{eq:hp}); il nuovo programma
+In \file{src/free\_fermions.f90} sono state aggiunte tre procedure, \texttt{diag\_ham},
+\texttt{exp\_ham\_diag} (propagatore dalla decomposizione spettrale) e
+\texttt{hayden\_preskill} (le \eqref{eq:hp}), e due campi al tipo (\texttt{evecs},
+\texttt{evals}); in \file{src/helper.f90} le routine \texttt{eigh} e \texttt{svdvals}. Delle
+procedure esistenti è cambiata solo \texttt{build\_ham} (punto 1 qui sotto). Il nuovo programma
 \file{src/main\_hp.f90} le usa, e \file{makefile.gnu} compila con gfortran e LAPACK.
 Il risultato coincide con la versione Python a dieci cifre fino a $t\sim10^6$.
 
@@ -721,7 +804,9 @@ degli orbitali sono nulli.
 \section{Anticoncentrazione e magia nei circuiti risolubili su qubit}\label{sec:magia}
 
 La tesi indica anticoncentrazione, unitary design e nonstabilizerness nei circuiti
-completamente riducibili come questioni aperte \thesis{§6.6}. Una prima osservazione
+completamente riducibili come questioni aperte \thesis{§6.6}. Per la magia nei circuiti
+dual-unitari esiste un risultato esatto nel modello XXZ~\cite{LK24}; quanto segue è solo
+numerica esplorativa. Una prima osservazione
 strutturale: la probabilità di collisione mediata sulle basi locali è
 $\overline{\sum_xp(x)^2}=(q+1)^{-L}\sum_{A\subseteq[L]}\tr\rho_A^2$, e per sottoinsiemi
 \emph{non contigui} i diagrammi non sono completamente riducibili. Se lo fossero tutti, il
@@ -734,7 +819,7 @@ $\ket{0\dots0}$, gate estratti indipendentemente a ogni punto dello spaziotempo 
 famiglie: Haar; DU; DU2 (Kagome), $(u_H\otimes u_H)\mathrm{CZ}$; FDU3 (kicked Ising
 inclinato), $(u_H\otimes u_D)\mathrm{CZ}$; classe CZ generica, $(u\otimes u')\mathrm{CZ}$.
 Osservabili: $2^L\sum_xp(x)^2$ (vale $2$ per Porter--Thomas) e l'entropia di Rényi
-stabilizzatrice $M_2=-\log_2[2^{-L}\sum_P\langle P\rangle^4]$, il cui valore per stati Haar
+stabilizzatrice~\cite{LOH22} $M_2=-\log_2[2^{-L}\sum_P\langle P\rangle^4]$, il cui valore per stati Haar
 è $\log_2(2^L+3)-2$.
 
 \input{tab_magia.tex}
@@ -757,11 +842,24 @@ L'espressione corretta è $(1-v)/2$ (raggi $-1$ e $+\tfrac13$ con molteplicità 
 numero di passi doppi (§\ref{sec:otoc}).
 \item \thesis{(1.86)}: $\vE\equiv\cE(0)$ vale solo con simmetria di riflessione; in generale
 la velocità dopo un quench è $\min_v\cE(v)$ (§\ref{sec:quench}).
-\item \thesis{§7.3.2}: l'esistenza di gate FDU$k$ su qubit è indicata come aperta, ma il base
-gate \thesis{(C.11)} della tesi stessa soddisfa FDU3 e ha una versione a $q=2$
-(§\ref{sec:fdu}).
+\item \thesis{§7.3.2} e~\cite{RRC26}: l'esistenza di gate FDU$k$ su qubit è indicata come
+aperta e la ricerca sui Clifford riporta zero gate FDU3. Il base gate \thesis{(C.11)} della
+tesi stessa soddisfa tutte le condizioni FDU3 e ha una versione a $q=2$, punto particolare
+della classe con una gamba vestita di \thesis{§4.3.1}; fra i Clifford lo fanno $2304$ gate,
+quelli con una sola condizione DU2, che la ricerca non conta (§\ref{sec:fdu}). Che oltre
+questa classe non esista altro è dimostrato in~\cite{WSS26}.
+\item \thesis{§5.5.4, §7.3.2}: l'affermazione che i gate «sheared dual-unitary» soddisfano una
+sola condizione DU3 e la \thesis{(7.2)} solo per $U$ e $SU^TS$ vale per il base gate
+\thesis{(C.13)}, non per il gate «sheared square lattice» di~\cite{RRC24} (eq.~(83)--(84)) né
+per \thesis{(C.11)}, che soddisfano tutto (§\ref{sec:class}).
 \item \thesis{(6.37)--(6.38)}: la relazione $\cE''=2n$ è un'identità finché $n(v)$ non ha una
 definizione indipendente.
+\item \thesis{(1.87)}: nell'esponente manca il fattore $s_{\rm eq}$; la forma corretta,
+$\exp[-s_{\rm eq}(\cE_2(v)-v)t]$, è quella che riproduce il caso Haar
+(Prop.~\ref{prop:elt}).
+\item \thesis{(1.80)--(1.81)}: $D=2q^2/(q^2+1)^2$ è la varianza per passo della
+\thesis{(1.79)}, coerente con la \thesis{(1.81)}; l'equazione di diffusione \thesis{(1.80)},
+così com'è scritta, darebbe varianza $2Dt$.
 \item Nel PDF depositato quasi tutti i riferimenti incrociati compaiono come «??».
 \end{enumerate}
 
@@ -774,12 +872,15 @@ Prop.~\ref{prop:walk} alla parità dispari e agli OTOC di ordine superiore.
 \item \textbf{Cap.~3.} $\delta_\infty$ nei circuiti integrabili \emph{interagenti}: i dati
 della tesi a $L=12$ restano gli unici; servono settori $U(1)$ fino a $L\simeq16$--$18$.
 Esponente della trasmissione media nella catena a hopping casuale.
-\item \textbf{Cap.~4.} Dimostrare la congettura sul rango (la Prop.~\ref{prop:du2} è il punto
-di partenza); $\vE$ esatto nei circuiti DU$k\ge3$.
+\item \textbf{Cap.~4.} Dimostrare la congettura sul rango per $q\ge4$ (per $q=3$
+vedi~\cite{WSS26}; la Prop.~\ref{prop:du2} è un possibile punto di partenza); $\vE$ esatto nei
+circuiti DU$k\ge3$.
 \item \textbf{Cap.~6.} Criterio necessario e sufficiente per la completa riducibilità;
 dimostrazione del criterio delle pseudo-rette; spectral form factor e tempo di Thouless.
 \item \textbf{Cap.~7.} Gate FDU3 con $\vE$ dipendente dall'indice di Rényi; le famiglie extra
-viste nello spazio tangente \thesis{§7.3.3}; gate FDU con più di due raggi per $q=3$.
+viste nello spazio tangente \thesis{§7.3.3}. La dimensione locale minima per quattro o cinque
+raggi è $q=4$: per $q=2,3$ sono esclusi da~\cite{WSS26}, per $q=4$ ci sono gli esempi della
+tesi.
 \item \textbf{Casualità.} Un calcolo analitico dell'anticoncentrazione e della magia nei
 circuiti DU2 e FDU3, per i quali la numerica del §\ref{sec:magia} mostra comportamenti
 nettamente diversi fra loro.
@@ -793,7 +894,7 @@ nettamente diversi fra loro.
 File & Contenuto\\
 \midrule
 \file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py} & §\ref{sec:otoc}\\
-\file{hierarchy.py}, \file{search\_hierarchy.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
+\file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
 \file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{quench.py}, \file{quench\_scan.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
 \file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
@@ -802,6 +903,45 @@ File & Contenuto\\
 \end{tabular}
 \end{center}
 Dipendenze: \texttt{numpy}, \texttt{scipy}, \texttt{jax} (solo per le ricerche),
-\texttt{matplotlib}. I file \file{*.log} e \file{*.json} contengono i risultati grezzi.
+\texttt{matplotlib}. I file \file{*.log} e \file{*.json} contengono i risultati grezzi; le
+soluzioni individuali delle ricerche su qubit (\file{search\_*\_q2\_seed*.json}, alcuni MB)
+non sono nel repository e si rigenerano con \file{search\_hierarchy.py} e i semi $11$, $12$, $13$.
+
+\begin{thebibliography}{99}\small
+\bibitem[T]{T} M.~A.~Rampp, \emph{Exact Solutions of Quantum Many-Body Dynamics with Unitary
+Circuits}, tesi di dottorato, TU Dresden (2026).
+\bibitem{Fis94} D.~S.~Fisher, \emph{Random antiferromagnetic quantum spin chains},
+Phys.\ Rev.\ B \textbf{50}, 3799 (1994).
+\bibitem{FKB24} A.~Foligno, P.~Kos, B.~Bertini, \emph{Quantum information spreading in
+generalized dual-unitary circuits}, Phys.\ Rev.\ Lett.\ \textbf{132}, 250402 (2024).
+\bibitem{Hua23} K.~Huang, X.~Li, D.~A.~Huse \emph{et al.}, \emph{Out-of-time-order correlator,
+many-body quantum chaos, light-like generators, and singular values}, arXiv:2308.16179 (2023).
+\bibitem{JHN18} C.~Jonay, D.~A.~Huse, A.~Nahum, \emph{Coarse-grained dynamics of operator and
+state entanglement}, arXiv:1803.00089 (2018).
+\bibitem{KP23} Y.~Kasim, T.~Prosen, \emph{Dual unitary circuits in random geometries},
+J.\ Phys.\ A \textbf{56}, 025003 (2023).
+\bibitem{Key18} C.~von Keyserlingk, T.~Rakovszky, F.~Pollmann \emph{et al.}, \emph{Operator
+hydrodynamics, OTOCs, and entanglement growth in systems without conservation laws},
+Phys.\ Rev.\ X \textbf{8}, 021013 (2018).
+\bibitem{LOH22} L.~Leone, S.~F.~E.~Oliviero, A.~Hamma, \emph{Stabilizer Rényi entropy},
+Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022).
+\bibitem{LK24} J.~A.~Montañà López, P.~Kos, \emph{Exact solution of long-range stabilizer
+Rényi entropy in the dual-unitary XXZ model}, J.\ Phys.\ A \textbf{57}, 475301 (2024).
+\bibitem{NVH18} A.~Nahum, S.~Vijay, J.~Haah, \emph{Operator spreading in random unitary
+circuits}, Phys.\ Rev.\ X \textbf{8}, 021014 (2018).
+\bibitem{RRC24} M.~A.~Rampp, S.~A.~Rather, P.~W.~Claeys, \emph{Entanglement membrane in
+exactly solvable lattice models}, Phys.\ Rev.\ Research \textbf{6}, 033271 (2024).
+\bibitem{RRC26} M.~A.~Rampp, S.~A.~Rather, P.~W.~Claeys, \emph{Infinite-level hierarchy of
+solvable quantum circuits}, arXiv:2606.23803 (2026).
+\bibitem{Som24} G.~M.~Sommers, S.~Gopalakrishnan, M.~J.~Gullans \emph{et al.},
+\emph{Zero-temperature entanglement membranes in quantum circuits},
+Phys.\ Rev.\ B \textbf{110}, 064311 (2024).
+\bibitem{WSS26} M.~Cárdenes Wuttig, J.~Sous, G.~M.~Sommers, \emph{All gates in the two-qutrit
+dual-unitary hierarchy}, arXiv:2612.13676 (2026).
+\bibitem{YWK24} X.-H.~Yu, Z.~Wang, P.~Kos, \emph{Hierarchical generalization of dual
+unitarity}, Quantum \textbf{8}, 1260 (2024).
+\bibitem{ZN20} T.~Zhou, A.~Nahum, \emph{Entanglement membrane in chaotic many-body systems},
+Phys.\ Rev.\ X \textbf{10}, 031066 (2020).
+\end{thebibliography}
 
 \end{document}
