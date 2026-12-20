@@ -40,13 +40,16 @@ def brickwork(g, L, t):
 
 
 def op_purity(Ut, L, cut_in, cut_out):
-    """purity of the Choi state for A = inputs[:cut_in] + outputs[:cut_out]"""
+    """(purity, flat?) of the Choi state for A = inputs[:cut_in] + outputs[:cut_out].
+    Flatness of the spectrum is tested through p2^2 = p3 (equality in Cauchy-Schwarz)."""
     T = Ut.reshape((2,) * (2 * L))                # outputs 0..L-1, inputs L..2L-1
     A = list(range(cut_out)) + [L + j for j in range(cut_in)]
     B = [k for k in range(2 * L) if k not in A]
     M = T.transpose(A + B).reshape(2 ** len(A), -1) / 2 ** (L / 2)
-    s = np.linalg.svd(M, compute_uv=False) ** 2
-    return (s ** 2).sum(), s
+    G = M @ M.conj().T if M.shape[0] <= M.shape[1] else M.conj().T @ M
+    p2 = np.vdot(G, G).real
+    p3 = np.vdot(G, G @ G).real
+    return p2, abs(p2 * p2 - p3) < 1e-9 * p3
 
 
 if __name__ == "__main__":
@@ -59,6 +62,7 @@ if __name__ == "__main__":
     print("gate (u_H x u_D) CZ with pa=%.3f pb=%.3f" % (pa, pb))
     print("  DU %.2e | DU2-I: U %.2e, SUS %.2e | DU3 %.2e | DU*3 (4 versions) %.2e | Schmidt %s"
           % (r['DU'], H.res_DUk_I(v['U'], 2, 2), H.res_DUk_I(v['SUS'], 2, 2), r['DU3'], r['DUs3'], r['schmidt']))
+    print("  DU*4:", H.res_DUstark(U, 2, 4), "\n  DU*5:", H.res_DUstark(U, 2, 5))
     L, c = 12, 6
     for name, g in (("FDU3 qubit gate", U), ("same local class, generic dressing", np.kron(haar_u(2, rng), haar_u(2, rng)) @ CZ)):
         print("\n%s: S_2(x,t)/log 2 of the brickwork evolution operator, cut from input bond %d to output bond %d+x" % (name, c, c))
@@ -67,24 +71,8 @@ if __name__ == "__main__":
             Ut = brickwork(g, L, t)
             row = []
             for x in range(-5, 6):
-                p, s = op_purity(Ut, L, c, c + x)
-                flat = np.ptp(s[s > 1e-12]) < 1e-9
+                p, flat = op_purity(Ut, L, c, c + x)
                 row.append("%5.2f%s" % (-np.log2(p), " " if flat else "*"))
             print("  %2d | " % t + " ".join(row))
         print("   (* = entanglement spectrum not flat)")
-    # prediction for a completely reducible lattice with rays v=-1 (mult. 1/4) and v=+1/3 (mult. 3/4)
-    # or its mirror image:  E(v) = sum_i n_i |v - v_i| / (2N)
-    print("\ntwo-point functions <Z_0(t) O_x> for the FDU3 gate (max over O in {X,Y,Z}), L=12, site 0 = qubit 6")
-    for t in range(1, 7):
-        Ut = brickwork(U, L, t)
-        row = []
-        for x in range(-5, 6):
-            best = 0
-            for src in (X, Y, Z):
-                A = np.kron(np.kron(np.eye(2 ** 6), src), np.eye(2 ** 5))
-                At = Ut @ A @ Ut.conj().T
-                for O in (X, Y, Z):
-                    B = np.kron(np.kron(np.eye(2 ** (6 + x)), O), np.eye(2 ** (5 - x)))
-                    best = max(best, abs(np.einsum('ij,ji->', At, B)) / 2 ** L)
-            row.append("%6.3f" % best)
-        print("  t=%d | " % t + " ".join(row))
+    print("\nprediction for the FDU3 gate: rays v=-1 (x1) and v=+1/3 (x3):  S_2/log2 = (t-x)/2 for x <= t/3, = x beyond (up to O(1))")

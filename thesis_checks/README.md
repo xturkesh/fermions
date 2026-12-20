@@ -220,13 +220,19 @@ penalità che impone spettro piatto di rango R.
 
 | R | soluzioni esatte | miglior valore della funzione obiettivo |
 |---|---|---|
-| 3 (controllo) | 26 su 40 | 3·10⁻²⁶ |
+| 3 (controllo) | **20 su 20** | 3·10⁻²⁶ |
 | 2 | 0 su 40 | 0.45 |
+| 4 | 0 su 20 | 0.25 |
+| 5 | 0 su 20 | 0.21 |
 | 6 | 0 su 20 | 0.12 |
-| 4, 5, 7, 8 | vedi `du2_rank_q3_*.log` | — |
+| 7 | 0 su 20 | 0.11 |
+| 8 | 0 su 20 | 0.056 |
 
-Finora nessun controesempio: coerente con la congettura. Le righe mancanti erano ancora in
-calcolo alla stesura; i log nella cartella contengono lo stato finale.
+(peso della penalità 300 per tutte le righe tranne R = 2, peso 1.) Con lo stesso peso il
+controllo R = 3 trova una soluzione esatta in ogni partenza, mentre per ogni altro rango
+l'ottimizzatore si ferma lontano da zero: **per i qutrit l'unico rango non banale è 3**,
+in accordo con la congettura. Resta evidenza numerica, non una dimostrazione, e q = 4
+(dove la congettura ammette 2, 4, 8) non è stato provato.
 
 ### 1.5 Cap. 3 — Hayden–Preskill con fermioni liberi, a L ~ 2000
 
@@ -291,7 +297,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 
 | # | problema | dove | stato nella tesi | valutazione |
 |---|---|---|---|---|
-| 14 | congettura sui ranghi di Schmidt DU2 | §4.1, §5.5 | congettura | q = 3: test in corso (§1.4); dimostrazione: **B/C**, la riformulazione di §1.4 è il punto di partenza |
+| 14 | congettura sui ranghi di Schmidt DU2 | §4.1, §5.5 | congettura | q = 3: confermata numericamente (§1.4); q = 4: **A**; dimostrazione: **B/C**, la riformulazione di §1.4 è il punto di partenza |
 | 15 | gate DU2 ergodici con (q, R) = (4, 2) e (4, 8) | §4.4 | "likely exist" | **A**: ricerca mirata con `search_du2_rank.py` a q = 4 |
 | 16 | `v_E` nei circuiti DUk≥3 | §4.2.3 | solo i limiti (4.36)–(4.39) | **B** |
 | 17 | `v_B = 1/3` nei DU3 vestiti, blocchi di Jordan che crescono come αn | §4.3.1 | solo numerica | **B** |
@@ -347,8 +353,8 @@ Nota editoriale: nel PDF depositato quasi tutti i riferimenti incrociati compaio
 4. **Classificazione dei reticoli (n. 23, 34).** Il censimento è pronto; restano il criterio
    necessario e sufficiente e il legame sistematico con le condizioni DUk/DU\*k. I reticoli
    asimmetrici a tre e quattro raggi sono esempi nuovi da descrivere.
-5. **Congettura DU2 (n. 14).** Basso costo per completare q = 3 e fare q = 4; una
-   dimostrazione sarebbe un risultato a sé.
+5. **Congettura DU2 (n. 14).** q = 3 è fatto; q = 4 costa poco; una dimostrazione
+   sarebbe un risultato a sé.
 
 Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 
@@ -364,6 +370,6 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
 | `search_du2_rank.py` | §1.4 |
 | `hp_free_fermions.py` | §1.5 |
-| `*.log`, `census_*.json`, `otoc_check_results.json`, `fig_otoc_check.png` | risultati |
+| `*.log`, `census_*.json`, `otoc_check_results.json`, `fig_otoc_check.png` | risultati (`search_q2_summary.log`: ricerche su qubit; `qubit_fdu3.log`: tabella dell'entanglement operatoriale) |
 
 Dipendenze: `numpy`, `scipy`, `jax` (solo per le ricerche), `matplotlib` (solo per la figura).

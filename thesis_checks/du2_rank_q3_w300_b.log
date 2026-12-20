@@ -1,2 +1,3 @@
 q=3 R=6 : best F = 1.222e-01, #exact solutions 0/20, DU2 residual of best 1.02e-01, its Schmidt^2 [1.969 1.969 1.03  1.03  1.03  1.03  0.939 0.    0.   ]  [198s]
 q=3 R=7 : best F = 1.140e-01, #exact solutions 0/20, DU2 residual of best 9.94e-02, its Schmidt^2 [1.706 1.689 1.023 1.023 1.022 1.022 0.955 0.291 0.268]  [442s]
+q=3 R=8 : best F = 5.567e-02, #exact solutions 0/20, DU2 residual of best 4.90e-02, its Schmidt^2 [1.571 1.284 1.036 0.981 0.981 0.981 0.981 0.661 0.524]  [731s]

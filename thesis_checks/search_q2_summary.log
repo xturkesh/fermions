@@ -1,0 +1,6 @@
+q=2 condition=DUs3 starts=1500 : {'product': 162, 'DU': 1132, 'DU2': 187, 'oneDU2': 19, 'other': 0, 'notconv': 0}
+  (kind, Schmidt rank, flat spectrum) -> count : {('DU', 4, True): 1132, ('DU2', 2, True): 187, ('product', 1, True): 162, ('oneDU2', 2, True): 19}
+q=2 condition=DU3 starts=1500 : {'product': 0, 'DU': 599, 'DU2': 257, 'oneDU2': 48, 'other': 596, 'notconv': 0}
+  (kind, Schmidt rank, flat spectrum) -> count : {('other', 3, False): 160, ('DU', 4, True): 599, ('other', 2, False): 433, ('DU2', 2, True): 257, ('oneDU2', 2, True): 48, ('other', 4, False): 3}
+q=2 condition=FDU3 starts=4000 : {'product': 479, 'DU': 2957, 'DU2': 500, 'oneDU2': 64, 'other': 0, 'notconv': 0}
+  (kind, Schmidt rank, flat spectrum) -> count : {('DU', 4, True): 2957, ('product', 1, True): 479, ('DU2', 2, True): 500, ('oneDU2', 2, True): 64}
