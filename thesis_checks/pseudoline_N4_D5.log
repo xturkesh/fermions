@@ -1,0 +1,11 @@
+N=4 D=5 M=5 (129s): (class, pseudoline, has-double-edge) -> count
+    ('CR', False, False) 1791
+    ('CR', False, True) 2857
+    ('CR', True, False) 683
+    ('L', False, False) 1305
+    ('L', False, True) 2305
+    ('R', False, False) 876
+    ('R', False, True) 2536
+    ('no', False, False) 1998
+    ('no', False, True) 7471
+   mismatches CR <-> pseudoline among lattices without double edges: [('CR', False, [[0], [1]]), ('CR', False, [[2], [1]]), ('CR', False, [[0, 2], [1]]), ('CR', False, [[1, 4]]), ('CR', False, [[2, 4], [1]]), ('CR', False, [[1, 6]]), ('CR', False, [[0, 6], [1]]), ('CR', False, [[1, 4, 6]]), ('CR', False, [[0, 4], [1, 5]]), ('CR', False, [[2, 4], [1, 5]]), ('CR', False, [[0, 2, 4], [1, 5]]), ('CR', False, [[0, 6], [1, 5]])]

@@ -1,0 +1,8 @@
+q=3 R=3 : best F = 3.323e-26, #exact solutions 26/40, DU2 residual of best 3.32e-26, its Schmidt^2 [3. 3. 3. 0. 0. 0. 0. 0. 0.]  [567s]
+q=3 R=2 : best F = 4.535e-01, #exact solutions 0/40, DU2 residual of best 4.50e-01, its Schmidt^2 [5.485e+00 2.337e+00 1.068e+00 9.600e-02 4.000e-03 3.000e-03 3.000e-03
+ 2.000e-03 1.000e-03]  [772s]
+q=3 R=4 : best F = 1.807e-01, #exact solutions 0/40, DU2 residual of best 1.14e-01, its Schmidt^2 [2.352 2.    1.253 0.955 0.955 0.743 0.743 0.    0.   ]  [20s]
+q=3 R=5 : best F = 6.985e-02, #exact solutions 0/40, DU2 residual of best 6.30e-17, its Schmidt^2 [1. 1. 1. 1. 1. 1. 1. 1. 1.]  [15s]
+q=3 R=6 : best F = 2.238e-02, #exact solutions 0/40, DU2 residual of best 2.41e-19, its Schmidt^2 [1. 1. 1. 1. 1. 1. 1. 1. 1.]  [25s]
+q=3 R=7 : best F = 6.273e-03, #exact solutions 0/40, DU2 residual of best 1.90e-17, its Schmidt^2 [1. 1. 1. 1. 1. 1. 1. 1. 1.]  [16s]
+q=3 R=8 : best F = 1.064e-03, #exact solutions 0/40, DU2 residual of best 9.50e-18, its Schmidt^2 [1. 1. 1. 1. 1. 1. 1. 1. 1.]  [19s]

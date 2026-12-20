@@ -2,3 +2,6 @@
 mod
 obj
 driver
+__pycache__/
+thesis_checks/search_*_q*_seed*.json
+thesis_checks/nohup.out

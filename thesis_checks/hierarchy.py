@@ -134,3 +134,24 @@ def schmidt_values(U, q):
 def report(U, q):
     return dict(DU=float(res_DU(U, q)), DU2=float(res_DUk(U, q, 2)), DU3=float(res_DUk(U, q, 3)),
                 DUs3=float(res_DUstar3(U, q)), schmidt=np.round(schmidt_values(U, q), 4))
+
+
+def res_DUstark_I(U, q, k, xp=np, ops=None):
+    """DU*k-I, eq. (7.15): the DU*3 diamond followed by k-3 further isometries up the right-moving staircase"""
+    rho = basis_ops(q * q, xp) if ops is None else ops        # operators on sites (1,2)
+    I = xp.eye(q)
+    U12 = xp.kron(U, I); U23 = xp.kron(I, U)
+    rho = conj_by(extend(rho, q, xp), U23, xp)
+    rho = chan_last(rho, KmD_super(U, q, xp), q, 3)
+    rho = conj_by(rho, U12, xp)
+    rho = conj_by(rho, U23, xp)
+    for j in range(3, k):                                     # rho on j sites -> j+1 sites
+        rho = extend(rho, q, xp)
+        rho = conj_by(rho, xp.kron(xp.eye(q ** (j - 1)), U), xp)
+    rho = chan_last(rho, K_super(U, q, xp), q, k)
+    return xp.sum(xp.abs(rho) ** 2)
+
+
+def res_DUstark(U, q, k, xp=np):
+    v = versions(U, q, xp)
+    return {n: float(res_DUstark_I(v[n], q, k, xp)) for n in ('U', 'SUS', 'UT', 'SUTS')}

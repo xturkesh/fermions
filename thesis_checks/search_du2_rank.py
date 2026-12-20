@@ -20,6 +20,8 @@ import hierarchy as H
 q = int(sys.argv[1]); nstarts = int(sys.argv[2]); seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 ranks = [int(a) for a in sys.argv[4:]] or list(range(2, q * q))
 d = q * q
+import os
+WEIGHT = float(os.environ.get("WEIGHT", "1.0"))
 
 
 def unitary(x):
@@ -48,7 +50,7 @@ def make(R, w):
 rng = np.random.default_rng(seed)
 out = {}
 for R in ranks:
-    fg = make(R, 1.0)
+    fg = make(R, WEIGHT)
     best, nsol, t0, vals = np.inf, 0, time.time(), []
     for it in range(nstarts):
         x0 = rng.normal(size=2 * d * d) * rng.choice([0.5, 1.5, 4.0])
