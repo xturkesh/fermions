@@ -619,7 +619,12 @@ $\Psi_\lambda$ si prolunga fino a $\lambda=1-z_2$ e lì lo raggiunge.
 \item \emph{Velocità butterfly.} Con $a(1)=1$ il fronte è a $n=\tilde\mu m$,
 $\tilde\mu=a'(1)=1/\big(q\,c'(1-z_2)\big)$, e $\vB=(1-\tilde\mu)/(1+\tilde\mu)$: la velocità
 butterfly di un circuito Floquet generico è determinata dalla catena di Jordan di matrici di
-trasferimento di taglia finita.
+trasferimento di taglia finita. Con gli $\alpha_j$ della Tabella~\ref{tab:jordan} e una coda
+geometrica (\file{otoc\_jordan\_vb.py}) si ottiene $\vB=0.95619(1)$ per $\varepsilon=0.4$ e
+$0.9159(8)$ per $\varepsilon=0.6$, contro $0.95596$ e $0.91379$ della teoria proiettata a
+tutti gli ordini: la proiezione sovrastima $1-\vB$ dello $0.5\%$ e del $2.5\%$, e a
+$\varepsilon=0.4$ sottostima $D$ di circa il $2\%$. Per $\varepsilon=0.2$ la differenza è
+sotto l'incertezza del troncamento.
 \item \emph{Non sempre è un cammino aleatorio.} Vicino al punto dual-unitario gli $\alpha_j$
 sono positivi e decrescono come $q^{-2j}$: $a$ è la funzione generatrice di una distribuzione
 di probabilità e il fronte è \emph{esattamente} un random walk a passi indipendenti. Lontano
@@ -1524,7 +1529,7 @@ nettamente diversi fra loro.
 \toprule
 File & Contenuto\\
 \midrule
-\file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py} & §\ref{sec:otoc}\\
+\file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py}, \file{otoc\_jordan\_vb.py} & §\ref{sec:otoc}\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
 \file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_brute.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\

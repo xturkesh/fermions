@@ -19,8 +19,11 @@ conviene investire.
 >    `c` letta dalla catena di Jordan. Verificata a 12–15 cifre fino a `n = 5` per gate
 >    perturbati e per gate Haar lontani dal punto dual-unitario (qubit), e per un gate Haar su
 >    qutrit (`otoc_jordan.py`). Sul fronte l'errore è 10⁻⁶–10⁻¹² contro il 6–17% della teoria
->    proiettata. Limiti: `a(1) = 1` è solo verificato numericamente; lontano dal punto DU
->    alcuni "pesi" dei passi sono negativi; `n ≤ 5`.
+>    proiettata. Ne segue una stima di `v_B` oltre la proiezione: 0.95619(1) contro 0.95596
+>    proiettato a ε = 0.4, 0.9159(8) contro 0.91379 a ε = 0.6 (`otoc_jordan_vb.py`). L'ipotesi
+>    del blocco unico è una condizione di genericità: segue dalla molteplicità minima più la
+>    non diagonalizzabilità a `n = 2`. Limiti: `a(1) = 1` è solo verificato numericamente;
+>    lontano dal punto DU alcuni "pesi" dei passi sono negativi; `n ≤ 5`.
 > 2. **Teorema delle pseudo-rette (§5.3).** Se due worldline qualsiasi del circuito di SWAP si
 >    incontrano al più una volta, il reticolo è completamente riducibile, per regioni di forma
 >    qualsiasi e per ogni posizione delle due giunzioni; in questa forma vale anche il
@@ -460,7 +463,7 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
 | `pairwise.py` | teorema delle pseudo-rette su circuiti casuali con giunzioni qualsiasi; ostruzioni a coppie (note §5.3–5.4) |
 | `quench.py`, `quench_scan.py`, `quench_theorem.py`, `quench_brute.py`, `quench_strands.py`, `quench_blocks.py` | quench da coppie di Bell e criterio esatto per gli stati risolubili (note §5.5) |
-| `otoc_jordan.py`, `plot_jordan.py` | struttura esatta dell'OTOC dalla catena di Jordan della LCTM (note §3.7) |
+| `otoc_jordan.py`, `otoc_jordan_vb.py`, `plot_jordan.py` | struttura esatta dell'OTOC dalla catena di Jordan della LCTM (note §3.7) |
 | `search_du2_rank.py` | §1.4 |
 | `hp_free_fermions.py` | §1.5 |
 | `*.log`, `census_*.json`, `otoc_check_results.json`, `fig_otoc_check.png` | risultati (`classify_q2.log`: classificazione delle ricerche su qubit; `qubit_fdu3.log`: tabella dell'entanglement operatoriale) |

@@ -1,0 +1,15 @@
+eps0.2 (alpha_j up to j = 3):
+    projected theory, all orders : mu = 0.0065468   v_B = 0.986992   D = 0.04250
+    exact structure, tail from J-1: mu = 0.0065301   v_B = 0.987024   D = 0.04245   a(1) = 0.9999946
+    exact structure, tail from J  : mu = 0.0065533   v_B = 0.986979   D = 0.04280   a(1) = 1.0000009
+    1 - v_B changes by +0.10% and D by +0.70% with respect to the projection; truncation uncertainty of v_B about 5e-05
+eps0.4 (alpha_j up to j = 4):
+    projected theory, all orders : mu = 0.0225185   v_B = 0.955955   D = 0.13725
+    exact structure, tail from J-1: mu = 0.0224013   v_B = 0.956179   D = 0.14004   a(1) = 1.0000076
+    exact structure, tail from J  : mu = 0.0223948   v_B = 0.956191   D = 0.13992   a(1) = 1.0000062
+    1 - v_B changes by -0.54% and D by +1.94% with respect to the projection; truncation uncertainty of v_B about 1e-05
+eps0.6 (alpha_j up to j = 3):
+    projected theory, all orders : mu = 0.0450450   v_B = 0.913793   D = 0.25276
+    exact structure, tail from J-1: mu = 0.0434419   v_B = 0.916733   D = 0.25548   a(1) = 0.9999444
+    exact structure, tail from J  : mu = 0.0438886   v_B = 0.915913   D = 0.26134   a(1) = 1.0000655
+    1 - v_B changes by -2.46% and D by +3.40% with respect to the projection; truncation uncertainty of v_B about 8e-04
