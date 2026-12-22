@@ -58,6 +58,7 @@
 \definecolor{inchiostro}{HTML}{191919}\definecolor{tenue}{HTML}{8A8A8A}
 \newtheorem{prop}{Proposizione}
 \newtheorem{teorema}{Teorema}
+\newtheorem{lemma}{Lemma}
 \newtheorem{cor}{Corollario}
 \theoremstyle{definition}
 \newtheorem{oss}{Osservazione}
@@ -103,9 +104,11 @@ Sommers~\cite{WSS26}, che \emph{dimostra} due risultati qui ottenuti numericamen
 classificazione dei gate su qubit (§\ref{sec:class}) e il caso $q=3$ della congettura sul
 rango (§\ref{sec:rango}). Per gli altri risultati quella ricerca non ha trovato riscontri, ma
 non sostituisce un controllo bibliografico sistematico. Rispetto alla prima versione le note
-contengono tre risultati nuovi: la struttura esatta dell'OTOC oltre la proiezione
-(§\ref{sec:jordan}), il teorema delle pseudo-rette (§\ref{sec:pseudo}) e la caratterizzazione
-degli stati iniziali risolubili (§\ref{sec:quench}).
+contengono quattro risultati nuovi: la struttura esatta dell'OTOC oltre la proiezione
+(§\ref{sec:jordan}); due teoremi di riducibilità (§\ref{sec:pseudo}, §\ref{sec:dueclassi});
+un criterio necessario e sufficiente per i reticoli completamente riducibili
+(§\ref{sec:coppie}); la caratterizzazione degli stati iniziali risolubili in ogni circuito di
+gate dual-unitari (§\ref{sec:quench}).
 \end{abstract}
 
 \tableofcontents
@@ -197,26 +200,29 @@ FDU3, per \m{q=2,\dots,5}. Su qubit lo fanno $2304$ gate di Clifford.}
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
 {«\ing{It remains an open challenge to give a complete enumeration of spacetime lattices
 giving rise to completely reducible dynamics.}»}
-{parziale}{PASSO AVANTI}{esaustivo entro profondità $5$--$6$ · §\rifb{sec:censimento}}
-{Censimento fino a \m{N=5}: $513\,287$ base gate, $39$ strutture di raggi per \m{N=5}. Nuovi
-reticoli asimmetrici a tre e quattro raggi; cinque raggi richiedono \m{N\ge5}.}
+{risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:classif}}
+{\textbf{Criterio necessario e sufficiente:} un reticolo è completamente riducibile se e
+solo se due worldline che si incontrano più di una volta attraversano sempre gli stessi base
+gate. Verificato sui $24\,855$ base gate del censimento con \m{N\le4}; nuovi reticoli
+asimmetrici a tre e quattro raggi.}
 %
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
 {Condizioni geometriche per la completa riducibilità: «\ing{in terms of graph theoretic
 quantities}».}
-{risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:pseudo}}
-{\textbf{Teorema:} se due worldline qualsiasi si incontrano al più una volta, il reticolo è
-completamente riducibile, per regioni e giunzioni qualsiasi; in questa forma vale anche il
-viceversa. Fuori da questa classe un criterio completo resta aperto.}
+{risolto}{RISOLTO}{dimostrazione · Teoremi~\rifb{teo:pseudo} e~\rifb{teo:classi}}
+{\textbf{Due teoremi:} worldline che si incontrano al più una volta danno diagrammi
+riducibili per regioni e giunzioni qualsiasi, e viceversa; in un diamante bastano incontri
+unici fra worldline entrate da lati diversi. Nei reticoli periodici decidono solo le coppie
+di worldline.}
 %
 \voce{ERA APERTO}{Cap.~6--7 · \thesis{§6.6, §7.4}}
 {Dinamica dopo un quench nei circuiti completamente riducibili e FDU$k$: «\ing{a natural
 next step}»; gli stati risolubili sono solo attesi.}
 {risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:quench}}
-{\textbf{Teorema:} nei reticoli di pseudo-rette gli stati di coppie di Bell risolubili sono
-esattamente quelli in cui nessun membro di sinistra raggiunge un membro di destra. Esistono
-sempre, e la velocità è \m{\min_v\cE(v)}, non $\cE(0)$: corregge \thesis{(1.86)}. Per gli
-altri reticoli lo stesso criterio è una congettura, senza eccezioni nei test.}
+{\textbf{Teorema}, per ogni circuito di gate DU: uno stato di coppie di Bell è risolubile se
+e solo se nessun gate ha un membro di sinistra sull'ingresso sinistro e uno di destra sul
+destro. Nei reticoli di pseudo-rette tali stati esistono sempre e la velocità è
+\m{\min_v\cE(v)}, non $\cE(0)$: corregge \thesis{(1.86)}.}
 %
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
 {Generazione di casualità nei reticoli (anticoncentrazione, \ing{unitary design},
@@ -1069,40 +1075,229 @@ completamente riducibili. In più, $560\,000$ circuiti casuali in cui due worldl
 incontrano al più una volta (fino a $14$ fili e $91$ gate), con le due giunzioni in posizione
 casuale sul bordo: tutti riducibili.
 
-\subsection{Oltre le pseudo-rette}\label{sec:coppie}
+\subsection{Il teorema delle due classi}\label{sec:dueclassi}
 Esistono reticoli completamente riducibili in cui due worldline si incontrano più volte
-(nel censimento con $N=3$: $378$ su $455$). La tesi affronta il caso generale inserendo
-«difetti» in un circuito di SWAP e catalogando i diagrammi irriducibili
-\thesis{§6.3.1}. Nel linguaggio dei fili le sue due ostruzioni più semplici sono proprietà
-di una \emph{coppia} di worldline: \thesis{(6.17)} è una worldline $a$--$a$ che ne incontra
-una $b$--$b$; \thesis{(6.19)(i)} è una che va da $a$ a $b$ e una che va da $b$ ad $a$ che si
-incontrano almeno tre volte. Insieme equivalgono a una condizione sola:
-\begin{quote}
-\emph{ogni coppia di worldline, presa da sola, è riducibile.}
-\end{quote}
-È necessaria perché togliere fili a un diagramma riducibile lo lascia riducibile: la regola
-(R) guarda solo gli incroci residui lungo due fili. Ed è esplicita: due worldline monotone nel
-tempo che si incontrano $k\ge2$ volte hanno gli incroci nello stesso ordine, il primo si
-rimuove solo dal basso e l'ultimo solo dall'alto, quindi la coppia è riducibile se e solo se
-le due worldline entrano dallo stesso lato inferiore del diamante oppure escono dallo stesso
-lato superiore.
+(nel censimento con $N=3$: $378$ su $455$). Per trattarli serve un secondo teorema, che
+rinuncia alla generalità della regione ma ammette incontri ripetuti.
 
-Le altre ostruzioni della tesi, \thesis{(6.19)(ii), (6.22)--(6.24)}, coinvolgono più di due
-worldline, e ce ne sono con un numero arbitrario di difetti. Il meccanismo più semplice è
-quello di due lenti che si bloccano a vicenda: tre fili e due gate doppi sovrapposti, il
-primo sui fili $(2,3)$ e il secondo sui fili $(1,2)$, con stati $(b,b,a)$ in basso e
-$(b,a,a)$ in alto. La lente inferiore si rimuove solo dall'alto, quella superiore solo dal
-basso, e il filo~$2$ le attraversa entrambe: ciascuna aspetta l'altra, benché ogni coppia da
-sola sia riducibile.
+Consideriamo fili monotoni nel tempo, come le worldline di un circuito. Il bordo inferiore è
+diviso in due archi, $a$ a sinistra e $b$ a destra, e così quello superiore: è la situazione di
+$Z(m,n)$ e, come vedremo, dei quench. Chiamiamo di \emph{classe $R$} i fili che partono
+dall'arco inferiore $a$ e di \emph{classe $L$} quelli che partono dal $b$.
 
-Quanto pesano le ostruzioni a più worldline (\file{pairwise.py})? Su $1075$ diagrammi del
-censimento con $N=2$, $633$ sono riducibili, $240$ hanno una coppia ostruita e $202$ sono
-irriducibili senza alcuna coppia ostruita; per $N=3$ questi ultimi sono $8247$ su $47\,840$.
-Non sono dunque casi rari. In nessun caso un diagramma con una coppia ostruita è riducibile.
+\begin{teorema}[due classi]\label{teo:classi}
+Se ogni filo di classe $R$ incontra ogni filo di classe $L$ al più una volta, tutti gli
+incroci si rimuovono con la regola \textup{(R)}, comunque si incontrino fra loro i fili di
+una stessa classe. Lo stesso vale con le classi definite dagli estremi superiori.
+\end{teorema}
 
-Per i reticoli che non sono di pseudo-rette un criterio necessario e sufficiente deve quindi
-tenere conto dell'ordine in cui le lenti si sciolgono, che è ciò che fa l'algoritmo di
-riduzione. Questo problema resta aperto.
+\noindent In basso gli $R$ stanno a sinistra degli $L$: in ogni incontro fra un $R$ e un $L$ è
+quindi l'$R$ che passa da sinistra a destra, e dopo resta a destra. Distinguiamo i fili anche
+secondo l'arco su cui finiscono: $R_a$, $R_b$, $L_a$, $L_b$. Un $R_a$ e un $L_b$ non si
+incontrano mai, perché l'$R_a$ finirebbe a destra dell'$L_b$. Chiamiamo \emph{trasversali} i
+fili $R_b$ e $L_a$. La dimostrazione poggia su due lemmi.
+
+\begin{lemma}[flussi aciclici]\label{lem:aciclico}
+Siano dati fili monotoni nel tempo, alcuni orientati verso l'alto e gli altri verso il basso,
+tali che in ogni incrocio fra uno dei primi e uno dei secondi sia il primo a passare da
+sinistra a destra. Allora non esistono cicli orientati.
+\end{lemma}
+
+\begin{proof}
+Prendiamo un ciclo orientato semplice che racchiude il minor numero di facce. Nessun filo
+entra nel suo interno: ne dovrebbe uscire, e il tratto interno, chiuso con un pezzo del ciclo,
+darebbe un ciclo orientato più piccolo. Il ciclo è dunque il bordo di una faccia, e a ogni
+vertice svolta dallo stesso lato. Passare da un filo che sale a uno che scende è sempre una
+svolta a destra: si arriva dal basso lungo il primo, che per ipotesi sale verso destra, e si
+riparte lungo il secondo, che scende verso destra. Per lo stesso motivo passare da uno che
+scende a uno che sale è sempre una svolta a sinistra. Un ciclo che svolta sempre a sinistra
+non fa mai il primo passaggio, uno che svolta sempre a destra non fa mai il secondo: in
+entrambi i casi è fatto solo di fili che salgono o solo di fili che scendono. Ma lungo i primi
+il tempo cresce sempre, lungo i secondi decresce sempre.
+\end{proof}
+
+\begin{lemma}[separazione]\label{lem:separa}
+Orientiamo ogni filo trasversale allontanandoci dal suo estremo $a$: gli $R_b$ verso l'alto,
+gli $L_a$ verso il basso. Nessun cammino orientato lungo fili trasversali porta da un incrocio
+con un filo $L_b$ a un incrocio con un filo $R_a$.
+\end{lemma}
+
+\begin{proof}
+Fissiamo un filo $\rho'$ di tipo $R_a$ e uno $\lambda'$ di tipo $L_b$; $\rho'$ sta sempre a
+sinistra di $\lambda'$. Dal verso degli incontri fra $R$ e $L$ seguono tre fatti, dove «a
+destra» comprende l'istante dell'incrocio: (a) un
+$R_b$ che in un istante è a destra di un $L_a$, o di $\lambda'$, lo resta dopo; (b) un $L_a$
+che in un istante è a destra di $\rho'$ lo era anche prima; (c) un $R_b$ a destra di
+$\lambda'$ non incontra più $\rho'$.
+
+Chiamiamo \emph{testimone} una funzione $c(t)$ su un intervallo $[t_1,\theta]$ che segue a
+tratti fili $L_a$, oppure $\lambda'$, salta solo verso sinistra e finisce con
+$c(\theta)\ge\lambda'(\theta)$. Per (b), risalendo dall'ultimo tratto, $c$ sta a destra di
+$\rho'$ su tutto l'intervallo. Per (a), un $R_b$ che in un istante $t\in[t_1,\theta]$ è a
+destra di $c$ lo resta fino a $\theta$, dove è a destra di $\lambda'$: non incontra $\rho'$
+fino a $\theta$ perché sta a destra di $c$, e dopo per (c).
+
+Mostriamo che in ogni punto del cammino, sul filo $s$ al tempo $\tau$, c'è un testimone con
+$t_1\ge\tau$ e $s(t_1)\ge c(t_1)$, e con $t_1=\tau$ se $s$ è un $R_b$. All'inizio $c=\lambda'$
+nel solo istante di partenza. Salendo lungo un $R_b$ il testimone si accorcia e, oltre
+$\theta$, si sostituisce con $\lambda'$ nell'istante corrente. Scendendo lungo un $L_a$ resta
+lo stesso. Lasciando un $L_a$ $\lambda$ in un incrocio al tempo $t_Z\le t_1$, si antepone al
+testimone il tratto di $\lambda$ fra $t_Z$ e $t_1$: il nuovo filo, che sia un $R_b$ che
+scavalca $\lambda$ o un altro $L_a$, in $t_Z$ è su $\lambda$. Lasciando un $R_b$ il testimone
+non cambia. In nessun caso il cammino tocca $\rho'$: un $R_b$ con il suo testimone non lo
+incontra dopo $\tau$, e un $L_a$ con $s(t_1)\ge c(t_1)>\rho'(t_1)$ è a destra di $\rho'$ fino
+a $t_1$.
+\end{proof}
+
+\begin{proof}[Dimostrazione del Teorema~\ref{teo:classi}]
+Sia $\mathsf A$ l'insieme degli incroci che stanno su un filo $R_a$, o da cui parte un
+cammino orientato lungo fili trasversali, come nel Lemma~\ref{lem:separa}, che arriva a un
+incrocio su un filo $R_a$. Per il lemma nessun incrocio di $\mathsf A$ sta su un filo $L_b$.
+Su ogni filo trasversale $\mathsf A$ occupa un tratto iniziale a partire dall'estremo $a$, e
+contiene tutti gli incroci dei fili $R_a$.
+
+\emph{Gli incroci di $\mathsf A$ si rimuovono dal lato $a$.} Di ogni filo $R$ usiamo la gamba
+che scende all'estremo inferiore, di ogni $L_a$ quella che sale all'estremo superiore: portano
+tutte lo stato $a$. Per quanto appena detto, gli incroci che stanno su queste gambe sono
+ancora in $\mathsf A$. Con gli $R$ orientati verso l'alto e gli $L_a$ verso il basso valgono
+le ipotesi del Lemma~\ref{lem:aciclico}: l'ordine «prima ciò che sta a monte» non ha cicli, e
+seguendolo ogni incrocio di $\mathsf A$ trova libere le sue due gambe.
+
+\emph{Gli altri si rimuovono dal lato $b$.} Non toccano fili $R_a$. Di ogni filo $L$ usiamo la
+gamba inferiore, di ogni $R_b$ quella superiore: portano lo stato $b$, e gli incroci che
+contengono non sono in $\mathsf A$. Con gli $L$ orientati verso l'alto e gli $R_b$ verso il
+basso vale l'immagine speculare del Lemma~\ref{lem:aciclico}.
+
+L'enunciato con gli estremi superiori è lo stesso diagramma capovolto.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round, font=\footnotesize]
+\draw[colA, line width=2.2pt] (0,0) -- (3.9,0);
+\draw[colB, line width=2.2pt] (3.9,0) -- (7.0,0);
+\draw[colA, line width=2.2pt] (0,3.6) -- (3.9,3.6);
+\draw[colB, line width=2.2pt] (3.9,3.6) -- (7.0,3.6);
+\draw[inchiostro, line width=0.9pt] (0.6,0) -- (2.6,3.6);
+\draw[inchiostro, line width=0.9pt] (1.4,0) -- (2.9,0.9) -- (2.9,1.6) -- (5.0,3.6);
+\draw[inchiostro, line width=0.9pt] (2.3,0) -- (2.45,1.1) -- (3.6,1.9) -- (5.8,3.6);
+\draw[inchiostro, line width=0.9pt, dash pattern=on 3.5pt off 2pt] (5.6,0) -- (1.6,3.6);
+\draw[inchiostro, line width=0.9pt, dash pattern=on 3.5pt off 2pt] (6.2,0) -- (5.4,3.6);
+\fill[colA] (2.267,3.0) circle (2.3pt);
+\foreach \p in {(2.380,0.588),(2.9,1.413),(3.537,1.856),(3.348,2.027),(5.459,3.337)} \fill[colB] \p circle (2.3pt);
+\fill[inchiostro] (3.9,0) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+\fill[inchiostro] (3.9,3.6) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+\node[below] at (0.6,-0.05) {$R_a$};
+\node[below] at (1.4,-0.05) {$R_b$};
+\node[below] at (2.3,-0.05) {$R_b$};
+\node[below] at (5.6,-0.05) {$L_a$};
+\node[below] at (6.2,-0.05) {$L_b$};
+\node[colA, left] at (-0.05,0) {$a$};
+\node[colB, right] at (7.05,0) {$b$};
+\node[colA, left] at (-0.05,3.6) {$a$};
+\node[colB, right] at (7.05,3.6) {$b$};
+\node[right, align=left] at (7.9,2.6) {\textcolor{colA}{$\bullet$}\enspace rimosso dal lato $a$};
+\node[right, align=left] at (7.9,2.1) {\textcolor{colB}{$\bullet$}\enspace rimosso dal lato $b$};
+\node[right, align=left] at (7.9,1.3) {linea continua: classe $R$};
+\node[right, align=left] at (7.9,0.8) {tratteggio: classe $L$};
+\end{tikzpicture}
+\caption{Il Teorema~\ref{teo:classi} in un esempio. I due fili $R_b$ si incontrano due volte:
+è permesso, perché partono dallo stesso arco. L'insieme $\mathsf A$ contiene solo l'incrocio
+sul filo $R_a$; gli altri cinque si rimuovono dal lato $b$, partendo da quello in alto a
+destra.}\label{fig:classi}
+\end{figure}
+
+\paragraph{Verifica} (\file{twoclass.py}). $460\,000$ circuiti casuali a due classi, fino a
+$12$ fili e $90$ gate, quasi tutti con incontri ripetuti fra fili della stessa classe e con
+il taglio superiore in posizione casuale: tutti riducibili. Sugli stessi circuiti sono
+verificati i due passi della dimostrazione: $\mathsf A$ non tocca mai un filo $L_b$, e le due
+rimozioni nell'ordine indicato arrivano in fondo.
+
+\subsection{Classificazione dei reticoli completamente riducibili}\label{sec:coppie}
+La tesi affronta il caso generale inserendo «difetti» in un circuito di SWAP e catalogando i
+diagrammi irriducibili \thesis{§6.3.1}. Nel linguaggio dei fili le sue due ostruzioni più
+semplici sono proprietà di una \emph{coppia} di worldline: \thesis{(6.17)} è una worldline
+$a$--$a$ che ne incontra una $b$--$b$; \thesis{(6.19)(i)} è una che va da $a$ a $b$ e una che
+va da $b$ ad $a$ che si incontrano almeno tre volte. Chiamiamo \emph{ostruita} una coppia di
+worldline che in un diamante si incontra almeno due volte, entra da lati inferiori diversi ed
+esce da lati superiori diversi: sono esattamente questi due casi. Una coppia ostruita rende
+il diagramma irriducibile. Infatti togliere fili a un diagramma riducibile lo lascia
+riducibile, perché la regola (R) guarda solo gli incroci residui lungo due fili; e due
+worldline che si incontrano $k\ge2$ volte hanno gli incroci nello stesso ordine, il primo si
+rimuove solo dal basso e l'ultimo solo dall'alto.
+
+Per un singolo diagramma l'assenza di coppie ostruite non basta. Le altre ostruzioni della
+tesi, \thesis{(6.19)(ii), (6.22)--(6.24)}, coinvolgono più worldline, e il meccanismo più
+semplice è quello di due lenti che si bloccano a vicenda: tre fili e due gate doppi
+sovrapposti, il primo sui fili $(2,3)$ e il secondo sui fili $(1,2)$, con stati $(b,b,a)$ in
+basso e $(b,a,a)$ in alto. La lente inferiore si rimuove solo dall'alto, quella superiore
+solo dal basso, e il filo~$2$ le attraversa entrambe. Non sono casi rari
+(\file{pairwise.py}): su $1075$ diagrammi del censimento con $N=2$, $202$ sono irriducibili
+senza alcuna coppia ostruita, e per $N=3$ lo sono $8247$ su $47\,840$. Per un reticolo
+periodico, però, le coppie decidono tutto.
+
+\begin{teorema}[classificazione]\label{teo:classif}
+Per un reticolo ottenuto disponendo a brickwork un base gate sono equivalenti:
+\begin{enumerate}
+\item il reticolo è completamente riducibile;
+\item in nessun diamante due worldline entrate da lati inferiori diversi si incontrano più
+di una volta;
+\item nessun diamante contiene una coppia ostruita;
+\item due worldline che si incontrano più di una volta attraversano gli stessi base gate a
+ogni tempo.
+\end{enumerate}
+Nella \textup{(2)} si possono sostituire i lati inferiori d'ingresso con quelli superiori
+d'uscita.
+\end{teorema}
+
+\begin{proof}
+Indichiamo i base gate con $(i,j)$: una worldline che esce dalla metà destra di $(i,j)$ va in
+$(i+1,j)$, una che esce dalla metà sinistra va in $(i,j+1)$. La posizione di una worldline fra
+i $2N$ ingressi evolve con una biiezione di un insieme finito, quindi la successione dei suoi
+passi è periodica in entrambi i versi del tempo: due worldline che stanno nello stesso base
+gate e da lì in poi, oppure fin lì, fanno gli stessi passi, stanno nello stesso base gate a
+ogni tempo. Diciamo allora che \emph{viaggiano insieme}. Un diamante è
+un rettangolo $[i_1,i_2]\times[j_1,j_2]$; una worldline vi entra dal lato inferiore sinistro
+se ci arriva con un passo in $i$, dal destro con un passo in $j$, e allo stesso modo ne esce
+dal lato superiore destro o sinistro. Due worldline che entrano da lati diversi non
+viaggiano insieme: altrimenti entrerebbero nello stesso base gate con lo stesso passo.
+
+$(2)\Rightarrow(1)$ è il Teorema~\ref{teo:classi} applicato a ogni diamante, e
+$(1)\Rightarrow(3)$ è stato visto sopra. $(4)\Rightarrow(2)$: due worldline entrate da lati
+diversi non viaggiano insieme, quindi per la (4) si incontrano al più una volta.
+$(2)\Rightarrow(4)$: se due worldline si incontrano due volte senza viaggiare insieme,
+risalendo dal primo dei due incontri si trova un base gate comune $B$ in cui sono arrivate
+con passi diversi; nel diamante che ha $B$ come vertice inferiore entrano da lati diversi e
+si incontrano due volte. $(3)\Rightarrow(2)$: se in un diamante due worldline entrano da lati
+diversi e si incontrano due volte, non viaggiano insieme, quindi dopo il secondo incontro
+c'è un primo base gate comune $B^*$ da cui escono con passi diversi. Nel diamante che ha lo
+stesso vertice inferiore e $B^*$ come vertice superiore la coppia è ostruita.
+
+Capovolgendo il tempo si ottiene la versione con i lati superiori.
+\end{proof}
+
+\noindent Che cosa dice:
+\begin{itemize}
+\item La (4) è un criterio «in terms of graph theoretic quantities», come chiede la tesi
+\thesis{§6.6}, ed è necessario e sufficiente. Riguarda solo il circuito di SWAP e si controlla
+con un calcolo finito. I reticoli di pseudo-rette sono il caso in cui la (4) è vuota. In
+generale un reticolo completamente riducibile è un arrangiamento di pseudo-rette fatto di
+\emph{fasci}: worldline di fasci diversi si incontrano al più una volta, quelle dello stesso
+fascio viaggiano insieme e si incontrano quanto vogliono.
+\item Per la (3), nella classificazione dei reticoli periodici contano solo i diagrammi
+irriducibili a uno e a due difetti \thesis{(6.17), (6.19)(i)}. Quelli a più difetti
+ostruiscono singoli diagrammi, ma se un reticolo ne contiene uno allora in un altro diamante
+contiene anche una coppia ostruita. Il timore della tesi di «infinitely many inequivalent
+conditions» riguarda i singoli diagrammi, non i reticoli.
+\item Il criterio di \thesis{§6.3.2}, worldline a $v=0$ che si incrociano, ne è un caso
+particolare.
+\end{itemize}
+
+\paragraph{Verifica} (\file{classify\_lattices.py}). La (4), valutata direttamente sul
+reticolo infinito, è stata confrontata con la riduzione esplicita di tutti i diamanti fino a
+$7\times7$ per $N=2$, $6\times6$ per $N=3$ e $5\times5$ per $N=4$: coincide con la completa
+riducibilità per tutti i $43$, $2990$ e $21\,822$ base gate del censimento ($19$, $455$ e
+$5331$ dei quali sono completamente riducibili).
 
 \subsection{Quench da coppie di Bell}\label{sec:quench}
 La tesi lascia aperta la dinamica dopo un quench nei reticoli completamente riducibili
@@ -1127,37 +1322,41 @@ riduce i valori sono non interi e dipendono dal gate.
 
 \medskip\noindent\textbf{Quali stati sono risolubili.}\enspace Stati iniziali risolubili sono
 noti per i circuiti dual-unitari~\cite{PBCP20}, per i DU2~\cite{FKB24} e per un modello
-tri-unitario~\cite{LH23}; per i reticoli della tesi sono solo attesi. Per i reticoli di
-pseudo-rette la risposta è completa. Una coppia di Bell unisce due worldline in un unico filo ripiegato, con entrambi gli
-estremi sulla fetta finale; in ogni coppia chiamiamo $\ell$ il membro di sinistra e $r$ quello
-di destra.
+tri-unitario~\cite{LH23}; per i reticoli della tesi sono solo attesi. La risposta è completa,
+e non richiede alcuna ipotesi sul reticolo. Una coppia di Bell unisce due worldline in un
+unico filo ripiegato, con entrambi gli estremi sulla fetta finale; in ogni coppia chiamiamo
+$\ell$ il membro di sinistra e $r$ quello di destra.
 
 \begin{teorema}[stati risolubili]\label{teo:quench}
-In un reticolo le cui worldline si incontrano a due a due al più una volta, sia lo stato
-iniziale un prodotto di coppie di Bell fra fili qualsiasi. Per ogni tempo $t$ sono
-equivalenti:
+Sia dato un circuito qualsiasi di gate DU a due siti su una catena, con stato iniziale un
+prodotto di coppie di Bell fra fili qualsiasi. Per ogni tempo $t$ sono equivalenti:
 \begin{enumerate}
 \item per ogni posizione del taglio, il diagramma dell'entropia di una semiretta al tempo $t$
 è completamente riducibile;
-\item fino al tempo $t$ nessun membro di sinistra ha incontrato un membro di destra partito
-alla sua destra: nessun gate del circuito di SWAP ha un $\ell$ sull'ingresso sinistro e un
-$r$ sull'ingresso destro.
+\item fino al tempo $t$ nessun gate del circuito di SWAP ha un $\ell$ sull'ingresso sinistro
+e un $r$ sull'ingresso destro.
 \end{enumerate}
 \end{teorema}
+
+\noindent Nei reticoli di pseudo-rette la (2) dice che nessun membro di sinistra ha incontrato
+un membro di destra partito alla sua destra.
 
 \begin{proof}
 $(2)\Rightarrow(1)$: \emph{le coppie di Bell si aprono in incroci nel passato}
 (Fig.~\ref{fig:unfold}). Basta una famiglia finita di fili: l'unitarietà rimuove dall'alto
 tutti i gate fuori dal cono di luce passato del taglio, e restano le coppie con un membro nel
-cono. Prolunghiamo le worldline sotto la fetta iniziale, in una striscia
-fittizia, facendo incrociare una volta ogni $\ell$ con ogni $r$ partito alla sua destra, e
-nient'altro: basta portare tutti gli $r$ a sinistra di tutti gli $\ell$ senza cambiare
-l'ordine degli $r$ fra loro né degli $\ell$ fra loro, e una parola ridotta di questa
-permutazione dà esattamente quegli incroci. Sul fondo diamo lo stato $a$ della semiretta
-sinistra agli estremi degli $r$, che stanno a sinistra, e $b$ agli estremi degli $\ell$. Per
-l'ipotesi (2) il diagramma esteso è ancora una famiglia di archi che si incrociano a due a
-due al più una volta, e il suo bordo è diviso in due archi: per il
-Teorema~\ref{teo:pseudo} è completamente riducibile.
+cono. Prolunghiamo le worldline sotto la fetta iniziale, in una striscia fittizia, facendo
+incrociare una volta ogni $\ell$ con ogni $r$ partito alla sua destra, e nient'altro: basta
+portare tutti gli $r$ a sinistra di tutti gli $\ell$ senza cambiare l'ordine degli $r$ fra
+loro né degli $\ell$ fra loro, e una parola ridotta di questa permutazione dà esattamente
+quegli incroci. Sul fondo diamo lo stato $a$ della semiretta sinistra agli estremi degli $r$,
+che stanno a sinistra, e $b$ agli estremi degli $\ell$. Nel diagramma esteso gli $r$ sono la
+classe $R$ e gli $\ell$ la classe $L$ del §\ref{sec:dueclassi}, e per la (2) un $r$ e un
+$\ell$ si incontrano al più una volta in tutto: se $\ell$ parte a sinistra di $r$ si
+incrociano nel prolungamento e mai dopo, perché ogni incontro successivo avrebbe $\ell$ a
+sinistra; se parte a destra, non si incrociano nel prolungamento e dopo il primo incontro
+sono di nuovo nel caso precedente. Per il Teorema~\ref{teo:classi} il diagramma esteso è
+completamente riducibile.
 
 Ogni sequenza di rimozioni nel diagramma esteso ne induce una valida in quello vero. Nel
 diagramma vero una gamba che scende lungo $r$ risale lungo il partner $\ell$: porta lo stato
@@ -1169,13 +1368,30 @@ che porta $a$, e il ramo superiore di $\ell$: occorre che $\ell$ sia tutto liber
 su $a$. È la condizione del diagramma vero, con lo stesso stato. Scambiando i ruoli di $\ell$
 e $r$, e di $a$ e $b$, si tratta l'altro caso.
 
-$(1)\Rightarrow(2)$: se un $\ell$ ha incontrato il proprio partner, per il taglio fra i due
-al tempo $t$ il filo ripiegato va da $a$ a $b$ e incrocia sé stesso: i due rami sotto
-l'incrocio sono collegati fra loro e non portano mai uno stato, quelli sopra portano stati
-diversi. Se nessuna coppia si è incrociata ma un $\ell$ ha incontrato l'$r$ di un'altra coppia
-partito alla sua destra, al tempo $t$ le due coppie stanno una interamente a sinistra
-dell'altra: per il taglio fra loro una è $a$--$a$, l'altra $b$--$b$, e il loro incrocio non
-si rimuove mai.
+$(1)\Rightarrow(2)$. \emph{Monotonia nel tempo:} se il circuito $C$ seguito da un gate $h$ è
+riducibile per ogni taglio, lo è anche $C$. Se il taglio non separa i due fili di $h$, le
+uscite di $h$ portano lo stesso stato, $h$ si rimuove per primo e resta il diagramma di $C$
+con lo stesso taglio. Se li separa, prendiamo una sequenza che riduce $C$ seguito da $h$ e
+guardiamo quando rimuove $h$. Le due gambe superiori di $h$ portano stati diversi, quindi a
+quel punto una gamba inferiore di $h$ è libera: il filo ripiegato $S$ che la percorre non ha
+più incroci (e non ripassa per $h$, altrimenti la gamba non sarebbe libera). Fino a lì nessuna rimozione ha usato gambe che passano per $h$, e dunque le
+stesse rimozioni valgono in $C$ con lo stesso taglio; dopo di esse neanche in $C$ il filo
+$S$ ha incroci. Ora, tolto $S$, il diagramma di $C$ con questo taglio coincide con quello di
+$C$ con il taglio spostato di un filo, oltre l'estremo di $S$; quest'ultimo è riducibile per
+il caso precedente, e resta tale togliendo $S$. Gli incroci rimasti in $C$ si rimuovono
+quindi nello stesso ordine. Se le gambe inferiori usate sono due, si tolgono entrambi i fili.
+
+Sia ora $g$ il primo gate che viola la (2), con $\ell$ a sinistra e $r$ a destra, e
+consideriamo il circuito fino a $g$ compreso, con il taglio fra le due uscite di $g$. Se
+$\ell$ e $r$ sono partner, il filo ripiegato va da $a$ a $b$ e incrocia sé stesso in $g$: i
+due rami sotto $g$ sono collegati fra loro e non portano mai uno stato, quelli sopra portano
+stati diversi. Altrimenti, prima di $g$ nessuna coppia si è incrociata, quindi il partner di
+$r$ sta alla sua sinistra e quello di $\ell$ alla sua destra: dopo $g$ la coppia di $r$ è
+$a$--$a$, quella di $\ell$ è $b$--$b$, e il loro incrocio $g$ non si rimuove mai. In entrambi
+i casi c'è un taglio irriducibile, e per la monotonia ce n'è uno a ogni tempo successivo. Su
+una catena infinita l'argomento si svolge in una finestra finita di tagli attorno a $g$: la
+riducibilità per un taglio dipende solo dai gate del suo cono di luce passato, e togliere uno
+strato di gate la conserva per tutti i tagli della finestra tranne al più i due estremi.
 \end{proof}
 
 \begin{figure}[t]
@@ -1219,12 +1435,12 @@ si rimuove mai.
 \node at (3.5,-3.0) {(b) diagramma esteso: incroci nel passato};
 \end{scope}
 \end{tikzpicture}
-\caption{L'idea del Teorema~\ref{teo:quench}. (a) Tre coppie di Bell e le loro worldline;
-i membri di sinistra $\ell_i$ non incontrano mai membri di destra partiti alla loro destra.
-(b) Ogni coppia è sostituita da un incrocio nel passato (cerchi vuoti); gli $r$ finiscono a
-sinistra con lo stato $a$, gli $\ell$ a destra con lo stato $b$. Il diagramma esteso è un
-arrangiamento di pseudo-rette con il bordo diviso in due archi, e la sua riduzione
-(Teorema~\ref{teo:pseudo}) si trasporta al diagramma vero.}\label{fig:unfold}
+\caption{L'idea del Teorema~\ref{teo:quench}. (a) Tre coppie di Bell e le loro worldline:
+nessun gate ha un $\ell$ sull'ingresso sinistro e un $r$ sul destro. (b) Ogni coppia è
+sostituita da un incrocio nel passato (cerchi vuoti); gli $r$ finiscono a sinistra con lo
+stato $a$, gli $\ell$ a destra con lo stato $b$. Nel diagramma esteso un $r$ e un $\ell$ si
+incontrano al più una volta: il Teorema~\ref{teo:classi} lo riduce, e la riduzione si
+trasporta al diagramma vero.}\label{fig:unfold}
 \end{figure}
 
 \begin{cor}[reticoli periodici]\label{cor:quench}
@@ -1259,17 +1475,20 @@ coppia si allontanano. Sono coppie di quasi-particelle emesse da un punto comune
 e l'unfolding rende letterale questa immagine.
 
 \paragraph{Verifica} (\file{quench\_theorem.py}). La condizione (2) è stata confrontata con la
-riduzione esplicita per ogni $t\le T$ e ogni posizione del taglio: sugli otto reticoli di
-pseudo-rette con nome ($2726$ stati periodici, $T\le12$) e su tutti i reticoli di
-pseudo-rette del censimento con $N=2$ ($7$ reticoli, $84$ stati) e $N=3$ ($77$ reticoli,
-$6930$ stati, di cui $1063$ risolubili fino a $T=6$): nessuna discrepanza, e ogni reticolo ha
-almeno uno stato risolubile. Lo stesso per $7485$ stati non periodici, ottenuti riaccoppiando
-a caso alcuni fili di stati risolubili ($2998$ restano risolubili). Infine un controllo che
-non passa per l'algoritmo di riduzione (\file{quench\_brute.py}): entropie esatte con gate DU
-casuali su anelli di $16$--$18$ qubit, per \emph{ogni} accoppiamento periodico di cinque
-reticoli e ogni posizione dei tagli, a tempi in cui i due tagli non si vedono. In tutti i
-$210$ casi $S_2$ e $S_{\rm vN}$ valgono $N_{ab}\ln2$ entro $10^{-13}$ se e solo se vale la
-condizione (2); quando è violata lo scarto è almeno $0.3$ bit.
+riduzione esplicita per ogni $t\le T$ e ogni posizione del taglio. Reticoli di pseudo-rette:
+gli otto con nome ($2726$ stati periodici, $T\le12$) e tutti quelli del censimento con $N=2$
+($7$ reticoli, $84$ stati) e $N=3$ ($77$ reticoli, $6930$ stati, di cui $1063$ risolubili fino
+a $T=6$); ogni reticolo ha almeno uno stato risolubile. Reticoli in cui le worldline si
+incontrano più volte: il 3-pyramid, i cui $8$ stati risolubili sono esattamente quelli che
+soddisfano la (2), i $36$ del censimento con $N=2$ ($432$ stati) e $140$ scelti a caso fra
+quelli con $N=3$ ($12\,600$ stati). Stati non periodici: $7485$, ottenuti riaccoppiando a
+caso alcuni fili di stati risolubili ($2998$ restano risolubili). In nessun caso c'è una
+discrepanza. Infine un controllo che non passa per l'algoritmo di riduzione
+(\file{quench\_brute.py}): entropie esatte con gate DU casuali su anelli di $16$--$18$ qubit,
+per \emph{ogni} accoppiamento periodico di cinque reticoli e ogni posizione dei tagli, a
+tempi in cui i due tagli non si vedono. In tutti i $210$ casi $S_2$ e $S_{\rm vN}$ valgono
+$N_{ab}\ln2$ entro $10^{-13}$ se e solo se vale la condizione (2); quando è violata lo scarto
+è almeno $0.3$ bit.
 
 Scansione sistematica (\file{quench\_scan.py}): per ogni reticolo, tutti gli accoppiamenti
 di Bell invarianti per traslazione di periodo $2N$ fili (ogni accoppiamento perfetto di una
@@ -1292,27 +1511,11 @@ fetta iniziale~\cite{JHN18}, qui un risultato esatto. La tesi identifica $\vE\eq
 ($12$ su $840$ per 4-pyramid e 4-rocket, $72$ su $9450$ per il 5-ray): sono gli
 accoppiamenti «a parentesi» fra la metà lenta e la metà veloce delle worldline.
 \end{enumerate}
-\paragraph{Oltre le pseudo-rette.} La condizione (2), letta gate per gate, ha senso per ogni
-reticolo, e numericamente l'equivalenza regge anche lì (\file{quench\_theorem.py general}):
-nessuna discrepanza sul 3-pyramid, i cui $8$ stati risolubili sono esattamente quelli che la
-soddisfano, sui $36$ reticoli non di pseudo-rette del censimento con $N=2$ ($432$ stati) e su
-$140$ scelti a caso fra quelli con $N=3$ ($12\,600$ stati), a ogni tempo e per ogni taglio.
-
-\begin{congettura}
-Il Teorema~\ref{teo:quench} vale per ogni reticolo di gate DU, con la condizione (2) letta
-gate per gate.
-\end{congettura}
-
-\noindent La dimostrazione data sopra non basta: sotto la (2) un $\ell$ e un $r$ si
-incontrano ancora al più una volta, ma due $\ell$, o due $r$, possono incontrarsi più volte,
-e il Teorema~\ref{teo:pseudo} non tratta queste lenti. Un indizio di perché non facciano
-danni: se a ogni gate fra due membri dello stesso tipo si lasciano rimbalzare le due
-worldline invece di farle incrociare, le curve ottenute formano un arrangiamento di
-pseudo-rette; e un incrocio fra membri dello stesso tipo si rimuove dal basso non appena i
-suoi due rami inferiori sono liberi, perché i due estremi inferiori portano lo stesso stato.
+La completa riducibilità del reticolo non serve: il 3-pyramid e ogni altro reticolo di gate
+DU hanno i loro stati risolubili, quelli che soddisfano la (2).
 
 \paragraph{Blocchi finiti.} Per un blocco finito il bordo del diagramma esteso ha quattro
-archi e il Teorema~\ref{teo:pseudo} non si applica. La riducibilità si perde di certo quando
+archi e i teoremi non si applicano. La riducibilità si perde di certo quando
 una coppia che finisce tutta fuori dal blocco ne ha incontrata una che finisce tutta dentro,
 ma può perdersi prima: partendo dagli stati risolubili del Kagome, $890$ diagrammi di blocco
 su $3168$ sono irriducibili, e $221$ di questi senza alcun incontro del genere
@@ -1532,11 +1735,10 @@ Esponente della trasmissione media nella catena a hopping casuale.
 \item \textbf{Cap.~4.} Dimostrare la congettura sul rango per $q\ge4$ (per $q=3$
 vedi~\cite{WSS26}; la Prop.~\ref{prop:du2} è un possibile punto di partenza); $\vE$ esatto nei
 circuiti DU$k\ge3$.
-\item \textbf{Cap.~6.} Criterio necessario e sufficiente per la completa riducibilità dei
-reticoli che non sono di pseudo-rette: non può essere una condizione sulle sole coppie di
-worldline (§\ref{sec:coppie}). Dimostrare che il criterio per gli stati risolubili vale per
-ogni reticolo (congettura del §\ref{sec:quench}); stati risolubili per blocchi finiti.
-Spectral form factor e tempo di Thouless.
+\item \textbf{Cap.~6.} Estendere la classificazione del Teorema~\ref{teo:classif} oltre i
+reticoli periodici (geometrie casuali, bordi) e tradurla in condizioni locali sul base gate,
+del tipo DU$k$ e $\DUs k$. Stati risolubili per blocchi finiti, dove i teoremi non si
+applicano. Spectral form factor e tempo di Thouless.
 \item \textbf{Cap.~7.} Gate FDU3 con $\vE$ dipendente dall'indice di Rényi; le famiglie extra
 viste nello spazio tangente \thesis{§7.3.3}. La dimensione locale minima per quattro o cinque
 raggi è $q=4$: per $q=2,3$ sono esclusi da~\cite{WSS26}, per $q=4$ ci sono gli esempi della
@@ -1555,7 +1757,7 @@ File & Contenuto\\
 \midrule
 \file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py}, \file{otoc\_jordan\_vb.py} & §\ref{sec:otoc}\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
-\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_brute.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
+\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{twoclass.py}, \file{classify\_lattices.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_brute.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
 \file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
 \file{plot\_otoc.py}, \file{plot\_notes.py}, \file{plot\_jordan.py}, \file{make\_tables.py} & figure e tabelle\\

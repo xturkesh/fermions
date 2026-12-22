@@ -8,8 +8,8 @@ verifica numerica riproducibile in questa cartella, (2) il **catalogo completo d
 aperti**, dichiarati o impliciti, capitolo per capitolo, e (3) una **classifica** di dove
 conviene investire.
 
-> **Aggiornamento del 22 dicembre 2026: tre risultati nuovi.** Dettagli, dimostrazioni e
-> figure nelle note (§3.7, §5.3–5.5).
+> **Aggiornamento del 22 dicembre 2026: i risultati nuovi.** Dettagli, dimostrazioni e
+> figure nelle note (§3.7, §5.3–5.6).
 >
 > 1. **OTOC, oltre la proiezione (§3.7 delle note).** La teoria proiettata su MCS è solo
 >    l'ordine più basso, ma la *struttura* a random walk è esatta. Sotto l'ipotesi che
@@ -24,35 +24,45 @@ conviene investire.
 >    del blocco unico è una condizione di genericità: segue dalla molteplicità minima più la
 >    non diagonalizzabilità a `n = 2`. Limiti: `a(1) = 1` è solo verificato numericamente;
 >    lontano dal punto DU alcuni "pesi" dei passi sono negativi; `n ≤ 5`.
-> 2. **Teorema delle pseudo-rette (§5.3).** Se due worldline qualsiasi del circuito di SWAP si
->    incontrano al più una volta, il reticolo è completamente riducibile, per regioni di forma
->    qualsiasi e per ogni posizione delle due giunzioni; in questa forma vale anche il
->    viceversa. Dimostrazione in tre passi (mossa di "uncrossing", triangolo con un lato
->    libero, argomento di separazione). Prima era una congettura con 767 casi di evidenza.
-> 3. **Stati iniziali risolubili (§5.5).** Nei reticoli di pseudo-rette, uno stato di coppie
->    di Bell è risolubile per ogni semiretta al tempo `t` **se e solo se** fino a `t` nessun
->    membro di sinistra di una coppia ha incontrato un membro di destra partito alla sua
->    destra. Per stati periodici: esiste `v*` con `v_ℓ ≤ v* ≤ v_r` in ogni coppia. Ne seguono
->    come corollari la velocità `min_v E(v)` (uguale per tutti gli stati risolubili) e
->    l'esistenza di stati risolubili per ogni reticolo di pseudo-rette. La dimostrazione apre
->    ogni coppia di Bell in un incrocio nel passato e applica il risultato del punto 2. Verifica: 0
->    discrepanze su 9740 stati periodici e 7485 non periodici, per ogni taglio e ogni tempo
->    (`quench_theorem.py`); a forza bruta su 16–18 qubit le entropie sono `N_ab ln 2` entro
->    10⁻¹³ se e solo se vale il criterio, in tutti i 210 casi (`quench_brute.py`).
->    **Congettura**: lo stesso criterio, letto gate per gate, vale per ogni reticolo di gate
->    DU. Nessuna eccezione sul 3-pyramid, sui 36 reticoli non di pseudo-rette con N = 2 e su
->    140 a caso con N = 3 (`quench_theorem.py general`); manca la dimostrazione.
+> 2. **Due teoremi di riducibilità (§5.3, §5.4).** (a) *Pseudo-rette*: se due worldline
+>    qualsiasi del circuito di SWAP si incontrano al più una volta, ogni diagramma è
+>    riducibile, per regioni di forma qualsiasi e per ogni posizione delle due giunzioni; in
+>    questa forma vale anche il viceversa. (b) *Due classi*: per fili monotoni nel tempo, se
+>    quelli che partono da archi inferiori diversi si incontrano al più una volta, il
+>    diagramma è riducibile comunque si incontrino gli altri. La dimostrazione di (b) usa due
+>    lemmi (un ordine di rimozione senza cicli da ciascun lato; nessun cammino orientato da
+>    un filo `b`–`b` a uno `a`–`a`). Verifica: 560 000 + 460 000 circuiti casuali
+>    (`pairwise.py`, `twoclass.py`).
+> 3. **Classificazione dei reticoli completamente riducibili (§5.5).** Un reticolo ottenuto
+>    disponendo a brickwork un base gate è completamente riducibile **se e solo se due
+>    worldline che si incontrano più di una volta attraversano sempre gli stessi base gate**.
+>    Equivalentemente: in nessun diamante c'è una coppia ostruita, cioè bastano i diagrammi
+>    irriducibili a uno e due difetti della tesi, (6.17) e (6.19)(i); quelli a più difetti
+>    non decidono mai. È il criterio "in terms of graph theoretic quantities" che la tesi
+>    lascia aperto. Verifica: coincide con la riduzione esplicita per tutti i 24 855 base
+>    gate del censimento con N = 2, 3, 4 (`classify_lattices.py`); 5805 sono completamente
+>    riducibili, 767 dei quali di pseudo-rette.
+> 4. **Stati iniziali risolubili (§5.6).** Per *ogni* circuito di gate DU a due siti, uno
+>    stato di coppie di Bell è risolubile per ogni semiretta al tempo `t` **se e solo se**
+>    fino a `t` nessun gate ha un membro di sinistra sull'ingresso sinistro e uno di destra
+>    sull'ingresso destro. La sufficienza apre ogni coppia di Bell in un incrocio nel passato
+>    e applica il teorema delle due classi; la necessità segue da un lemma di monotonia nel
+>    tempo. Nei reticoli periodici di pseudo-rette: esiste `v*` con `v_ℓ ≤ v* ≤ v_r` in ogni
+>    coppia, la velocità è `min_v E(v)` (uguale per tutti gli stati risolubili) e stati
+>    risolubili esistono sempre. Verifica: 0 discrepanze su 9740 stati periodici e 7485 non
+>    periodici in reticoli di pseudo-rette, e su 13 122 stati in reticoli che non lo sono,
+>    per ogni taglio e ogni tempo (`quench_theorem.py`); a forza bruta su 16–18 qubit le
+>    entropie sono `N_ab ln 2` entro 10⁻¹³ se e solo se vale il criterio, in tutti i 210
+>    casi (`quench_brute.py`).
 >
-> Le tre dimostrazioni (pseudo-rette, stati risolubili, blocco di Jordan unico) sono state
-> rilette da un revisore indipendente, che le ha anche messe alla prova con propri test
-> numerici: nessun errore; due lacune minori, ora colmate nelle note (caso di un solo
-> incrocio nel passo 3; riduzione a una famiglia finita di fili tramite il cono di luce).
+> Le dimostrazioni sono state rilette da un revisore indipendente, che le ha anche messe
+> alla prova con propri test numerici.
 >
 > Controllo di sovrapposizione: l'articolo che corrisponde al Cap. 6 (arXiv:2512.15871) non
-> contiene 2 e 3; Rampp–Moessner–Claeys (PRL 130, 130402) e Huang et al. non contengono 1
+> contiene 2, 3 e 4; Rampp–Moessner–Claeys (PRL 130, 130402) e Huang et al. non contengono 1
 > (i primi hanno il limite di difetti diluiti, i secondi la struttura a blocchi e le
-> congetture sul blocco di Jordan). Le ostruzioni a coppie del §5.4 delle note sono invece i
-> diagrammi irriducibili a 1 e 2 difetti della tesi (§6.3.1), non un risultato nuovo.
+> congetture sul blocco di Jordan). Le ostruzioni a coppie sono i diagrammi irriducibili a 1
+> e 2 difetti della tesi (§6.3.1): nostro è il fatto che per i reticoli periodici bastano.
 
 > **Aggiornamento precedente.** Le note complete, con derivazioni, tabelle e figure, sono in
 > [`notes/note.pdf`](notes/note.pdf) (sorgente `notes/note.tex`) e sostituiscono questo file
@@ -417,7 +427,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 
 | # | problema | dove | stato | valutazione |
 |---|---|---|---|---|
-| 23 | enumerazione dei reticoli completamente riducibili e dei diagrammi N-body irriducibili | §6.3, §6.6 | aperto | censimento fino a N = 5 (§1.3); **teorema delle pseudo-rette** (note §5.3); criterio necessario e sufficiente fuori da quella classe: **B** |
+| 23 | enumerazione dei reticoli completamente riducibili e dei diagrammi N-body irriducibili | §6.3, §6.6 | aperto | **risolto**: criterio necessario e sufficiente (note §5.5), più il censimento fino a N = 5 (§1.3) |
 | 24 | `E''(v) = 2 n(v)` per circuiti generici | §6.4.2 | proposta | **così com'è è un'identità**: ogni E convessa con `E = |v|` oltre `v_B` si scrive come `∫ n(v')|v − v'| dv'` con `n = E''/2`, e la normalizzazione segue da `E'(±v_B) = ±1`. Per Haar dà `n(v) = 1/[2 ln q (1 − v²)]`. Serve una definizione operativa indipendente di `n(v)`: **B** |
 | 25 | tempo di Thouless nullo, effetto pari/dispari nel Kagome su qubit | §6.4.4 | solo numerica (N = 6–12), nessuna prova | **B** |
 | 26 | **anticoncentrazione, unitary design, nonstabilizerness**, quench da stati risolubili | §6.6 | aperto | **A/B**: frame potential e IPR sono quantità con bordi di permutazione, quindi completamente riducibili sugli stessi reticoli |
@@ -432,7 +442,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 | 30 | esistenza di gate FDUk su qubit, dimensione minima | §7.3.2, §7.4 | aperto | **chiuso** da arXiv:2612.13676: per q = 2, 3 solo gate con DU2 da un lato (§1.2); quattro o cinque raggi richiedono q ≥ 4 |
 | 31 | gate FDU3 con `v_E` dipendente dall'indice di Rényi | §7.2.1 | nessuno noto | **B** |
 | 32 | famiglie extra a 1 e 3 parametri viste nello spazio tangente | §7.3.3 | non identificate | **A/B**: seguire le direzioni tangenti e misurare `v_E^(α)` |
-| 33 | quench da stati risolubili, SFF, deep thermalization | §7.4 | aperto | quench: **risolto** per i reticoli di pseudo-rette (note §5.5); SFF e deep thermalization: **B** |
+| 33 | quench da stati risolubili, SFF, deep thermalization | §7.4 | aperto | quench da coppie di Bell: **risolto** per ogni circuito di gate DU (note §5.6); SFF e deep thermalization: **B** |
 | 34 | principio organizzatore delle condizioni tipo (7.41); condizione locale ⟺ reticolo risolubile? | §7.4 | aperto | il censimento di §1.3 fornisce i dati: ogni reticolo trovato va testato contro DUk e DU\*k. **B** |
 
 Nota editoriale: nel PDF depositato quasi tutti i riferimenti incrociati compaiono come "??".
@@ -470,6 +480,7 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 | `search_hierarchy.py`, `classify_q2.py`, `clifford_q2.py`, `appendixC_gates.py`, `qubit_fdu3.py`, `lattice_gates.py` | §1.2 |
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
 | `pairwise.py` | teorema delle pseudo-rette su circuiti casuali con giunzioni qualsiasi; ostruzioni a coppie (note §5.3–5.4) |
+| `twoclass.py`, `classify_lattices.py` | teorema delle due classi e classificazione dei reticoli completamente riducibili (note §5.4–5.5) |
 | `quench.py`, `quench_scan.py`, `quench_theorem.py`, `quench_brute.py`, `quench_strands.py`, `quench_blocks.py` | quench da coppie di Bell e criterio esatto per gli stati risolubili (note §5.5) |
 | `otoc_jordan.py`, `otoc_jordan_vb.py`, `plot_jordan.py` | struttura esatta dell'OTOC dalla catena di Jordan della LCTM (note §3.7) |
 | `search_du2_rank.py` | §1.4 |
