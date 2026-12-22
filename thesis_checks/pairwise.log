@@ -1,0 +1,14 @@
+pseudoline circuits (any two strands meet at most once), n=6 wires, up to 15 gates, random position of the two arcs, 300000 trials: 300000 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 0   (8s)
+pseudoline circuits (any two strands meet at most once), n=9 wires, up to 36 gates, random position of the two arcs, 200000 trials: 200000 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 0   (13s)
+pseudoline circuits (any two strands meet at most once), n=14 wires, up to 91 gates, random position of the two arcs, 60000 trials: 60000 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 0   (9s)
+random circuits, n=5 wires, up to 12 gates, random position of the two arcs, 300000 trials: 279436 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 1918   (8s)
+     smallest such diagram found: gates on bonds [2, 2, 1, 1], arc a = boundary points 3..7 (bottom wires 0..n-1 then top wires n-1..0), 4 gates left
+circuits without double gates, n=4 wires, up to 9 gates, random position of the two arcs, 300000 trials: 286184 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 0   (7s)
+census N=2 D=5 M=5: 43 base gates, 1075 diagrams, 633 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 202   (0s)
+     e.g. base gate ((2,), (1,), (0,)), diagram 1 x 3: 5 gates left
+     e.g. base gate ((2,), (1,), (0,)), diagram 1 x 4: 8 gates left
+     e.g. base gate ((2,), (1,), (0,)), diagram 1 x 5: 11 gates left
+census N=3 D=6 M=4: 2990 base gates, 47840 diagrams, 21266 reducible; reducible WITH an obstructed pair: 0 (must be 0); irreducible WITHOUT any obstructed pair: 8247   (6s)
+     e.g. base gate ((0, 2, 4), (1, 3)), diagram 2 x 3: 4 gates left
+     e.g. base gate ((0, 2, 4), (1, 3)), diagram 3 x 2: 4 gates left
+     e.g. base gate ((0, 2, 4), (1, 3)), diagram 3 x 4: 16 gates left

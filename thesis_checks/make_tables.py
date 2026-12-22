@@ -93,6 +93,59 @@ gruppo di $n$ autovalori quasi degeneri, e autovalore successivo.}\label{tab:spe
 \end{table}
 """ % "\n".join(rows))
 
+# ---------------------------------------------------------------- exact structure beyond the projection
+jfiles = {}
+for fn in glob.glob("otoc_jordan_*_n*.json"):
+    m = re.match(r"otoc_jordan_(.+)_n(\d+)\.json", fn)
+    if m and int(m.group(2)) > jfiles.get(m.group(1), (0, ""))[0]:
+        jfiles[m.group(1)] = (int(m.group(2)), fn)
+if jfiles:
+    order = ([k for k in ("eps0.2", "eps0.4", "eps0.6") if k in jfiles] + sorted(k for k in jfiles if k.startswith("haar"))
+             + sorted(k for k in jfiles if k.startswith("q3")))
+    def lab(k):
+        if k.startswith("q3eps"):
+            return r"$q=3$, $\varepsilon=%s$" % k[5:]
+        if k.startswith("q3haar"):
+            return r"$q=3$, Haar"
+        return (r"$\varepsilon=%s$" % k[3:]) if k.startswith("eps") else ("Haar %s" % chr(ord("a") + int(k[4:])))
+    rows, summ = [], {}
+    for k in order:
+        nmax, fn = jfiles[k]
+        d = json.load(open(fn))
+        al, ap = d["alpha"], d["alpha_proj"]
+        tests = d["tests"]
+        tmax = max(abs(a - b) / abs(a) for (_, _, a, b) in tests)
+        cv = [c for n_, c in d["curves"].items() if int(n_) >= 3 and c.get("mhalf")]
+        fa = max(abs(c["exact"][c["ms"].index(c["mhalf"])] - c["asym"][c["ms"].index(c["mhalf"])]) for c in cv)
+        fp = max(abs(c["exact"][c["ms"].index(c["mhalf"])] - c["proj"][c["ms"].index(c["mhalf"])]) for c in cv)
+        f3 = lambda x: ("%.5f" % x) if abs(x) < 0.1 else ("%.4f" % x)
+        pair = lambda j: (f3(al[j]) + r"\;|\;" + f3(ap[j])) if j < len(al) else "-"
+        rows.append(r"%s & %d & %.4f & %.6f & %.6f & $%s$ & $%s$ & $%s$ & %d & %s & %s & %s\\" % (
+            lab(k), nmax, d["z"][0], 1 - d["z"][0], d["z2"], pair(0), pair(1), pair(2),
+            len(tests), sci(tmax), sci(fa), sci(fp)))
+        summ[k] = dict(nmax=nmax, tmax=tmax, fa=fa, fp=fp, al=al, ap=ap, z2=d["z2"], z1=d["z"][0], ntests=len(tests))
+    w("tab_jordan.tex", r"""\begin{table}[t]\centering\footnotesize
+\resizebox{\textwidth}{!}{%%
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lc|ccc|ccc|cc|cc@{}}
+\toprule
+ & & & & & \multicolumn{3}{c|}{rapporti dei passi $\alpha_j$: esatto $|$ proiettato} & \multicolumn{2}{c|}{test di struttura} & \multicolumn{2}{c}{errore sul fronte}\\
+gate & $n_{\max}$ & $z_1$ & $1-z_1$ & $z_2$ & $j=1$ & $j=2$ & $j=3$ & n. & scarto rel. & esatto & proiettato\\
+\midrule
+%s
+\bottomrule
+\end{tabular}}
+\caption{Struttura esatta oltre la proiezione, per qubit e (ultime righe) qutrit. $z_2$: autovalore subleading esatto della LCTM;
+$\alpha_j=a_j/z_2$: rapporti dei passi dalla Prop.~\ref{prop:jordan}, contro $p_j/p_0$ della teoria
+proiettata. «Test di struttura»: coefficienti $Q_{n,k}$, $k\ge2$, dei polinomi asintotici, predetti senza
+parametri liberi. «Errore sul fronte»: massimo su $3\le n\le n_{\max}$ dello scarto dall'OTOC esatto nel
+punto in cui $C=\tfrac12$.}\label{tab:jordan}
+\end{table}
+""" % "\n".join(rows))
+    json.dump(summ, open("otoc_jordan_summary.json", "w"), indent=1)
+    _a, _b = ("%.0e" % max(v["tmax"] for v in summ.values())).split("e")
+    w("num_jordan_test.tex", r"%s\cdot10^{%d}" % (_a, int(_b)))
+
 # ---------------------------------------------------------------- DU2 rank conjecture
 q3 = {3: ("20/20", "$3\\cdot10^{-26}$"), 2: ("0/40", "0.45"), 4: ("0/20", "0.25"), 5: ("0/20", "0.21"), 6: ("0/20", "0.12"), 7: ("0/20", "0.11"), 8: ("0/20", "0.056")}
 q4 = {}

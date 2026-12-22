@@ -53,7 +53,11 @@
   \begin{tcolorbox}[aperto, title={#1\hfill{\mdseries #2}}]#3\end{tcolorbox}%
   \begin{tcolorbox}[#4, title={#5\hfill{\mdseries #6}}]#7\end{tcolorbox}}
 
+\usetikzlibrary{calc}
+\definecolor{colA}{HTML}{257DE0}\definecolor{colB}{HTML}{F47230}
+\definecolor{inchiostro}{HTML}{191919}\definecolor{tenue}{HTML}{8A8A8A}
 \newtheorem{prop}{Proposizione}
+\newtheorem{teorema}{Teorema}
 \newtheorem{cor}{Corollario}
 \theoremstyle{definition}
 \newtheorem{oss}{Osservazione}
@@ -80,7 +84,7 @@
 \large «Exact Solutions of Quantum Many-Body Dynamics with Unitary Circuits» (TU Dresden, 2026)\\[4pt]
 \normalsize Problemi aperti, risultati nuovi e verifiche numeriche}
 \author{}
-\date{20 dicembre 2026}
+\date{22 dicembre 2026}
 
 \begin{document}
 \maketitle
@@ -98,7 +102,10 @@ ricerca mirata su arXiv (20 dicembre 2026) ha trovato un lavoro recente, Wuttig,
 Sommers~\cite{WSS26}, che \emph{dimostra} due risultati qui ottenuti numericamente: la
 classificazione dei gate su qubit (§\ref{sec:class}) e il caso $q=3$ della congettura sul
 rango (§\ref{sec:rango}). Per gli altri risultati quella ricerca non ha trovato riscontri, ma
-non sostituisce un controllo bibliografico sistematico.
+non sostituisce un controllo bibliografico sistematico. Rispetto alla prima versione le note
+contengono tre risultati nuovi: la struttura esatta dell'OTOC oltre la proiezione
+(§\ref{sec:jordan}), il teorema delle pseudo-rette (§\ref{sec:pseudo}) e la caratterizzazione
+degli stati iniziali risolubili (§\ref{sec:quench}).
 \end{abstract}
 
 \tableofcontents
@@ -137,10 +144,11 @@ $\vB$ e $D$.}
 \voce{ERA APERTO}{Cap.~2 · \thesis{§2.2, §2.4}}
 {La proiezione sul sottospazio massimamente caotico nel limite denso è un'ipotesi
 («\ing{we expect}»). La degenerazione dell'autovalore subleading è solo osservata.}
-{parziale}{PASSO AVANTI}{verifica numerica · §\rifb{sec:spettro}}
-{Contro la dinamica non proiettata lo scarto è \m{\le5.3\%} dopo il transiente (\m{q=2},
-\m{n\le4}; \m{q=3}, \m{n\le2}). Autovalore subleading esatto: \m{1-z_1+O(z_1^2)}, indipendente da
-$n$. Manca una dimostrazione.}
+{parziale}{PASSO AVANTI}{derivazione condizionale · Prop.~\rifb{prop:jordan}}
+{La proiezione è solo l'ordine più basso, ma la \emph{struttura} a random walk è esatta:
+segue dalla catena di Jordan della matrice di trasferimento, con passi rinormalizzati.
+Verificata a $12$--$15$ cifre fino a \m{n=5}, anche per gate Haar. Poggia sull'ipotesi di un
+solo blocco di Jordan~\cite{Hua23}.}
 %
 \voce{ERA APERTO}{Cap.~3 · \thesis{(3.52)}}
 {Congettura a quasi-particelle per Hayden--Preskill nei circuiti integrabili: da verificare
@@ -196,17 +204,18 @@ reticoli asimmetrici a tre e quattro raggi; cinque raggi richiedono \m{N\ge5}.}
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
 {Condizioni geometriche per la completa riducibilità: «\ing{in terms of graph theoretic
 quantities}».}
-{parziale}{PASSO AVANTI}{congettura + evidenza · §\rifb{sec:pseudo}}
-{Criterio \emph{sufficiente}: worldline in arrangiamento di pseudo-rette $\Rightarrow$
-completa riducibilità ($767$ reticoli, nessuna eccezione). Il viceversa è falso.}
+{risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:pseudo}}
+{\textbf{Teorema:} se due worldline qualsiasi si incontrano al più una volta, il reticolo è
+completamente riducibile, per regioni e giunzioni qualsiasi; in questa forma vale anche il
+viceversa. Fuori da questa classe un criterio completo resta aperto.}
 %
 \voce{ERA APERTO}{Cap.~6--7 · \thesis{§6.6, §7.4}}
 {Dinamica dopo un quench nei circuiti completamente riducibili e FDU$k$: «\ing{a natural
 next step}»; gli stati risolubili sono solo attesi.}
-{risolto}{RISOLTO}{verifica · Prop.~\rifb{prop:quench}}
-{Stati di coppie di Bell risolubili in ogni reticolo completamente riducibile provato, con
-\m{S_A^{(\alpha)}=N_{ab}\ln d} esatto. La velocità è \m{\min_v\cE(v)}, non $\cE(0)$: corregge
-\thesis{(1.86)}.}
+{risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:quench}}
+{\textbf{Teorema:} nei reticoli di pseudo-rette gli stati di coppie di Bell risolubili sono
+esattamente quelli in cui nessun membro di sinistra raggiunge un membro di destra. Esistono
+sempre, e la velocità è \m{\min_v\cE(v)}, non $\cE(0)$: corregge \thesis{(1.86)}.}
 %
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
 {Generazione di casualità nei reticoli (anticoncentrazione, \ing{unitary design},
@@ -449,9 +458,151 @@ $\varepsilon=0.4$ dà $D=0.097$, mentre il troncamento a due passi trattato esat
 La «discrepanza maggiore per la costante di diffusione» di \thesis{§2.3.2}, che la tesi
 attribuisce ai passi lunghi, ha quindi due origini: i passi lunghi ($0.109\to0.137$) e questa
 approssimazione ($0.097\to0.109$).
-\item Il risultato è esatto \emph{dentro} la proiezione su MCS. La proiezione nel limite denso
-resta un'ipotesi, qui validata per un gate con $q=2$ ($n\le4$) e uno con $q=3$ ($n\le2$).
+\item Il risultato è esatto \emph{dentro} la proiezione su MCS, che è controllata solo nel
+limite di difetti diluiti~\cite{RMC23} e nel caso Haar mediato~\cite{Hua23}. Per i circuiti
+densi la proiezione è un'approssimazione; il §\ref{sec:jordan} mostra che cosa ne sopravvive
+esattamente.
 \item Non abbiamo trattato la parità dispari $C^-$, i cui bordi dipendono dall'operatore.
+\end{itemize}
+
+\subsection{Oltre la proiezione: la struttura esatta}\label{sec:jordan}
+
+Huang, Li, Huse e Chan~\cite{Hua23} mostrano che nei circuiti densi lontani dal punto
+dual-unitario la proiezione su MCS non riproduce l'OTOC, e osservano che questo errore
+«cannot be readily corrected by higher orders». Qui mostriamo che la \emph{struttura} della
+Prop.~\ref{prop:walk} è invece esatta senza alcuna proiezione, con parametri rinormalizzati
+che si leggono dalla catena di Jordan della LCTM.
+
+\paragraph{Due relazioni esatte.} Sia $H=\mathbb{C}^{q^4}$ lo spazio di una gamba ripiegata
+(quattro repliche) e
+$T_n=q\,\bra{\circ}_b\,W_{b1}W_{b2}\cdots W_{bn}\,\ket{\square}_b$ la LCTM su $H^{\otimes n}$,
+con $W$ il gate ripiegato e $b$ il legame. L'unitarietà dà
+$W(\square\otimes\square)=\square\otimes\square$ e
+$(\bra{\circ}\otimes\bra{\circ})W=\bra{\circ}\otimes\bra{\circ}$. Con $\iota\psi=\psi\otimes\square$
+(un sito in più in fondo) e $\Gamma=\bra{\circ}_1$ (contrazione del primo sito) si ha quindi
+\begin{equation}\label{eq:flag}
+T_n\,\iota=\iota\,T_{n-1},\qquad \Gamma\,T_n=T_{n-1}\,\Gamma,\qquad \Gamma\,\iota=\iota\,\Gamma .
+\end{equation}
+In particolare lo spettro di $T_{n-1}$ è contenuto in quello di $T_n$, e
+$T_n\square^{\otimes n}=\square^{\otimes n}$, $\bra{\circ^{\otimes n}}T_n=\bra{\circ^{\otimes n}}$.
+
+\paragraph{Ipotesi (J).} Sia $z_2$ l'autovalore subleading di $T_1$. Per ogni $n$, $z_2$ è
+autovalore di $T_n$ con molteplicità algebrica $n$ e un solo blocco di Jordan, e ogni altro
+autovalore diverso da $1$ ha modulo $\le|\lambda_3|<|z_2|$. È la struttura proposta
+in~\cite{Hua23}, che dimostra $z_2(n)=z_2(1)$ e la verifica su quattro modelli; la ritroviamo
+per tutti i gate provati qui, fino a $n=5$.
+
+\smallskip\noindent Sotto (J) esiste una catena di Jordan compatibile con la \eqref{eq:flag}:
+\begin{equation}\label{eq:chain}
+(T_1-z_2)\,e_1=0,\qquad (T_n-z_2)\,e_n=\iota\,e_{n-1},\qquad e_n\in H^{\otimes n}.
+\end{equation}
+
+\begin{prop}[struttura esatta]\label{prop:jordan}
+Sotto l'ipotesi \textup{(J)}:
+\begin{enumerate}
+\item esistono numeri $c_1,c_2,\dots$, indipendenti da $n$ e dalla scelta della catena, tali che
+\begin{equation}\label{eq:contr}
+\Gamma\,e_n=\sum_{i=1}^{n-1}c_i\,\iota^{\,i-1}e_{n-i};
+\end{equation}
+\item per $n$ fissato e $m\to\infty$,
+\begin{equation}\label{eq:exactwalk}
+\boxed{\;C(n,m)=1+[u^{n-1}]\,\hat B(u)\,a(u)^m+O\big(m^{n}|\lambda_3|^m\big),\qquad
+a(u)=z_2+c^{\langle-1\rangle}(u/q)\;}
+\end{equation}
+dove $c(v)=\sum_ic_iv^i$, $c^{\langle-1\rangle}$ è la sua inversa per composizione e la serie
+$\hat B(u)=\sum_d\hat b_du^d$ dipende dagli operatori ma non da $n$ né da $m$.
+\end{enumerate}
+\end{prop}
+
+\noindent Scrivendo $a(u)=z_2\,(1+\alpha_1u+\alpha_2u^2+\dots)$ la \eqref{eq:exactwalk} diventa
+$C(n,m)-1=\sum_{d=0}^{n-1}\hat b_{n-1-d}\,[u^d]a(u)^m$: è la \eqref{eq:walk}, con la funzione
+generatrice dei passi $A$ sostituita da $a$ e i pesi di bordo
+$(-\tfrac{q^2}{q^2-1},-1,-1,\dots)$ sostituiti da $\hat b_d$. La teoria proiettata è il caso
+$a=A$. Il significato di $u$ è preciso: $\Psi_\lambda=\sum_k\lambda^ke_k$ è autovettore comune
+di $T_\infty$, con autovalore $z_2+\lambda$, e di $\Gamma$, con autovalore $c(\lambda)=u/q$.
+Quindi $a(u)$ è la \emph{relazione di dispersione} di una parete di dominio vestita fra
+$\circ$ e $\square$, a momento complesso, e l'OTOC vicino al cono di luce è il suo propagatore.
+
+\begin{proof}
+(i) Per la \eqref{eq:flag}, $\Gamma e_n$ sta nell'autospazio generalizzato di $T_{n-1}$,
+generato da $\iota^{\,n-1-k}e_k$: $\Gamma e_n=\sum_kc_{n,k}\,\iota^{\,n-1-k}e_k$. Applicando
+$T_{n-1}-z_2$ e usando \eqref{eq:flag} e \eqref{eq:chain} ai due membri si ottiene
+$c_{n,k+1}=c_{n-1,k}$, cioè $c_{n,k}=c_{n-k}$. Un'altra catena è
+$e'_n=\sum_j\gamma_j\,\iota^{\,j}e_{n-j}$ e soddisfa la \eqref{eq:contr} con gli stessi $c_i$,
+perché $\Gamma e_1=\braket{\circ}{e_1}=0$.
+
+(ii) Sia $f_n$ la catena sinistra, $f_n(T_n-z_2)=\bra{\circ}\otimes f_{n-1}$. Gli accoppiamenti
+fra le due catene alla taglia $n$ dipendono solo da $j+k$; posto
+$g^{(n)}_d=\braket{\circ^{\otimes(n-j)}\otimes f_j}{e_k\otimes\square^{\otimes(n-k)}}$ con
+$j+k=n+1+d$, la \eqref{eq:contr} dà $\sum_dg^{(n)}_dw^d=\chi(w)^nG(w)$ modulo $w^n$, con
+$\chi(w)=c(w)/w$ e $G$ indipendente da $n$. Il proiettore spettrale sul blocco è
+$\sum_{k\le j'}\ket{e_k}h_{j'-k}\bra{f_{n+1-j'}}$ con $h=1/g^{(n)}$, e $T^m$ agisce sulla catena
+come $(z_2+w)^m$. Poiché $\braket{L_n}{\iota^{\,n-i}e_i}=q^{\,i-n/2}\lambda_i$ e
+$\braket{\circ^{\otimes(n-j)}\otimes f_j}{R_n}=q^{\,j-n/2}\rho_j$ con $\lambda_i,\rho_j$
+indipendenti da $n$,
+\[
+C(n,m)-1\simeq q\,[w^{n+1}]\;\frac{\Lambda(w)\,P(w)}{G(w/q)}\;\frac{(z_2+w/q)^m}{\chi(w/q)^{\,n}},
+\qquad \Lambda=\sum_i\lambda_iw^i,\quad P=\sum_j\rho_jw^j .
+\]
+La dipendenza da $n$ è una pura potenza: l'inversione di Lagrange con
+$u=w\,\chi(w/q)=q\,c(w/q)$ la elimina e dà la \eqref{eq:exactwalk}.
+\end{proof}
+
+\input{tab_jordan.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_jordan.png}
+\caption{Gate Haar generico (riga «Haar a» della Tabella~\ref{tab:jordan}). Sinistra: OTOC
+esatto (punti), forma asintotica esatta \eqref{eq:exactwalk} (linee) e teoria proiettata
+(tratteggio), per $n=1,\dots,5$. Destra: scarto fra OTOC esatto e forma asintotica; i cerchi
+segnano il fronte, i quadrati lo scarto della teoria proiettata nello stesso
+punto.}\label{fig:jordan}
+\end{figure}
+
+\paragraph{Verifica numerica} (\file{otoc\_jordan.py}). I sottospazi invarianti di $T_n$ e
+$T_n^\dagger$ relativi a $\{1,z_2\}$ si costruiscono livello per livello: per la
+\eqref{eq:flag} i primi $n$ vettori sono quelli del livello precedente e l'ultimo si ottiene con
+un'iterazione di potenza deflazionata. Da lì si ricavano senza fit i polinomi
+$Q_n(m)=\sum_kQ_{n,k}\binom mk$ in $C(n,m)-1\simeq z_2^mQ_n(m)$. I coefficienti $Q_{n,0}$ e
+$Q_{n,1}$ fissano $\hat b_{n-1}$ e $\alpha_{n-1}$; tutti gli altri sono predetti dalla
+\eqref{eq:exactwalk} senza parametri liberi. Tre controlli indipendenti:
+\begin{itemize}
+\item \textbf{struttura}: i coefficienti predetti coincidono con quelli calcolati entro
+$\input{num_jordan_test.tex}$ per tutti i gate della Tabella~\ref{tab:jordan}: la famiglia
+perturbativa fino a $n=5$, cinque gate Haar su qubit lontani dal punto dual-unitario e un
+gate Haar su qutrit;
+\item \textbf{formula per i passi}: gli $\alpha_j$ estratti dall'OTOC coincidono, a tutte le
+cifre calcolate, con quelli ottenuti da $a(u)=z_2+c^{\langle-1\rangle}(u/q)$ con i $c_i$ letti
+dalla catena tramite la \eqref{eq:contr}; non dipendono dagli operatori $\sigma,\rho$, mentre
+$\hat b_d$ sì;
+\item \textbf{fronte}: nel punto in cui $C=\tfrac12$ la forma asintotica dista dall'OTOC esatto
+$10^{-12}$ per $\varepsilon=0.4$ e fra $10^{-6}$ e $10^{-3}$ per i gate Haar su qubit, dove
+la teoria proiettata sbaglia del $6$--$17\%$ (Fig.~\ref{fig:jordan}). Lo scarto è
+$O(|\lambda_3/z_2|^m)$ e non cresce con $n$.
+\end{itemize}
+
+\paragraph{Che cosa ne segue.}
+\begin{itemize}
+\item \emph{La teoria proiettata è l'ordine più basso.} $z_2=1-z_1+O(z_1^2)$ e
+$\alpha_j=p_j/p_0$ a meno di un errore relativo che per $\alpha_1$ vale $0.4\%$, $3\%$ e $8\%$
+a $\varepsilon=0.2$, $0.4$, $0.6$: cresce all'incirca come $\varepsilon^3$, cioè come
+$z_1^{3/2}$. Questo quantifica l'errore della proiezione che in~\cite{Hua23} resta senza
+rimedio.
+\item \emph{Normalizzazione.} Nei dati $a(1)=1$, cioè $c(1-z_2)=1/q$: per la famiglia
+perturbativa vale entro $10^{-6}$--$10^{-4}$ (limitato dall'estrapolazione della coda), per
+«Haar a» le approssimanti di Padé di $c$ danno $0.501$ e $0.496$ contro $\tfrac12$. È ciò che
+serve perché l'OTOC si annulli dentro il cono butterfly; non l'abbiamo dimostrato.
+\item \emph{Velocità butterfly.} Con $a(1)=1$ il fronte è a $n=\tilde\mu m$,
+$\tilde\mu=a'(1)=1/\big(q\,c'(1-z_2)\big)$, e $\vB=(1-\tilde\mu)/(1+\tilde\mu)$: la velocità
+butterfly di un circuito Floquet generico è determinata dalla catena di Jordan di matrici di
+trasferimento di taglia finita.
+\item \emph{Non sempre è un cammino aleatorio.} Vicino al punto dual-unitario gli $\alpha_j$
+sono positivi e decrescono come $q^{-2j}$: $a$ è la funzione generatrice di una distribuzione
+di probabilità e il fronte è \emph{esattamente} un random walk a passi indipendenti. Lontano
+(«Haar d», «Haar e») alcuni $\alpha_j$ sono negativi: la struttura di convoluzione
+\eqref{eq:exactwalk} resta esatta, l'interpretazione probabilistica no, e la serie di $a$
+converge male in $u=1$.
 \end{itemize}
 
 %======================================================================
@@ -677,6 +828,9 @@ senso delle funzioni di correlazione:
 
 %======================================================================
 \section{Reticoli spaziotemporali (Cap.~6)}\label{sec:reticoli}
+Il Cap.~6 della tesi corrisponde all'articolo~\cite{RRC25}, che non contiene i risultati dei
+§\ref{sec:pseudo}--\ref{sec:quench}: sugli stati risolubili si limita ad attendersi che
+esistano.
 
 \subsection{L'algoritmo di riduzione}
 Un \emph{base gate} è un circuito di gate DU a due siti su $2N$ fili, dato come lista di
@@ -689,6 +843,21 @@ allora $Z_\alpha=d^{-(\alpha-1)N_{ab}}$ con $N_{ab}$ il numero di fili che unisc
 estremo $a$ a un estremo $b$. È la riduzione al bordo descritta in \thesis{§6.5}; la nostra
 implementazione (\file{reducibility.py}) è una riscrittura di grafi con lista di lavoro,
 lineare nel numero di gate.
+
+\paragraph{La regola in termini di worldline.} Nel circuito di SWAP associato ogni gate è un
+incrocio fra due worldline: la gamba d'ingresso sinistra prosegue in quella d'uscita destra, e
+viceversa. Un diagramma è quindi una famiglia di archi («fili») in un disco, con gli estremi
+sul bordo, che si incrociano nei gate; due punti $J_1,J_2$ dividono il bordo nei due archi che
+portano gli stati $a$ e $b$. Due gambe adiacenti di un gate appartengono sempre a fili diversi,
+e lo stato che un gate rimosso passa oltre prosegue lungo lo stesso filo. La regola diventa:
+\begin{itemize}
+\item[\textbf{(R)}] l'incrocio $X$ fra i fili $\sigma_1,\sigma_2$ si rimuove se c'è un estremo
+$E_1$ di $\sigma_1$ e un estremo $E_2$ di $\sigma_2$, sullo stesso arco, tali che i tratti
+$\sigma_1(X,E_1]$ e $\sigma_2(X,E_2]$ non contengono incroci non ancora rimossi.
+\end{itemize}
+Una rimozione non ne impedisce mai un'altra, quindi l'esito non dipende dall'ordine. Per
+$Z(m,n)$ il disco è il diamante, $a$ sono i due lati sinistri, $b$ i due destri e $J_{1,2}$ i
+vertici in basso e in alto.
 
 \paragraph{Validazione.} Sugli esempi della tesi: brickwork DU, Kagome, 4-pyramid, 4-rocket
 e 5-ray risultano completamente riducibili con i raggi e le line tension di
@@ -728,32 +897,178 @@ sinistra, quindi $\sum_in_iv_i=0$, e una worldline di velocità $p/c$ ha moltepl
 multipla della lunghezza $c$ della sua orbita ($c\ge2$ per $v=0$, $c=3$ per $\pm\tfrac13$,
 $c=4$ per $\pm\tfrac12$).
 
-\subsection{Un criterio geometrico sufficiente}\label{sec:pseudo}
-La tesi chiede condizioni «in terms of graph theoretic quantities» \thesis{§6.6}.
+\subsection{Il teorema delle pseudo-rette}\label{sec:pseudo}
+La tesi chiede condizioni «in terms of graph theoretic quantities» \thesis{§6.6}. Eccone una,
+con dimostrazione.
 
-\begin{congettura}
-Se le worldline del circuito di SWAP associato formano un arrangiamento di pseudo-rette
-(nessuna coppia di worldline si incontra in più di un gate), il reticolo è completamente
-riducibile.
-\end{congettura}
+\begin{teorema}[pseudo-rette]\label{teo:pseudo}
+Sia data in un disco una famiglia finita di archi semplici con gli estremi sul bordo, in
+posizione generale, tali che \emph{due archi qualsiasi si incrociano al più una volta}. Per
+ogni divisione del bordo in due archi $a$ e $b$, tutti gli incroci si rimuovono con la regola
+\textup{(R)}. In particolare un reticolo di gate DU le cui worldline si incontrano a due a due
+al più una volta è completamente riducibile.
+\end{teorema}
 
-\noindent Evidenza (\file{pseudoline.py}): $7+77+683=767$ reticoli pseudo-retta fra i
-$24\,855$ base gate del censimento con $N=2,3,4$, tutti completamente riducibili, nessuna
-eccezione. Il criterio generalizza l'osservazione, fatta dalla tesi a proposito delle
-geometrie casuali di Kasim e Prosen~\cite{KP23}, che i reticoli di rette sono completamente
-riducibili \thesis{§6.6}. L'idea della
-dimostrazione: nel disco con il bordo diviso nei due archi $a$ e $b$, la rimozione di un
-gate è la cancellazione di un incrocio fra due fili adiacenti sullo stesso arco che si
-incrociano prima di incontrare altro; in un arrangiamento di pseudo-segmenti un tale
-«orecchio» esiste sempre e la mossa conserva la proprietà. Resta da controllare che
-l'orecchio non sia a cavallo delle due giunzioni fra gli archi. Nel linguaggio di
-\thesis{§6.5}, dove la completa riducibilità equivale a sciogliere il link associato con sole
-mosse di Reidemeister~II, la congettura dice che per gli arrangiamenti di pseudo-rette queste
-mosse bastano sempre.
+\begin{proof}
+\emph{Passo 1: la mossa conserva l'ipotesi.} Sia $X$ rimovibile con estremi $E_1,E_2$, e siano
+$F_1,F_2$ gli altri estremi di $\sigma_1,\sigma_2$. Sostituiamo i due fili con
+$\sigma_1'=\sigma_1[F_1,X]\cup\sigma_2[X,E_2]$ e $\sigma_2'=\sigma_2[F_2,X]\cup\sigma_1[X,E_1]$,
+staccati in $X$. I tratti verso $E_1,E_2$ non hanno incroci e i due estremi portano lo stesso
+stato: la nuova famiglia ha gli stessi estremi con gli stessi stati, un incrocio in meno, e la
+regola (R) vi seleziona gli stessi incroci che nella vecchia dopo la rimozione di $X$. Due
+archi si incrociano ancora al più una volta: $\sigma_1'$ e $\sigma_2'$ non si incontrano, e un
+altro arco incontra $\sigma_1'$ solo dove incontrava $\sigma_1$. Basta quindi mostrare che,
+finché c'è un incrocio, uno è rimovibile.
 
-Il viceversa è \emph{falso}: esistono reticoli completamente riducibili in cui due worldline
-si incontrano più volte, anche escludendo i gate doppi sullo stesso legame. Un criterio
-necessario e sufficiente resta aperto.
+\emph{Passo 2: un triangolo con un lato libero contiene un orecchio.} Chiamiamo
+\emph{triangolo} $(X;E_1,E_2)$ la regione $T$ delimitata da $\sigma_1[X,E_1]$,
+$\sigma_2[X,E_2]$ e da un arco di bordo $\beta$ fra $E_1$ ed $E_2$, e \emph{orecchio} un
+triangolo i cui due lati non contengono altri incroci. Se il lato $\sigma_1(X,E_1]$ è libero,
+$T$ contiene un orecchio con gli estremi in $\beta$. Per induzione sul numero di incroci in
+$T$: se anche $\sigma_2(X,E_2]$ è libero, $T$ stesso è un orecchio. Altrimenti sia $Y$
+l'incrocio su $\sigma_2(X,E_2]$ più vicino a $E_2$ e $\rho$ l'altro filo per $Y$. Un ramo di
+$\rho$ entra in $T$; non può uscirne da $\sigma_1[X,E_1]$, che è libero, né da $\sigma_2$, che
+$\rho$ incontra una volta sola: finisce in un punto $E_\rho$ di $\beta$. Il triangolo
+$(Y;E_2,E_\rho)\subset T$ ha il lato $\sigma_2(Y,E_2]$ libero e non contiene $X$
+(Fig.~\ref{fig:pseudo}a).
+
+\emph{Passo 3: c'è un orecchio che non contiene giunzioni.} Sia $\sigma$ un filo con almeno
+un incrocio, $P,Q$ i suoi estremi e $\beta^{\pm}$ i due archi di bordo fra $P$ e $Q$. Siano
+$X_1$ l'incrocio su $\sigma$ più vicino a $P$, con il filo $\tau_1$, e $X_k$ il più vicino a
+$Q$, con il filo $\tau_k$. Poiché $\tau_1$ incontra $\sigma$ una volta sola, ha un estremo
+$E^{\pm}$ su ciascun $\beta^{\pm}$; allo stesso modo $\tau_k$ ha estremi $F^{\pm}$. I quattro
+triangoli $(X_1;P,E^{\pm})$ e $(X_k;Q,F^{\pm})$ hanno un lato libero. Se l'arco di bordo di uno
+di essi non contiene né $J_1$ né $J_2$, il passo~2 dà un orecchio con i due estremi sullo
+stesso arco: un incrocio rimovibile. Altrimenti ognuno dei quattro archi contiene una
+giunzione; le giunzioni sono due, quindi una sta su $\beta^+$, sia fra $P$ ed $E^+$ sia fra
+$Q$ ed $F^+$, e l'altra allo stesso modo su $\beta^-$. L'ordine lungo $\beta^{\pm}$ è allora
+$P,F^{\pm},J,E^{\pm},Q$. Ma così $\tau_k$ separa $X_1$ dai due estremi di $\tau_1$, e $\tau_1$
+dovrebbe incontrare $\tau_k$ due volte (Fig.~\ref{fig:pseudo}b): assurdo.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92, line cap=round, line join=round, font=\footnotesize]
+% ---------------- (a) passo 2
+\begin{scope}
+\fill[colA!10] (0.5,0) -- (3,3) -- (5.5,0) -- cycle;
+\fill[colA!28] (4.5,1.2) -- (5.5,0) -- (3.2,0) -- cycle;
+\draw[colA, line width=2.2pt] (-0.3,0) -- (6.5,0);
+\draw[inchiostro, line width=0.9pt] (0.5,0) -- (3.75,3.9);
+\draw[inchiostro, line width=0.9pt] (5.5,0) -- (2.25,3.9);
+\draw[inchiostro, line width=0.9pt] (3.2,0) -- (6.0,2.585);
+\draw[tenue, line width=0.9pt] (2.0,0) -- (4.5,3.0);
+\foreach \p in {(3,3),(4.5,1.2),(3.75,2.1)} \fill[inchiostro] \p circle (1.6pt);
+\foreach \p in {(0.5,0),(5.5,0),(3.2,0),(2.0,0)} \fill[white, draw=inchiostro, line width=0.6pt] \p circle (1.8pt);
+\node[left] at (2.88,3.0) {$X$};
+\node[right] at (4.6,1.15) {$Y$};
+\node[below] at (0.5,-0.05) {$E_1$};
+\node[below] at (5.5,-0.05) {$E_2$};
+\node[below] at (3.2,-0.05) {$E_\rho$};
+\node[left] at (1.25,1.15) {$\sigma_1$};
+\node[right] at (2.55,3.75) {$\sigma_2$};
+\node[right] at (5.95,2.6) {$\rho$};
+\node at (2.75,1.35) {$T$};
+\node at (4.4,0.42) {$T'$};
+\node[colA] at (-0.1,0.28) {$\beta$};
+\node at (3,-1.55) {(a)};
+\end{scope}
+% ---------------- (b) passo 3
+\begin{scope}[xshift=10.6cm, yshift=1.55cm]
+\def\R{2.25}
+\draw[colA, line width=2.2pt] (90:\R) arc (90:270:\R);
+\draw[colB, line width=2.2pt] (-90:\R) arc (-90:90:\R);
+\draw[inchiostro, line width=0.9pt] (180:\R) -- (0:\R);
+\draw[inchiostro, line width=0.9pt] (48:\R) .. controls (0.2,1.3) and (-1.15,0.6) .. (-1.15,0) .. controls (-1.15,-0.6) and (0.2,-1.3) .. (-48:\R);
+\draw[inchiostro, line width=0.9pt] (132:\R) .. controls (-0.2,1.3) and (1.15,0.6) .. (1.15,0) .. controls (1.15,-0.6) and (-0.2,-1.3) .. (-132:\R);
+\fill[inchiostro] (-1.15,0) circle (1.6pt) (1.15,0) circle (1.6pt);
+\draw[colB!80!black, line width=0.8pt] (0,1.02) circle (4.2pt) (0,-1.02) circle (4.2pt);
+\foreach \a in {180,0,48,-48,132,-132} \fill[white, draw=inchiostro, line width=0.6pt] (\a:\R) circle (1.8pt);
+\fill[inchiostro] (90:\R) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+\fill[inchiostro] (-90:\R) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+\node[left] at (180:\R+0.05) {$P$};
+\node[right] at (0:\R+0.05) {$Q$};
+\node[above right] at (48:\R) {$E^+$};
+\node[below right] at (-48:\R) {$E^-$};
+\node[above left] at (132:\R) {$F^+$};
+\node[below left] at (-132:\R) {$F^-$};
+\node[above] at (90:\R+0.05) {$J_1$};
+\node[below] at (-90:\R-0.05) {$J_2$};
+\node[below left] at (-1.15,0) {$X_1$};
+\node[below right] at (1.15,0) {$X_k$};
+\node[above] at (-1.75,0) {$\sigma$};
+\node at (0.72,1.66) {$\tau_1$};
+\node at (-0.72,1.66) {$\tau_k$};
+\node[colA] at (157:\R+0.3) {$a$};
+\node[colB] at (23:\R+0.3) {$b$};
+\node at (0,-3.1) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{Dimostrazione del Teorema~\ref{teo:pseudo}. (a) Passo 2: il lato $\sigma_1$ di $T$
+è libero; il filo $\rho$ che taglia l'altro lato nel punto più vicino a $E_2$ deve finire sul
+bordo, e $T'$ ha di nuovo un lato libero. (b) Passo 3: se tutti e quattro i triangoli
+appoggiati a $\sigma$ contengono una giunzione, $\tau_1$ e $\tau_k$ si incontrano due volte
+(cerchi).}\label{fig:pseudo}
+\end{figure}
+
+\paragraph{Che cosa dice in più.}
+\begin{itemize}
+\item \emph{Regioni e giunzioni qualsiasi.} Il teorema non usa né la forma a diamante né la
+periodicità. Per questi reticoli la membrana di entanglement fra due punti qualsiasi è una
+geodetica: $N_{ab}(J_1,J_2)$ è il numero di worldline che separano $J_1$ da $J_2$, e
+\eqref{eq:elt629} ne è il caso rettilineo. Copre anche geometrie casuali di linee non rette,
+oltre a quelle di Kasim e Prosen~\cite{KP23} che la tesi cita in \thesis{§6.6}.
+\item \emph{In questa forma vale il viceversa.} Se due worldline si incontrano due volte, in
+un disco che contiene la lente fra loro si possono scegliere le giunzioni in modo che una
+abbia i due estremi su $a$ e l'altra su $b$: le loro gambe portano sempre stati diversi e
+nessuno dei due incroci si rimuove. Quindi un reticolo è riducibile \emph{per ogni regione e
+ogni coppia di giunzioni} se e solo se le sue worldline formano un arrangiamento di
+pseudo-rette. Ristretta ai diamanti, la completa riducibilità è una richiesta più debole
+(§\ref{sec:coppie}).
+\item \emph{Nel linguaggio di} \thesis{§6.5}: per gli arrangiamenti di pseudo-rette il link
+associato si scioglie sempre con le sole mosse consentite.
+\end{itemize}
+
+\paragraph{Verifica} (\file{pseudoline.py}, \file{pairwise.py}). I $7+77+683=767$ reticoli
+di pseudo-rette fra i $24\,855$ base gate del censimento con $N=2,3,4$ sono tutti
+completamente riducibili. In più, $560\,000$ circuiti casuali in cui due worldline si
+incontrano al più una volta (fino a $14$ fili e $91$ gate), con le due giunzioni in posizione
+casuale sul bordo: tutti riducibili.
+
+\subsection{Oltre le pseudo-rette}\label{sec:coppie}
+Esistono reticoli completamente riducibili in cui due worldline si incontrano più volte
+(nel censimento con $N=3$: $378$ su $455$). La tesi affronta il caso generale inserendo
+«difetti» in un circuito di SWAP e catalogando i diagrammi irriducibili
+\thesis{§6.3.1}. Nel linguaggio dei fili le sue due ostruzioni più semplici sono proprietà
+di una \emph{coppia} di worldline: \thesis{(6.17)} è una worldline $a$--$a$ che ne incontra
+una $b$--$b$; \thesis{(6.19)(i)} è una che va da $a$ a $b$ e una che va da $b$ ad $a$ che si
+incontrano almeno tre volte. Insieme equivalgono a una condizione sola:
+\begin{quote}
+\emph{ogni coppia di worldline, presa da sola, è riducibile.}
+\end{quote}
+È necessaria perché togliere fili a un diagramma riducibile lo lascia riducibile: la regola
+(R) guarda solo gli incroci residui lungo due fili. Ed è esplicita: due worldline monotone nel
+tempo che si incontrano $k\ge2$ volte hanno gli incroci nello stesso ordine, il primo si
+rimuove solo dal basso e l'ultimo solo dall'alto, quindi la coppia è riducibile se e solo se
+le due worldline entrano dallo stesso lato inferiore del diamante oppure escono dallo stesso
+lato superiore.
+
+Le altre ostruzioni della tesi, \thesis{(6.19)(ii), (6.22)--(6.24)}, coinvolgono più di due
+worldline, e ce ne sono con un numero arbitrario di difetti. Il meccanismo più semplice è
+quello di due lenti che si bloccano a vicenda: tre fili e due gate doppi sovrapposti, il
+primo sui fili $(2,3)$ e il secondo sui fili $(1,2)$, con stati $(b,b,a)$ in basso e
+$(b,a,a)$ in alto. La lente inferiore si rimuove solo dall'alto, quella superiore solo dal
+basso, e il filo~$2$ le attraversa entrambe: ciascuna aspetta l'altra, benché ogni coppia da
+sola sia riducibile.
+
+Quanto pesano le ostruzioni a più worldline (\file{pairwise.py})? Su $1075$ diagrammi del
+censimento con $N=2$, $633$ sono riducibili, $240$ hanno una coppia ostruita e $202$ sono
+irriducibili senza alcuna coppia ostruita; per $N=3$ questi ultimi sono $8247$ su $47\,840$.
+Non sono dunque casi rari. In nessun caso un diagramma con una coppia ostruita è riducibile.
+
+Per i reticoli che non sono di pseudo-rette un criterio necessario e sufficiente deve quindi
+tenere conto dell'ordine in cui le lenti si sciolgono, che è ciò che fa l'algoritmo di
+riduzione. Questo problema resta aperto.
 
 \subsection{Quench da coppie di Bell}\label{sec:quench}
 La tesi lascia aperta la dinamica dopo un quench nei reticoli completamente riducibili
@@ -776,6 +1091,145 @@ worldline del circuito di SWAP, finiscono uno in $A$ e uno fuori. L'entanglement
 diagramma si riduce, $S_2$ e $S_{\rm vN}$ coincidono con $N_{ab}$ a sei cifre; quando non si
 riduce i valori sono non interi e dipendono dal gate.
 
+\medskip\noindent\textbf{Quali stati sono risolubili.}\enspace Stati iniziali risolubili sono
+noti per i circuiti dual-unitari~\cite{PBCP20}, per i DU2~\cite{FKB24} e per un modello
+tri-unitario~\cite{LH23}; per i reticoli della tesi sono solo attesi. Per i reticoli di
+pseudo-rette la risposta è completa. Una coppia di Bell unisce due worldline in un unico filo ripiegato, con entrambi gli
+estremi sulla fetta finale; in ogni coppia chiamiamo $\ell$ il membro di sinistra e $r$ quello
+di destra.
+
+\begin{teorema}[stati risolubili]\label{teo:quench}
+In un reticolo le cui worldline si incontrano a due a due al più una volta, sia lo stato
+iniziale un prodotto di coppie di Bell fra fili qualsiasi. Per ogni tempo $t$ sono
+equivalenti:
+\begin{enumerate}
+\item per ogni posizione del taglio, il diagramma dell'entropia di una semiretta al tempo $t$
+è completamente riducibile;
+\item fino al tempo $t$ nessun membro di sinistra ha incontrato un membro di destra partito
+alla sua destra: nessun gate del circuito di SWAP ha un $\ell$ sull'ingresso sinistro e un
+$r$ sull'ingresso destro.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+$(2)\Rightarrow(1)$: \emph{le coppie di Bell si aprono in incroci nel passato}
+(Fig.~\ref{fig:unfold}). Prolunghiamo le worldline sotto la fetta iniziale, in una striscia
+fittizia, facendo incrociare una volta ogni $\ell$ con ogni $r$ partito alla sua destra, e
+nient'altro: basta portare tutti gli $r$ a sinistra di tutti gli $\ell$ senza cambiare
+l'ordine degli $r$ fra loro né degli $\ell$ fra loro, e una parola ridotta di questa
+permutazione dà esattamente quegli incroci. Sul fondo diamo lo stato $a$ della semiretta
+sinistra agli estremi degli $r$, che stanno a sinistra, e $b$ agli estremi degli $\ell$. Per
+l'ipotesi (2) il diagramma esteso è ancora una famiglia di archi che si incrociano a due a
+due al più una volta, e il suo bordo è diviso in due archi: per il
+Teorema~\ref{teo:pseudo} è completamente riducibile.
+
+Ogni sequenza di rimozioni nel diagramma esteso ne induce una valida in quello vero. Nel
+diagramma vero una gamba che scende lungo $r$ risale lungo il partner $\ell$: porta lo stato
+dell'estremo superiore di $\ell$ non appena $\ell$ non ha più incroci. In quello esteso la
+stessa gamba prosegue lungo il prolungamento di $r$ e porta $a$ non appena ne sono rimossi
+gli incroci, fra cui $X_{\ell r}$ con il prolungamento di $\ell$. Ma finché più in alto, su
+$r$, resta un incrocio, $X_{\ell r}$ si rimuove solo dall'angolo fra il ramo inferiore di $r$,
+che porta $a$, e il ramo superiore di $\ell$: occorre che $\ell$ sia tutto libero e finisca
+su $a$. È la condizione del diagramma vero, con lo stesso stato. Scambiando i ruoli di $\ell$
+e $r$, e di $a$ e $b$, si tratta l'altro caso.
+
+$(1)\Rightarrow(2)$: se un $\ell$ ha incontrato il proprio partner, per il taglio fra i due
+al tempo $t$ il filo ripiegato va da $a$ a $b$ e incrocia sé stesso: i due rami sotto
+l'incrocio sono collegati fra loro e non portano mai uno stato, quelli sopra portano stati
+diversi. Se nessuna coppia si è incrociata ma un $\ell$ ha incontrato l'$r$ di un'altra coppia
+partito alla sua destra, al tempo $t$ le due coppie stanno una interamente a sinistra
+dell'altra: per il taglio fra loro una è $a$--$a$, l'altra $b$--$b$, e il loro incrocio non
+si rimuove mai.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.86, line cap=round, line join=round, font=\footnotesize]
+\newcommand{\sopra}{%
+  \draw[colA, line width=2.2pt] (-0.6,3) -- (2.6,3);
+  \draw[colB, line width=2.2pt] (2.6,3) -- (7.6,3);
+  \draw[inchiostro, line width=0.9pt] (1.0,0) -- (-0.05,3) (1.8,0) -- (3.15,3) (3.0,0) -- (1.5,3)
+     (3.8,0) -- (4.4,3) (5.0,0) -- (3.95,3) (5.8,0) -- (7.15,3);
+  \fill[inchiostro] (2.368,1.263) circle (1.6pt) (4.236,2.182) circle (1.6pt);
+  \fill[inchiostro] (2.6,3) ++(-0.08,-0.08) rectangle ++(0.16,0.16);
+  \draw[inchiostro, line width=0.5pt] (2.6,3.08) -- (2.6,3.62);
+  \node[above] at (2.6,3.6) {taglio};
+  \node[colA, left] at (-0.65,3) {$a$};
+  \node[colB, right] at (7.65,3) {$b$};
+  \foreach \x/\n in {-0.05/\ell_1, 1.5/\ell_2, 3.2/r_1, 3.88/\ell_3, 4.47/r_2, 7.15/r_3} \node[above] at (\x,3.05) {$\n$};}
+% (a) diagramma vero
+\begin{scope}
+\draw[tenue, line width=0.5pt, dashed] (-0.6,0) -- (7.6,0);
+\sopra
+\foreach \x in {1.0,3.0,5.0}
+  \draw[inchiostro, line width=0.9pt] (\x,0) .. controls (\x,-0.5) and (\x+0.8,-0.5) .. (\x+0.8,0);
+\node[tenue, right] at (6.6,-0.25) {$t=0$};
+\node at (3.5,-3.0) {(a) diagramma vero: coppie di Bell};
+\end{scope}
+% (b) diagramma esteso
+\begin{scope}[xshift=9.3cm]
+\draw[tenue, line width=0.5pt, dashed] (-0.6,0) -- (7.6,0);
+\sopra
+\draw[colA, line width=2.2pt] (-0.6,-2) -- (3.4,-2);
+\draw[colB, line width=2.2pt] (3.4,-2) -- (7.6,-2);
+\draw[inchiostro!55, line width=0.9pt] (1.8,0) -- (0.6,-2) (3.8,0) -- (1.6,-2) (5.8,0) -- (2.6,-2)
+   (1.0,0) -- (4.2,-2) (3.0,0) -- (5.2,-2) (5.0,0) -- (6.2,-2);
+\fill[inchiostro!55] (2.659,-1.037) circle (1.4pt) (3.4,-1.5) circle (1.4pt) (4.141,-1.037) circle (1.4pt);
+\foreach \x in {1.582,3.4,5.218} \draw[inchiostro, fill=white, line width=0.8pt] (\x,-0.727) circle (2.4pt);
+\node[colA, left] at (-0.65,-2) {$a$};
+\node[colB, right] at (7.65,-2) {$b$};
+\foreach \x/\n in {0.6/r_1, 1.6/r_2, 2.6/r_3, 4.2/\ell_1, 5.2/\ell_2, 6.2/\ell_3} \node[below] at (\x,-2.05) {$\n$};
+\node[tenue, right] at (6.6,-0.25) {$t=0$};
+\node at (3.5,-3.0) {(b) diagramma esteso: incroci nel passato};
+\end{scope}
+\end{tikzpicture}
+\caption{L'idea del Teorema~\ref{teo:quench}. (a) Tre coppie di Bell e le loro worldline;
+i membri di sinistra $\ell_i$ non incontrano mai membri di destra partiti alla loro destra.
+(b) Ogni coppia è sostituita da un incrocio nel passato (cerchi vuoti); gli $r$ finiscono a
+sinistra con lo stato $a$, gli $\ell$ a destra con lo stato $b$. Il diagramma esteso è un
+arrangiamento di pseudo-rette con il bordo diviso in due archi, e la sua riduzione
+(Teorema~\ref{teo:pseudo}) si trasporta al diagramma vero.}\label{fig:unfold}
+\end{figure}
+
+\begin{cor}[reticoli periodici]\label{cor:quench}
+In un reticolo periodico di pseudo-rette, uno stato periodico di coppie di Bell è risolubile
+per ogni semiretta e a ogni tempo se e solo se esiste una velocità $v^*$ tale che
+$v_\ell\le v^*\le v_r$ in ogni coppia. In tal caso:
+\begin{enumerate}
+\item $v^*$ è una mediana delle velocità delle worldline;
+\item la velocità di crescita dell'entanglement, per taglio e in unità di $N\ln d$ per strato,
+è $\cE(v^*)=\min_v\cE(v)$, la stessa per tutti gli stati risolubili;
+\item stati risolubili esistono per ogni reticolo di pseudo-rette.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+In un reticolo periodico di pseudo-rette due worldline con la stessa velocità media non si
+incontrano mai, perché la loro distanza è periodica e cambierebbe segno infinite volte; due
+con velocità diverse si incontrano esattamente una volta, nel futuro se e solo se la più
+veloce parte a sinistra. Per invarianza per traslazione ogni tipo di $\ell$ ha alla sua
+destra ogni tipo di $r$, quindi la condizione (2) a tutti i tempi è
+$\max v_\ell\le\min v_r$. Ogni coppia contribuisce
+$\tfrac12(v_r-v_\ell)=\tfrac12\big(|v_r-v^*|+|v_\ell-v^*|\big)$ coppie tagliate per strato; la
+somma sulle $N$ coppie di una cella è $\tfrac12\sum_i|v_i-v^*|=N\,\cE(v^*)$ per la
+\eqref{eq:elt629}, e $\cE$ è minima sulle mediane. Per l'esistenza: scelta una mediana, si
+chiamino $\ell$ gli $N$ fili più lenti di ogni cella e $r$ gli altri, e si accoppi ogni $r$
+con l'$\ell$ libero più vicino alla sua sinistra, come parentesi; con densità uguali ogni
+filo trova il partner.
+\end{proof}
+
+\noindent In parole: nel riferimento che si muove a velocità $v^*$ i due membri di ogni
+coppia si allontanano. Sono coppie di quasi-particelle emesse da un punto comune nel passato,
+e l'unfolding rende letterale questa immagine.
+
+\paragraph{Verifica} (\file{quench\_theorem.py}). La condizione (2) è stata confrontata con la
+riduzione esplicita per ogni $t\le T$ e ogni posizione del taglio: sugli otto reticoli di
+pseudo-rette con nome ($2726$ stati periodici, $T\le12$) e su tutti i reticoli di
+pseudo-rette del censimento con $N=2$ ($7$ reticoli, $84$ stati) e $N=3$ ($77$ reticoli,
+$6930$ stati, di cui $1063$ risolubili fino a $T=6$): nessuna discrepanza, e ogni reticolo ha
+almeno uno stato risolubile. Lo stesso per $7485$ stati non periodici, ottenuti riaccoppiando
+a caso alcuni fili di stati risolubili ($2998$ restano risolubili).
+
 Scansione sistematica (\file{quench\_scan.py}): per ogni reticolo, tutti gli accoppiamenti
 di Bell invarianti per traslazione di periodo $2N$ fili (ogni accoppiamento perfetto di una
 finestra di $2N$ fili, per ogni posizione della finestra); $A$ è metà di un anello abbastanza
@@ -784,23 +1238,32 @@ per ogni $t\le T$.
 
 \input{tab_quench.tex}
 
-\noindent Tre fatti:
+\noindent Il Corollario~\ref{cor:quench} spiega le tre regolarità della Tabella~\ref{tab:quench}:
 \begin{enumerate}
 \item \textbf{La velocità di crescita esatta è $\min_v\cE(v)$, non $\cE(0)$.} I due valori
 coincidono nei reticoli simmetrici per riflessione, ma differiscono in quelli asimmetrici:
 $\tfrac13$ contro $\tfrac12$ per \thesis{(C.11)}, $\tfrac59$ contro $\tfrac23$ per
 $\{-1,-\tfrac13,1\}$. È la previsione della teoria di membrana con estremo libero sulla
-fetta iniziale~\cite{JHN18}, qui verificata esattamente. La tesi identifica $\vE\equiv\cE(0)$
+fetta iniziale~\cite{JHN18}, qui un risultato esatto. La tesi identifica $\vE\equiv\cE(0)$
 \thesis{(1.86)}, corretto solo con simmetria di riflessione.
 \item Tutti gli accoppiamenti risolubili di un dato reticolo danno la stessa velocità.
-\item Gli stati risolubili esistono per ogni reticolo completamente riducibile provato, ma
-sono pochi e in genere non a primi vicini ($12$ su $840$ per 4-pyramid e 4-rocket, $72$ su
-$9450$ per il 5-ray). Anche il 3-pyramid, che non è completamente riducibile per
-l'entanglement operatoriale lungo $v=0$, ammette quench risolubili.
+\item Gli stati risolubili esistono sempre, ma sono pochi e in genere non a primi vicini
+($12$ su $840$ per 4-pyramid e 4-rocket, $72$ su $9450$ per il 5-ray): sono gli
+accoppiamenti «a parentesi» fra la metà lenta e la metà veloce delle worldline.
 \end{enumerate}
-Per un blocco finito la riducibilità si perde quando i coni di luce dei due tagli si
-sovrappongono, se $\min\cE<1$: è la finestra in cui, come nota la tesi per i triunitari
-\thesis{§5.1}, la dinamica dipende dal gate.
+Il 3-pyramid non è un reticolo di pseudo-rette e sta fuori dal teorema; ammette comunque
+quench risolubili, pur non essendo completamente riducibile per l'entanglement operatoriale
+lungo $v=0$.
+
+\paragraph{Blocchi finiti.} Per un blocco finito il bordo del diagramma esteso ha quattro
+archi e il Teorema~\ref{teo:pseudo} non si applica. La riducibilità si perde appena una
+coppia interamente esterna al blocco incontra una coppia interamente interna: negli esempi
+succede quando i coni di luce dei due tagli si sovrappongono, se $\min\cE<1$. È la finestra
+in cui, come nota la tesi per i triunitari \thesis{§5.1}, la dinamica dipende dal gate. Fa
+eccezione il brickwork DU con coppie a primi vicini: lì già i fili ripiegati si incontrano a
+due a due al più una volta, il Teorema~\ref{teo:pseudo} si applica direttamente e ogni blocco
+è risolubile a ogni tempo, come è noto per gli stati iniziali risolubili dei circuiti
+dual-unitari~\cite{PBCP20} (\file{quench\_strands.py}).
 
 \subsection{Sulla «quasiparticle picture» $\cE''=2n(v)$}
 La proposta \thesis{(6.37)--(6.38)} per circuiti generici è, così com'è, un'identità: ogni
@@ -936,9 +1399,10 @@ degli orbitali sono nulli.
 \section{Anticoncentrazione e magia nei circuiti risolubili su qubit}\label{sec:magia}
 
 La tesi indica anticoncentrazione, unitary design e nonstabilizerness nei circuiti
-completamente riducibili come questioni aperte \thesis{§6.6}. Per la magia nei circuiti
-dual-unitari esiste un risultato esatto nel modello XXZ~\cite{LK24}; quanto segue è solo
-numerica esplorativa. Una prima osservazione
+completamente riducibili come questioni aperte \thesis{§6.6}. Per i circuiti
+dual-unitari esistono già risultati: l'emergere della distribuzione di Porter--Thomas nel
+kicked Ising auto-duale, con tempi indipendenti dalla taglia~\cite{CDT25}, e la magia nel
+modello XXZ~\cite{LK24}. Quanto segue è solo numerica esplorativa. Una prima osservazione
 strutturale: la probabilità di collisione mediata sulle basi locali è
 $\overline{\sum_xp(x)^2}=(q+1)^{-L}\sum_{A\subseteq[L]}\tr\rho_A^2$, e per sottoinsiemi
 \emph{non contigui} i diagrammi non sono completamente riducibili. Se lo fossero tutti, il
@@ -998,17 +1462,21 @@ così com'è scritta, darebbe varianza $2Dt$.
 %======================================================================
 \section{Cosa resta aperto}\label{sec:aperto}
 \begin{itemize}
-\item \textbf{Cap.~2.} Dimostrare la validità della proiezione su MCS nel limite denso;
-calcolare la correzione $O(z_1^2)$ all'autovalore subleading; estendere la
-Prop.~\ref{prop:walk} alla parità dispari e agli OTOC di ordine superiore.
+\item \textbf{Cap.~2.} Dimostrare l'ipotesi (J) del §\ref{sec:jordan}, cioè che l'autovalore
+subleading della LCTM ha un solo blocco di Jordan (congettura di~\cite{Hua23}); dimostrare la
+normalizzazione $a(1)=1$; calcolare $c(v)$, e quindi $\vB$, in forma chiusa o almeno
+perturbativamente in $z_1$; capire dove i passi smettono di essere positivi. Estendere il
+tutto alla parità dispari e agli OTOC di ordine superiore.
 \item \textbf{Cap.~3.} $\delta_\infty$ nei circuiti integrabili \emph{interagenti}: i dati
 della tesi a $L=12$ restano gli unici; servono settori $U(1)$ fino a $L\simeq16$--$18$.
 Esponente della trasmissione media nella catena a hopping casuale.
 \item \textbf{Cap.~4.} Dimostrare la congettura sul rango per $q\ge4$ (per $q=3$
 vedi~\cite{WSS26}; la Prop.~\ref{prop:du2} è un possibile punto di partenza); $\vE$ esatto nei
 circuiti DU$k\ge3$.
-\item \textbf{Cap.~6.} Criterio necessario e sufficiente per la completa riducibilità;
-dimostrazione del criterio delle pseudo-rette; spectral form factor e tempo di Thouless.
+\item \textbf{Cap.~6.} Criterio necessario e sufficiente per la completa riducibilità dei
+reticoli che non sono di pseudo-rette: non può essere una condizione sulle sole coppie di
+worldline (§\ref{sec:coppie}). Stati risolubili per blocchi finiti e nei reticoli non
+di pseudo-rette (il 3-pyramid ne ha). Spectral form factor e tempo di Thouless.
 \item \textbf{Cap.~7.} Gate FDU3 con $\vE$ dipendente dall'indice di Rényi; le famiglie extra
 viste nello spazio tangente \thesis{§7.3.3}. La dimensione locale minima per quattro o cinque
 raggi è $q=4$: per $q=2,3$ sono esclusi da~\cite{WSS26}, per $q=4$ ci sono gli esempi della
@@ -1025,12 +1493,12 @@ nettamente diversi fra loro.
 \toprule
 File & Contenuto\\
 \midrule
-\file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py} & §\ref{sec:otoc}\\
+\file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py} & §\ref{sec:otoc}\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
-\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{quench.py}, \file{quench\_scan.py} & §\ref{sec:reticoli}\\
+\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_strands.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
 \file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
-\file{plot\_otoc.py}, \file{plot\_notes.py}, \file{make\_tables.py} & figure e tabelle\\
+\file{plot\_otoc.py}, \file{plot\_notes.py}, \file{plot\_jordan.py}, \file{make\_tables.py} & figure e tabelle\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1042,6 +1510,9 @@ non sono nel repository e si rigenerano con \file{search\_hierarchy.py} e i semi
 \begin{thebibliography}{99}\small
 \bibitem[T]{T} M.~A.~Rampp, \emph{Exact Solutions of Quantum Many-Body Dynamics with Unitary
 Circuits}, tesi di dottorato, TU Dresden (2026).
+\bibitem{CDT25} P.~W.~Claeys, G.~De Tomasi, \emph{Fock-space delocalization and the emergence
+of the Porter--Thomas distribution from dual-unitary dynamics},
+Phys.\ Rev.\ Lett.\ \textbf{134}, 050405 (2025).
 \bibitem{Fis94} D.~S.~Fisher, \emph{Random antiferromagnetic quantum spin chains},
 Phys.\ Rev.\ B \textbf{50}, 3799 (1994).
 \bibitem{FKB24} A.~Foligno, P.~Kos, B.~Bertini, \emph{Quantum information spreading in
@@ -1055,14 +1526,22 @@ J.\ Phys.\ A \textbf{56}, 025003 (2023).
 \bibitem{Key18} C.~von Keyserlingk, T.~Rakovszky, F.~Pollmann \emph{et al.}, \emph{Operator
 hydrodynamics, OTOCs, and entanglement growth in systems without conservation laws},
 Phys.\ Rev.\ X \textbf{8}, 021013 (2018).
+\bibitem{LH23} C.~Liu, W.~W.~Ho, \emph{Solvable entanglement dynamics in quantum circuits with
+generalized space-time duality}, arXiv:2312.12239 (2023).
 \bibitem{LOH22} L.~Leone, S.~F.~E.~Oliviero, A.~Hamma, \emph{Stabilizer Rényi entropy},
 Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022).
 \bibitem{LK24} J.~A.~Montañà López, P.~Kos, \emph{Exact solution of long-range stabilizer
 Rényi entropy in the dual-unitary XXZ model}, J.\ Phys.\ A \textbf{57}, 475301 (2024).
 \bibitem{NVH18} A.~Nahum, S.~Vijay, J.~Haah, \emph{Operator spreading in random unitary
 circuits}, Phys.\ Rev.\ X \textbf{8}, 021014 (2018).
+\bibitem{PBCP20} L.~Piroli, B.~Bertini, J.~I.~Cirac, T.~Prosen, \emph{Exact dynamics in
+dual-unitary quantum circuits}, Phys.\ Rev.\ B \textbf{101}, 094304 (2020).
+\bibitem{RMC23} M.~A.~Rampp, R.~Moessner, P.~W.~Claeys, \emph{From dual unitarity to generic
+quantum operator spreading}, Phys.\ Rev.\ Lett.\ \textbf{130}, 130402 (2023).
 \bibitem{RRC24} M.~A.~Rampp, S.~A.~Rather, P.~W.~Claeys, \emph{Entanglement membrane in
 exactly solvable lattice models}, Phys.\ Rev.\ Research \textbf{6}, 033271 (2024).
+\bibitem{RRC25} M.~A.~Rampp, S.~A.~Rather, P.~W.~Claeys, \emph{Solvable quantum circuits from
+spacetime lattices}, arXiv:2512.15871 (2025).
 \bibitem{RRC26} M.~A.~Rampp, S.~A.~Rather, P.~W.~Claeys, \emph{Infinite-level hierarchy of
 solvable quantum circuits}, arXiv:2606.23803 (2026).
 \bibitem{Som24} G.~M.~Sommers, S.~Gopalakrishnan, M.~J.~Gullans \emph{et al.},

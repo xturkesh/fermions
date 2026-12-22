@@ -8,7 +8,41 @@ verifica numerica riproducibile in questa cartella, (2) il **catalogo completo d
 aperti**, dichiarati o impliciti, capitolo per capitolo, e (3) una **classifica** di dove
 conviene investire.
 
-> **Aggiornamento.** Le note complete, con derivazioni, tabelle e figure, sono in
+> **Aggiornamento del 22 dicembre 2026: tre risultati nuovi.** Dettagli, dimostrazioni e
+> figure nelle note (§3.7, §5.3–5.5).
+>
+> 1. **OTOC, oltre la proiezione (§3.7 delle note).** La teoria proiettata su MCS è solo
+>    l'ordine più basso, ma la *struttura* a random walk è esatta. Sotto l'ipotesi che
+>    l'autovalore subleading `z_2` della light-cone transfer matrix abbia un solo blocco di
+>    Jordan (congettura di Huang–Li–Huse–Chan, arXiv:2308.16179), per `n` fissato
+>    `C(n,m) = 1 + [u^{n−1}] B̂(u) a(u)^m + O(|λ_3|^m)`, con `a(u) = z_2 + c^{⟨−1⟩}(u/q)` e
+>    `c` letta dalla catena di Jordan. Verificata a 12–15 cifre fino a `n = 5` per gate
+>    perturbati e per gate Haar lontani dal punto dual-unitario (qubit), e per un gate Haar su
+>    qutrit (`otoc_jordan.py`). Sul fronte l'errore è 10⁻⁶–10⁻¹² contro il 6–17% della teoria
+>    proiettata. Limiti: `a(1) = 1` è solo verificato numericamente; lontano dal punto DU
+>    alcuni "pesi" dei passi sono negativi; `n ≤ 5`.
+> 2. **Teorema delle pseudo-rette (§5.3).** Se due worldline qualsiasi del circuito di SWAP si
+>    incontrano al più una volta, il reticolo è completamente riducibile, per regioni di forma
+>    qualsiasi e per ogni posizione delle due giunzioni; in questa forma vale anche il
+>    viceversa. Dimostrazione in tre passi (mossa di "uncrossing", triangolo con un lato
+>    libero, argomento di separazione). Prima era una congettura con 767 casi di evidenza.
+> 3. **Stati iniziali risolubili (§5.5).** Nei reticoli di pseudo-rette, uno stato di coppie
+>    di Bell è risolubile per ogni semiretta al tempo `t` **se e solo se** fino a `t` nessun
+>    membro di sinistra di una coppia ha incontrato un membro di destra partito alla sua
+>    destra. Per stati periodici: esiste `v*` con `v_ℓ ≤ v* ≤ v_r` in ogni coppia. Ne seguono
+>    come corollari la velocità `min_v E(v)` (uguale per tutti gli stati risolubili) e
+>    l'esistenza di stati risolubili per ogni reticolo di pseudo-rette. La dimostrazione apre
+>    ogni coppia di Bell in un incrocio nel passato e applica il risultato del punto 2. Verifica: 0
+>    discrepanze su 9740 stati periodici e 7485 non periodici, per ogni taglio e ogni tempo
+>    (`quench_theorem.py`).
+>
+> Controllo di sovrapposizione: l'articolo che corrisponde al Cap. 6 (arXiv:2512.15871) non
+> contiene 2 e 3; Rampp–Moessner–Claeys (PRL 130, 130402) e Huang et al. non contengono 1
+> (i primi hanno il limite di difetti diluiti, i secondi la struttura a blocchi e le
+> congetture sul blocco di Jordan). Le ostruzioni a coppie del §5.4 delle note sono invece i
+> diagrammi irriducibili a 1 e 2 difetti della tesi (§6.3.1), non un risultato nuovo.
+
+> **Aggiornamento precedente.** Le note complete, con derivazioni, tabelle e figure, sono in
 > [`notes/note.pdf`](notes/note.pdf) (sorgente `notes/note.tex`) e sostituiscono questo file
 > dove i due differiscono. Rispetto a quanto scritto sotto, le note aggiungono:
 >
@@ -330,7 +364,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 | # | problema | dove | stato nella tesi | valutazione |
 |---|---|---|---|---|
 | 1 | somma su tutti i passi del path integral | App. A.2.4 | fattore combinatorio ignoto | **risolto**, §1.1 |
-| 2 | validità della proiezione su MCS nel limite denso | §2.2.1 | "we expect" | verificata per q = 2 (§1.1); estendere a q = 3 e a più gate: **A** |
+| 2 | validità della proiezione su MCS nel limite denso | §2.2.1 | "we expect" | la proiezione è l'ordine più basso; la struttura esatta è nel §3.7 delle note, sotto l'ipotesi di un solo blocco di Jordan. Restano: dimostrare l'ipotesi e `a(1) = 1`: **B** |
 | 3 | densità dei gate "maximally chaotic" per la LCTM a due copie | §2.1.1 | non dimostrata (solo una copia, [FB25]) | **C** |
 | 4 | gap O(ε²) e stabilità della degenerazione dell'autovalore subleading lontano da DU | §2.2, §2.4 | osservazione numerica | **B**: confrontare `1 − z_1` con l'autovalore esatto della LCTM, già calcolabile con `LCTM.apply` |
 | 5 | OTOC di ordine superiore con struttura spaziale | §2.4 | aperto, "of particular interest" | **B**: stessa proiezione con MCS a k repliche |
@@ -371,7 +405,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 
 | # | problema | dove | stato | valutazione |
 |---|---|---|---|---|
-| 23 | enumerazione dei reticoli completamente riducibili e dei diagrammi N-body irriducibili | §6.3, §6.6 | aperto | censimento fino a N = 5 (§1.3); criterio necessario e sufficiente: **B** |
+| 23 | enumerazione dei reticoli completamente riducibili e dei diagrammi N-body irriducibili | §6.3, §6.6 | aperto | censimento fino a N = 5 (§1.3); **teorema delle pseudo-rette** (note §5.3); criterio necessario e sufficiente fuori da quella classe: **B** |
 | 24 | `E''(v) = 2 n(v)` per circuiti generici | §6.4.2 | proposta | **così com'è è un'identità**: ogni E convessa con `E = |v|` oltre `v_B` si scrive come `∫ n(v')|v − v'| dv'` con `n = E''/2`, e la normalizzazione segue da `E'(±v_B) = ±1`. Per Haar dà `n(v) = 1/[2 ln q (1 − v²)]`. Serve una definizione operativa indipendente di `n(v)`: **B** |
 | 25 | tempo di Thouless nullo, effetto pari/dispari nel Kagome su qubit | §6.4.4 | solo numerica (N = 6–12), nessuna prova | **B** |
 | 26 | **anticoncentrazione, unitary design, nonstabilizerness**, quench da stati risolubili | §6.6 | aperto | **A/B**: frame potential e IPR sono quantità con bordi di permutazione, quindi completamente riducibili sugli stessi reticoli |
@@ -386,7 +420,7 @@ numerica seria o un'idea analitica; **C** = difficile o di natura matematica.
 | 30 | esistenza di gate FDUk su qubit, dimensione minima | §7.3.2, §7.4 | aperto | **chiuso** da arXiv:2612.13676: per q = 2, 3 solo gate con DU2 da un lato (§1.2); quattro o cinque raggi richiedono q ≥ 4 |
 | 31 | gate FDU3 con `v_E` dipendente dall'indice di Rényi | §7.2.1 | nessuno noto | **B** |
 | 32 | famiglie extra a 1 e 3 parametri viste nello spazio tangente | §7.3.3 | non identificate | **A/B**: seguire le direzioni tangenti e misurare `v_E^(α)` |
-| 33 | quench da stati risolubili, SFF, deep thermalization | §7.4 | aperto | **B** |
+| 33 | quench da stati risolubili, SFF, deep thermalization | §7.4 | aperto | quench: **risolto** per i reticoli di pseudo-rette (note §5.5); SFF e deep thermalization: **B** |
 | 34 | principio organizzatore delle condizioni tipo (7.41); condizione locale ⟺ reticolo risolubile? | §7.4 | aperto | il censimento di §1.3 fornisce i dati: ogni reticolo trovato va testato contro DUk e DU\*k. **B** |
 
 Nota editoriale: nel PDF depositato quasi tutti i riferimenti incrociati compaiono come "??".
@@ -423,6 +457,9 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 | `hierarchy.py` | condizioni DU, DUk, DU\*k come mappe su operatori, per ogni q |
 | `search_hierarchy.py`, `classify_q2.py`, `clifford_q2.py`, `appendixC_gates.py`, `qubit_fdu3.py`, `lattice_gates.py` | §1.2 |
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
+| `pairwise.py` | teorema delle pseudo-rette su circuiti casuali con giunzioni qualsiasi; ostruzioni a coppie (note §5.3–5.4) |
+| `quench.py`, `quench_scan.py`, `quench_theorem.py`, `quench_strands.py` | quench da coppie di Bell e criterio esatto per gli stati risolubili (note §5.5) |
+| `otoc_jordan.py`, `plot_jordan.py` | struttura esatta dell'OTOC dalla catena di Jordan della LCTM (note §3.7) |
 | `search_du2_rank.py` | §1.4 |
 | `hp_free_fermions.py` | §1.5 |
 | `*.log`, `census_*.json`, `otoc_check_results.json`, `fig_otoc_check.png` | risultati (`classify_q2.log`: classificazione delle ricerche su qubit; `qubit_fdu3.log`: tabella dell'entanglement operatoriale) |

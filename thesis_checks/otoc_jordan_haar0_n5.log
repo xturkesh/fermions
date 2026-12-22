@@ -1,0 +1,23 @@
+=== haar0: z_1 = 0.203245
+      level 2: residuals 2e-14/3e-14 after 83/85 iterations (0s)
+      level 3: residuals 3e-14/3e-14 after 94/94 iterations (1s)
+      level 4: residuals 3e-14/2e-14 after 102/102 iterations (21s)
+      level 5: residuals 2e-14/3e-14 after 104/107 iterations (738s)
+    z_2 = 0.8019251319 (imag 1e-16)   [projected theory: 1 - z_1 = 0.7967553587]   |lambda_3(T_1)| = 0.4945
+    n=1: c0-1 = 1e-15, |imag Q| = 2e-15, cond 1.1, nilpotency 5e-16 | front (C=1/2) at m = 6: |exact - asymptotic| = 1.41e-05, |exact - projected| = 1.57e-01 ; at m = 60: 6.0e-15
+    n=2: c0-1 = 5e-15, |imag Q| = 3e-16, cond 1.5, nilpotency 6e-16 | front (C=1/2) at m = 11: |exact - asymptotic| = 7.40e-05, |exact - projected| = 1.07e-01 ; at m = 64: 1.3e-14
+    n=3: c0-1 = 1e-14, |imag Q| = 3e-15, cond 2.1, nilpotency 1e-16 | front (C=1/2) at m = 15: |exact - asymptotic| = 5.81e-05, |exact - projected| = 9.18e-02 ; at m = 76: 2.5e-14
+    n=4: c0-1 = 5e-15, |imag Q| = 5e-15, cond 3.3, nilpotency 3e-17 | front (C=1/2) at m = 19: |exact - asymptotic| = 1.30e-05, |exact - projected| = 8.55e-02 ; at m = 89: 3.8e-14
+    n=5: c0-1 = 6e-15, |imag Q| = 1e-14, cond 6.0, nilpotency 6e-18 | front (C=1/2) at m = 23: |exact - asymptotic| = 6.22e-07, |exact - projected| = 8.20e-02 ; at m = 74: 3.9e-14
+    boundary profile bhat_d      = [-1.871052019 -0.707731186 -1.044096945 -1.011045459 -1.043269668]   [projected: -4/3, -1, -1, ...]
+    step ratios alpha_j (OTOC)   = [ 0.211931539  0.022556047  0.014746238 -0.006530085]
+    alpha_j from the chain, a_j/z_2 = [ 0.211931539  0.022556047  0.014746238 -0.006530085]   (flag error 7e-15, Toeplitz error 3e-12)
+    alpha_j projected, p_j/p_0   = [0.214077793 0.032532196 0.006704013 0.001406939]
+    normalisation z_2 (1 + sum_j alpha_j) = 0.996555359 truncated at j = 4 ; with a geometric tail (ratio -0.4428): 0.996555359
+    test n=3 k=2: Q_{n,k} = -8.403825845555e-02   random-walk prediction -8.403825845556e-02   relative difference 9.4e-15
+    test n=4 k=2: Q_{n,k} = -4.967625106839e-02   random-walk prediction -4.967625106839e-02   relative difference 2.9e-15
+    test n=4 k=3: Q_{n,k} = -1.781035740889e-02   random-walk prediction -1.781035740889e-02   relative difference 1.2e-14
+    test n=5 k=2: Q_{n,k} = -6.630872022836e-02   random-walk prediction -6.630872022836e-02   relative difference 1.6e-14
+    test n=5 k=3: Q_{n,k} = -1.242353521515e-02   random-walk prediction -1.242353521515e-02   relative difference 4.2e-16
+    test n=5 k=4: Q_{n,k} = -3.774576447227e-03   random-walk prediction -3.774576447227e-03   relative difference 8.6e-15
+    (1026s)
