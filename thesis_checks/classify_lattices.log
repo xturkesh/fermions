@@ -1,0 +1,15 @@
+N=2 D=5, diamonds up to 7x7: base gates by (completely reducible, criterion, pseudoline)   (0s)
+    (True, True, True)          7    e.g. [[0], [1]]
+    (True, True, False)        12    e.g. [[0]]
+    (False, False, False)      24    e.g. [[1]]
+    mismatches between complete reducibility and the criterion: 0
+N=3 D=6, diamonds up to 6x6: base gates by (completely reducible, criterion, pseudoline)   (25s)
+    (True, True, True)         77    e.g. [[0, 2, 4]]
+    (True, True, False)       378    e.g. [[0]]
+    (False, False, False)    2535    e.g. [[2]]
+    mismatches between complete reducibility and the criterion: 0
+N=4 D=5, diamonds up to 5x5: base gates by (completely reducible, criterion, pseudoline)   (202s)
+    (True, True, True)        683    e.g. [[0, 2], [1, 3]]
+    (True, True, False)      4648    e.g. [[0]]
+    (False, False, False)   16491    e.g. [[3]]
+    mismatches between complete reducibility and the criterion: 0

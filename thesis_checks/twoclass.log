@@ -1,0 +1,7 @@
+two-class circuits, n=5, up to 14 gates, 200000 trials (152719 with repeated meetings): reducible 200000, NOT reducible 0 ; sweeps of the proof complete in 200000 ; A touches a b-b strand in 0   (12s)
+two-class circuits, n=8, up to 40 gates, 200000 trials (179629 with repeated meetings): reducible 200000, NOT reducible 0 ; sweeps of the proof complete in 200000 ; A touches a b-b strand in 0   (33s)
+two-class circuits, n=12, up to 90 gates, 60000 trials (56762 with repeated meetings): reducible 60000, NOT reducible 0 ; sweeps of the proof complete in 60000 ; A touches a b-b strand in 0   (19s)
+census N=2 D=5 M=5: 43 base gates, 1075 diagrams, 633 reducible, of which 535 satisfy the two-class condition (from below or from above); diagrams satisfying it but NOT reducible: 0 (must be 0)
+    lattices completely reducible up to 5x5: 19 ; of these, with the two-class condition in every diagram: 19   (0s)
+census N=3 D=6 M=5: 2990 base gates, 74750 diagrams, 31745 reducible, of which 19616 satisfy the two-class condition (from below or from above); diagrams satisfying it but NOT reducible: 0 (must be 0)
+    lattices completely reducible up to 5x5: 455 ; of these, with the two-class condition in every diagram: 455   (13s)
