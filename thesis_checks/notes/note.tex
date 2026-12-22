@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[italian]{babel}
+\usepackage[english,italian]{babel}
 \usepackage{lmodern}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -13,11 +13,45 @@
 \usepackage{xcolor}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[section]{placeins}
+\usepackage[most]{tcolorbox}
+\usepackage{ragged2e}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
 
 \hypersetup{pdftitle={Note sulla tesi di M. A. Rampp: problemi aperti, risultati nuovi e verifiche numeriche}}
 \graphicspath{{../}}
 \setlist{itemsep=2pt,topsep=4pt}
+
+% ---- quadro d'insieme a box colorati: che cosa era aperto / che cosa risolviamo
+\definecolor{apertoF}{HTML}{C2410C}\definecolor{apertoB}{HTML}{FFF0E3}
+\definecolor{risoltoF}{HTML}{047857}\definecolor{risoltoB}{HTML}{E3F6EC}
+\definecolor{parzialeF}{HTML}{1D4ED8}\definecolor{parzialeB}{HTML}{E6EEFD}
+\definecolor{notoF}{HTML}{4B5563}\definecolor{notoB}{HTML}{EEF0F2}
+\tcbset{
+  quadro/.style={enhanced, boxrule=0.9pt, arc=2.5pt, boxsep=0pt, left=5pt, right=5pt, top=3.5pt,
+    bottom=3.5pt, toptitle=2.5pt, bottomtitle=2.5pt, coltitle=white,
+    fonttitle=\sffamily\bfseries\scriptsize, fontupper=\footnotesize,
+    before upper={\RaggedRight\setlength{\parindent}{0pt}}},
+  freccia/.style={overlay={\fill[tcbcolframe] ([xshift=-8.5pt,yshift=4pt]frame.west)
+    -- ([xshift=-2pt]frame.west) -- ([xshift=-8.5pt,yshift=-4pt]frame.west) -- cycle;}},
+  aperto/.style={quadro, colback=apertoB, colframe=apertoF, raster multicolumn=9},
+  risolto/.style={quadro, freccia, colback=risoltoB, colframe=risoltoF, raster multicolumn=11},
+  parziale/.style={quadro, freccia, colback=parzialeB, colframe=parzialeF, raster multicolumn=11},
+  noto/.style={quadro, freccia, colback=notoB, colframe=notoF, raster multicolumn=11},
+  testata/.style={enhanced, boxrule=0pt, arc=2.5pt, boxsep=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    colupper=white, fontupper=\sffamily\bfseries\small, halign=center},
+}
+\newtcbox{\chip}[1]{on line, boxrule=0pt, arc=2pt, boxsep=0pt, left=3.5pt, right=3.5pt, top=2pt,
+  bottom=2pt, colback=#1, colupper=white, fontupper=\sffamily\bfseries\scriptsize}
+\newcounter{nrisolto}\newcounter{nparziale}\newcounter{nnoto}
+\newcommand{\ing}[1]{\foreignlanguage{english}{#1}}   % citazioni in inglese: sillabazione inglese
+\newcommand{\m}[1]{\mbox{$#1$}}                        % formula che non si spezza e non si allarga
+% riferimenti dentro le barre colorate: link bianchi
+\newcommand{\rifb}[1]{{\hypersetup{linkcolor=white}\ref{#1}}}
+\newcommand{\citb}[1]{{\hypersetup{citecolor=white}\cite{#1}}}
+% \voce{etichetta sx}{dove nella tesi}{testo sx}{stile dx}{etichetta dx}{statuto e dove}{testo dx}
+\newcommand{\voce}[7]{\stepcounter{n#4}%
+  \begin{tcolorbox}[aperto, title={#1\hfill{\mdseries #2}}]#3\end{tcolorbox}%
+  \begin{tcolorbox}[#4, title={#5\hfill{\mdseries #6}}]#7\end{tcolorbox}}
 
 \newtheorem{prop}{Proposizione}
 \newtheorem{cor}{Corollario}
@@ -72,31 +106,124 @@ non sostituisce un controllo bibliografico sistematico.
 %======================================================================
 \section{Quadro d'insieme}
 
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.52\textwidth}p{0.17\textwidth}p{0.22\textwidth}@{}}
-\toprule
-Risultato & Statuto & Dove \\
-\midrule
-OTOC proiettato su MCS = random walk a passi i.i.d.; $\vB$ e $D$ in forma chiusa a tutti gli ordini & derivazione + verifica & §\ref{sec:otoc}, Prop.~\ref{prop:walk} \\
-Line tension di Rényi-2 dalla funzione di Cramér; riproduce esattamente il risultato Haar & derivazione & Prop.~\ref{prop:elt} \\
-Autovalore subleading esatto della LCTM: indipendente da $n$, uguale a $1-z_1+O(z_1^2)$ & verifica & §\ref{sec:spettro} \\
-Il gate «sheared» noto, cioè il kicked Ising su reticolo inclinato, soddisfa \emph{tutte} le condizioni FDU3 ($q\le5$; su qubit $2304$ gate di Clifford), contro quanto afferma la tesi & verifica ($10^{-30}$) & Prop.~\ref{prop:fdu3} \\
-Classificazione dei gate su qubit della gerarchia: coincide con quella dimostrata in~\cite{WSS26} & conferma di un risultato noto & §\ref{sec:class} \\
-DU2 $\Leftrightarrow$ $\cK(Y_iY_j^\dagger)=\delta_{ij}\id/q$ sul supporto di Schmidt & derivazione & Prop.~\ref{prop:du2} \\
-Congettura sui ranghi di Schmidt DU2: evidenza per $q=4$ (per $q=3$ è dimostrata in~\cite{WSS26}) & evidenza & §\ref{sec:rango} \\
-Censimento dei reticoli completamente riducibili fino a $N=5$; nuovi reticoli asimmetrici & verifica & §\ref{sec:censimento} \\
-Pseudo-rette $\Rightarrow$ completa riducibilità & evidenza (767 casi) & §\ref{sec:pseudo} \\
-Quench da coppie di Bell: crescita esatta $=\min_v\cE(v)$ & verifica & Prop.~\ref{prop:quench} \\
-Hayden--Preskill gaussiano: formule chiuse; congettura \thesis{(3.52)} nel limite di scaling & derivazione + verifica & Prop.~\ref{prop:hp} \\
-Hayden--Preskill nella catena a hopping casuale: trasmissione tipica $\sim e^{-c\sqrt L}$ & verifica numerica & §\ref{sec:hpdis} \\
-Anticoncentrazione e magia nei circuiti risolubili su qubit & numerica & §\ref{sec:magia} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\noindent{\small\renewcommand{\arraystretch}{1.45}%
+\begin{tabular}{@{}l@{\hspace{2.2em}}l@{}}
+\chip{apertoF}{ERA APERTO}\enspace nella tesi, o mancante &
+\chip{risoltoF}{RISOLTO}\enspace derivazione o verifica esatta\\
+\chip{parzialeF}{PASSO AVANTI}\enspace evidenza o caso particolare &
+\chip{notoF}{GIÀ NOTO}\enspace dimostrato altrove, qui solo conferma
+\end{tabular}}
+\par\vspace{6pt}
 
-\noindent Errori e imprecisioni trovati nella tesi sono raccolti nel §\ref{sec:errata}; due
-difetti numerici nel codice Fortran del repository nel §\ref{sec:fortran}.
+\begin{tcbraster}[raster columns=20, raster equal height=rows, raster column skip=11pt,
+  raster row skip=5pt, raster before skip=0pt, raster after skip=10pt]
+\begin{tcolorbox}[testata, colback=apertoF, raster multicolumn=9]Che cosa era aperto\end{tcolorbox}%
+\begin{tcolorbox}[testata, colback=risoltoF, raster multicolumn=11]Che cosa risolviamo\end{tcolorbox}
+%
+\voce{ERA APERTO}{Cap.~2 · \thesis{App.~A.2.4}}
+{OTOC vicino al punto dual-unitario: la somma sui cammini è valutata solo con passi di
+lunghezza $1$ e $2$. Per i passi più lunghi resta «\ing{an unknown combinatorial factor}».}
+{risolto}{RISOLTO}{derivazione + verifica · Prop.~\rifb{prop:walk}}
+{La teoria proiettata \emph{è} un random walk a passi indipendenti: formula esatta per ogni
+$n$ e $m$, con $\vB$ e $D$ in forma chiusa a tutti gli ordini.}
+%
+\voce{MANCAVA}{Cap.~2}
+{La line tension dei circuiti dual-unitari perturbati non è calcolata: la tesi si ferma a
+$\vB$ e $D$.}
+{risolto}{RISOLTO}{derivazione · Prop.~\rifb{prop:elt}}
+{Nella teoria proiettata, $\cE_2(v)$ segue dalla funzione di Cramér del random walk per
+\m{v<\vB}. Per i circuiti Haar riproduce esattamente il risultato noto.}
+%
+\voce{ERA APERTO}{Cap.~2 · \thesis{§2.2, §2.4}}
+{La proiezione sul sottospazio massimamente caotico nel limite denso è un'ipotesi
+(«\ing{we expect}»). La degenerazione dell'autovalore subleading è solo osservata.}
+{parziale}{PASSO AVANTI}{verifica numerica · §\rifb{sec:spettro}}
+{Contro la dinamica non proiettata lo scarto è \m{\le5.3\%} dopo il transiente (\m{q=2},
+\m{n\le4}; \m{q=3}, \m{n\le2}). Autovalore subleading esatto: \m{1-z_1+O(z_1^2)}, indipendente da
+$n$. Manca una dimostrazione.}
+%
+\voce{ERA APERTO}{Cap.~3 · \thesis{(3.52)}}
+{Congettura a quasi-particelle per Hayden--Preskill nei circuiti integrabili: da verificare
+«\ing{in more general integrable dynamics}». La numerica della tesi arriva a \m{L=12}.}
+{parziale}{PASSO AVANTI}{caso libero esatto · Prop.~\rifb{prop:hp}}
+{Formule chiuse per i circuiti gaussiani: la congettura vale nel limite di scaling
+(\m{L\le2048}) ma non a $L_A$ fissato. Il caso interagente resta aperto.}
+%
+\voce{ERA APERTO}{Cap.~3 · \thesis{§3.5}}
+{Effetto della localizzazione sul recupero di Hayden--Preskill: fra le
+«\ing{interesting questions}».}
+{parziale}{PASSO AVANTI}{numerica · §\rifb{sec:hpdis}}
+{Catena a hopping casuale, non interagente: trasmissione tipica \m{\sim e^{-c\sqrt L}}, errore
+di decodifica \m{\to3}, dinamica attivata (\m{L\le512}). La localizzazione a molti corpi resta
+aperta.}
+%
+\voce{ERA APERTO}{Cap.~4 · \thesis{(5.77)}}
+{Congettura: il rango di Schmidt di un gate DU2 entangling divide $q^2$.}
+{parziale}{PASSO AVANTI}{evidenza · §\rifb{sec:rango}}
+{Per \m{q=4} si trovano solo i ranghi $2$, $4$, $8$ (evidenza nuova), più una riformulazione
+esatta della condizione DU2. Per \m{q=3} è dimostrata in~\cite{WSS26}: lì la nostra numerica è
+solo una conferma.}
+%
+\voce{ERA APERTO}{Cap.~4 · \thesis{§4.4}}
+{Gate DU2 con \m{(q,R)=(4,2)} e \m{(4,8)}: gli esempi noti non sono ergodici; che ne esistano di
+ergodici è solo «\ing{likely}».}
+{parziale}{PASSO AVANTI}{esempi numerici · §\rifb{sec:rango}}
+{Soluzioni numeriche in entrambe le classi (residuo \m{<10^{-20}}) senza solitoni: nessun
+autovalore non banale di modulo $1$ nei canali di correlazione.}
+%
+\voce{ERA APERTO}{Cap.~7 · \thesis{§7.3.2, §7.4}}
+{«\ing{The existence of FDU$k$ gates for qubits remains an open question}»; la dimensione
+locale minima è «\ing{unknown}».}
+{noto}{GIÀ NOTO}{dimostrato in~\citb{WSS26} · §\rifb{sec:class}}
+{Chiuso da Wuttig, Sous e Sommers (dicembre 2026): per \m{q=2,3} ogni gate FDU$k$ ha DU2 da un
+lato, e quattro o cinque raggi richiedono \m{q\ge4}. La nostra classificazione numerica
+coincide con la loro: è una conferma.}
+%
+\voce{AFFERMATO NELLA TESI}{Cap.~7 · \thesis{§7.3.2}}
+{I gate «sheared dual-unitary» soddisferebbero la condizione $\DUs3$ solo in due versioni su
+quattro; la ricerca sui Clifford di~\cite{RRC26} conta zero gate FDU3 su qubit.}
+{risolto}{CORRETTO}{verifica ($10^{-30}$) · Prop.~\rifb{prop:fdu3}}
+{Il gate «sheared square lattice» di~\cite{RRC24} soddisfa \emph{tutte e sei} le condizioni
+FDU3, per \m{q=2,\dots,5}. Su qubit lo fanno $2304$ gate di Clifford.}
+%
+\voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
+{«\ing{It remains an open challenge to give a complete enumeration of spacetime lattices
+giving rise to completely reducible dynamics.}»}
+{parziale}{PASSO AVANTI}{esaustivo entro profondità $5$--$6$ · §\rifb{sec:censimento}}
+{Censimento fino a \m{N=5}: $513\,287$ base gate, $39$ strutture di raggi per \m{N=5}. Nuovi
+reticoli asimmetrici a tre e quattro raggi; cinque raggi richiedono \m{N\ge5}.}
+%
+\voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
+{Condizioni geometriche per la completa riducibilità: «\ing{in terms of graph theoretic
+quantities}».}
+{parziale}{PASSO AVANTI}{congettura + evidenza · §\rifb{sec:pseudo}}
+{Criterio \emph{sufficiente}: worldline in arrangiamento di pseudo-rette $\Rightarrow$
+completa riducibilità ($767$ reticoli, nessuna eccezione). Il viceversa è falso.}
+%
+\voce{ERA APERTO}{Cap.~6--7 · \thesis{§6.6, §7.4}}
+{Dinamica dopo un quench nei circuiti completamente riducibili e FDU$k$: «\ing{a natural
+next step}»; gli stati risolubili sono solo attesi.}
+{risolto}{RISOLTO}{verifica · Prop.~\rifb{prop:quench}}
+{Stati di coppie di Bell risolubili in ogni reticolo completamente riducibile provato, con
+\m{S_A^{(\alpha)}=N_{ab}\ln d} esatto. La velocità è \m{\min_v\cE(v)}, non $\cE(0)$: corregge
+\thesis{(1.86)}.}
+%
+\voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
+{Generazione di casualità nei reticoli (anticoncentrazione, \ing{unitary design},
+\ing{nonstabilizerness}): «\ing{not a priori clear}».}
+{parziale}{PASSO AVANTI}{numerica esplorativa · §\rifb{sec:magia}}
+{Solo numerica su qubit (\m{L\le16}): i circuiti DU2 anticoncentrano più in fretta di Haar, il
+gate sheared è il più lento. Nessun risultato analitico.}
+\end{tcbraster}
+
+\medskip
+\noindent\textbf{Bilancio:}\enspace
+\chip{risoltoF}{\arabic{nrisolto} RISOLTE}\enspace
+\chip{parzialeF}{\arabic{nparziale} PASSI AVANTI}\enspace
+\chip{notoF}{\arabic{nnoto} GIÀ NOTA}\enspace
+su \the\numexpr\value{nrisolto}+\value{nparziale}+\value{nnoto}\relax\ voci. Errori e
+imprecisioni trovati nella tesi sono raccolti nel §\ref{sec:errata}; due difetti numerici nel
+codice Fortran del repository nel §\ref{sec:fortran}.
 
 %======================================================================
 \section{Notazione}\label{sec:not}
