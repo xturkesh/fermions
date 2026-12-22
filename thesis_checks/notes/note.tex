@@ -592,7 +592,11 @@ rimedio.
 \item \emph{Normalizzazione.} Nei dati $a(1)=1$, cioè $c(1-z_2)=1/q$: per la famiglia
 perturbativa vale entro $10^{-6}$--$10^{-4}$ (limitato dall'estrapolazione della coda), per
 «Haar a» le approssimanti di Padé di $c$ danno $0.501$ e $0.496$ contro $\tfrac12$. È ciò che
-serve perché l'OTOC si annulli dentro il cono butterfly; non l'abbiamo dimostrato.
+serve perché l'OTOC si annulli dentro il cono butterfly. Il motivo, non una dimostrazione:
+$\square^{\otimes n}$ è autovettore di $T_n$ con autovalore $1$ e
+$\Gamma\,\square^{\otimes n}=q^{-1}\square^{\otimes(n-1)}$, quindi la coppia di autovalori
+$(u/q,a)=(1/q,1)$ è realizzata dallo stato stazionario; $a(1)=1$ dice che la famiglia
+$\Psi_\lambda$ si prolunga fino a $\lambda=1-z_2$ e lì lo raggiunge.
 \item \emph{Velocità butterfly.} Con $a(1)=1$ il fronte è a $n=\tilde\mu m$,
 $\tilde\mu=a'(1)=1/\big(q\,c'(1-z_2)\big)$, e $\vB=(1-\tilde\mu)/(1+\tilde\mu)$: la velocità
 butterfly di un circuito Floquet generico è determinata dalla catena di Jordan di matrici di
@@ -1256,10 +1260,13 @@ quench risolubili, pur non essendo completamente riducibile per l'entanglement o
 lungo $v=0$.
 
 \paragraph{Blocchi finiti.} Per un blocco finito il bordo del diagramma esteso ha quattro
-archi e il Teorema~\ref{teo:pseudo} non si applica. La riducibilità si perde appena una
-coppia interamente esterna al blocco incontra una coppia interamente interna: negli esempi
-succede quando i coni di luce dei due tagli si sovrappongono, se $\min\cE<1$. È la finestra
-in cui, come nota la tesi per i triunitari \thesis{§5.1}, la dinamica dipende dal gate. Fa
+archi e il Teorema~\ref{teo:pseudo} non si applica. La riducibilità si perde di certo quando
+una coppia che finisce tutta fuori dal blocco ne ha incontrata una che finisce tutta dentro,
+ma può perdersi prima: partendo dagli stati risolubili del Kagome, $890$ diagrammi di blocco
+su $3168$ sono irriducibili, e $221$ di questi senza alcun incontro del genere
+(\file{quench\_blocks.py}). Negli esempi la riducibilità cade quando i coni di luce dei due
+tagli si sovrappongono, se $\min\cE<1$: è la finestra in cui, come nota la tesi per i
+triunitari \thesis{§5.1}, la dinamica dipende dal gate. Fa
 eccezione il brickwork DU con coppie a primi vicini: lì già i fili ripiegati si incontrano a
 due a due al più una volta, il Teorema~\ref{teo:pseudo} si applica direttamente e ogni blocco
 è risolubile a ogni tempo, come è noto per gli stati iniziali risolubili dei circuiti
@@ -1495,7 +1502,7 @@ File & Contenuto\\
 \midrule
 \file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py} & §\ref{sec:otoc}\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
-\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_strands.py} & §\ref{sec:reticoli}\\
+\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
 \file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
 \file{plot\_otoc.py}, \file{plot\_notes.py}, \file{plot\_jordan.py}, \file{make\_tables.py} & figure e tabelle\\

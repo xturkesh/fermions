@@ -1,0 +1,5 @@
+DU brickwork (6.3)       N=1 T=6: 192 block diagrams (solvable states only), 192 reducible; reducible with an inside/outside meeting: 0; irreducible without one: 0  (0s) 
+Kagome (6.4)             N=2 T=6: 3168 block diagrams (solvable states only), 2278 reducible; reducible with an inside/outside meeting: 0; irreducible without one: 221  (1s) (2, [(0, 2), (1, 3)], 1, 2, 3, 2)
+sheared (C.11)           N=2 T=6: 4752 block diagrams (solvable states only), 3960 reducible; reducible with an inside/outside meeting: 0; irreducible without one: 0  (1s) 
+3-ray asym. {-1,0,1/3}   N=3 T=6: 7200 block diagrams (solvable states only), 6172 reducible; reducible with an inside/outside meeting: 0; irreducible without one: 0  (3s) 
+3-ray asym. {-1,-1/3,1}  N=3 T=6: 23400 block diagrams (solvable states only), 17219 reducible; reducible with an inside/outside meeting: 0; irreducible without one: 2004  (16s) (1, [(0, 1), (2, 3), (4, 5)], 1, 1, 2, 6)
