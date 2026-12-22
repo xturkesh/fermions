@@ -1,10 +1,13 @@
 \noindent Osservazioni (medie su 60, 40 e 16 realizzazioni per $L=8,10,16$; la magia solo
 fino a $L=10$):
 \begin{itemize}
-\item \textbf{DU2 (Kagome) anticoncentra più in fretta dei circuiti Haar}: 5, 5, 7 strati
-contro 7, 8, 10. Dopo il primo strato la distribuzione è esattamente piatta
-($2^L\sum p^2=1$), poi oscilla fra strati pari e dispari e si assesta sul valore di
-Porter--Thomas. Nella magia è invece più lento di Haar (8 strati contro 5--6).
+\item \textbf{DU2 (Kagome) raggiunge Porter--Thomas in meno strati di Haar (5, 5, 7 contro
+7, 8, 10), ma il confronto non è alla pari.} Dopo il primo strato la distribuzione è
+esattamente piatta ($2^L\sum p^2=1$) per una ragione banale: CZ non agisce su
+$\ket{0\dots0}$ e $u_H$ porta ogni qubit in uno stato non polarizzato. Il valore di
+Porter--Thomas è poi avvicinato oscillando fra strati pari e dispari, e al secondo strato lo
+scarto cresce con $L$ ($2.4$, $3.1$, $6.5$ per $L=8,10,16$): con queste taglie non si può
+dire che sia più veloce di Haar. Nella magia è più lento (8 strati contro 5--6).
 \item \textbf{Il kicked Ising inclinato (FDU3) è il più lento in entrambe le quantità},
 circa il doppio dei circuiti Haar, con forti oscillazioni della probabilità di collisione
 (a $L=16$ vale ancora $3.0$ dopo 12 strati). Metà dei gate a un qubit sono diagonali e non
