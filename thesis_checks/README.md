@@ -41,7 +41,10 @@ conviene investire.
 >    non decidono mai. È il criterio "in terms of graph theoretic quantities" che la tesi
 >    lascia aperto. Verifica: coincide con la riduzione esplicita per tutti i 24 855 base
 >    gate del censimento con N = 2, 3, 4 (`classify_lattices.py`); 5805 sono completamente
->    riducibili, 767 dei quali di pseudo-rette.
+>    riducibili, 767 dei quali di pseudo-rette. **Congettura** (riducibilità da un lato solo,
+>    come per i gate (C.13) e (C.14) della tesi): i diamanti con `m ≥ n` sono tutti
+>    riducibili se e solo se nessuno contiene una coppia ostruita; nessuna eccezione sui
+>    49 710 casi del censimento (`onesided.py`), ma qui il teorema delle due classi non basta.
 > 4. **Stati iniziali risolubili (§5.6).** Per *ogni* circuito di gate DU a due siti, uno
 >    stato di coppie di Bell è risolubile per ogni semiretta al tempo `t` **se e solo se**
 >    fino a `t` nessun gate ha un membro di sinistra sull'ingresso sinistro e uno di destra
@@ -480,7 +483,7 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 | `search_hierarchy.py`, `classify_q2.py`, `clifford_q2.py`, `appendixC_gates.py`, `qubit_fdu3.py`, `lattice_gates.py` | §1.2 |
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
 | `pairwise.py` | teorema delle pseudo-rette su circuiti casuali con giunzioni qualsiasi; ostruzioni a coppie (note §5.3–5.4) |
-| `twoclass.py`, `classify_lattices.py` | teorema delle due classi e classificazione dei reticoli completamente riducibili (note §5.4–5.5) |
+| `twoclass.py`, `classify_lattices.py`, `census_criterion.py`, `onesided.py` | teorema delle due classi e classificazione dei reticoli completamente riducibili (note §5.4–5.5) |
 | `quench.py`, `quench_scan.py`, `quench_theorem.py`, `quench_brute.py`, `quench_strands.py`, `quench_blocks.py` | quench da coppie di Bell e criterio esatto per gli stati risolubili (note §5.5) |
 | `otoc_jordan.py`, `otoc_jordan_vb.py`, `plot_jordan.py` | struttura esatta dell'OTOC dalla catena di Jordan della LCTM (note §3.7) |
 | `search_du2_rank.py` | §1.4 |

@@ -1297,7 +1297,23 @@ particolare.
 reticolo infinito, è stata confrontata con la riduzione esplicita di tutti i diamanti fino a
 $7\times7$ per $N=2$, $6\times6$ per $N=3$ e $5\times5$ per $N=4$: coincide con la completa
 riducibilità per tutti i $43$, $2990$ e $21\,822$ base gate del censimento ($19$, $455$ e
-$5331$ dei quali sono completamente riducibili).
+$5331$ dei quali sono completamente riducibili). Il censimento rifatto con il solo criterio
+(\file{census\_criterion.py}) restituisce gli stessi base gate e le stesse strutture di
+raggi.
+
+\paragraph{Riducibilità da un lato solo.} La tesi incontra anche reticoli in cui si riducono
+solo i diamanti con $m\ge n$, o solo quelli con $m\le n$, come \thesis{(C.13), (C.14)}: lì la
+line tension è nota da un lato solo. Per questi il Teorema~\ref{teo:classi} non basta: i
+diamanti di quel lato si riducono tutti senza soddisfare ovunque la condizione delle due
+classi. La condizione sulle coppie invece decide ancora (\file{onesided.py}): per tutti i base
+gate con $N=2,3,4$ e per ciascuno dei due lati, i diamanti di quel lato sono tutti riducibili
+se e solo se nessuno contiene una coppia ostruita ($49\,710$ casi, di cui $7907$ riducibili da
+un lato solo, nessuna eccezione).
+
+\begin{congettura}
+I diamanti $Z(m,n)$ con $m\ge n$ di un reticolo periodico sono tutti riducibili se e solo se
+nessuno di essi contiene una coppia ostruita.
+\end{congettura}
 
 \subsection{Quench da coppie di Bell}\label{sec:quench}
 La tesi lascia aperta la dinamica dopo un quench nei reticoli completamente riducibili
@@ -1737,8 +1753,10 @@ vedi~\cite{WSS26}; la Prop.~\ref{prop:du2} è un possibile punto di partenza); $
 circuiti DU$k\ge3$.
 \item \textbf{Cap.~6.} Estendere la classificazione del Teorema~\ref{teo:classif} oltre i
 reticoli periodici (geometrie casuali, bordi) e tradurla in condizioni locali sul base gate,
-del tipo DU$k$ e $\DUs k$. Stati risolubili per blocchi finiti, dove i teoremi non si
-applicano. Spectral form factor e tempo di Thouless.
+del tipo DU$k$ e $\DUs k$. Dimostrare la congettura del §\ref{sec:coppie} sui reticoli
+riducibili da un lato solo, dove serve un teorema più forte di quello delle due classi. Stati
+risolubili per blocchi finiti, dove i teoremi non si applicano. Spectral form factor e tempo
+di Thouless.
 \item \textbf{Cap.~7.} Gate FDU3 con $\vE$ dipendente dall'indice di Rényi; le famiglie extra
 viste nello spazio tangente \thesis{§7.3.3}. La dimensione locale minima per quattro o cinque
 raggi è $q=4$: per $q=2,3$ sono esclusi da~\cite{WSS26}, per $q=4$ ci sono gli esempi della
@@ -1757,7 +1775,7 @@ File & Contenuto\\
 \midrule
 \file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py}, \file{otoc\_jordan\_vb.py} & §\ref{sec:otoc}\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
-\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{twoclass.py}, \file{classify\_lattices.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_brute.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
+\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{twoclass.py}, \file{classify\_lattices.py}, \file{census\_criterion.py}, \file{onesided.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_brute.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
 \file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
 \file{plot\_otoc.py}, \file{plot\_notes.py}, \file{plot\_jordan.py}, \file{make\_tables.py} & figure e tabelle\\
