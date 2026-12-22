@@ -40,8 +40,11 @@ conviene investire.
 >    irriducibili a uno e due difetti della tesi, (6.17) e (6.19)(i); quelli a più difetti
 >    non decidono mai. È il criterio "in terms of graph theoretic quantities" che la tesi
 >    lascia aperto. Verifica: coincide con la riduzione esplicita per tutti i 24 855 base
->    gate del censimento con N = 2, 3, 4 (`classify_lattices.py`); 5805 sono completamente
->    riducibili, 767 dei quali di pseudo-rette. **Congettura** (riducibilità da un lato solo,
+>    gate del censimento con N = 2, 3, 4 (`classify_lattices.py`), e il censimento rifatto
+>    con il solo criterio, senza ridurre alcun diamante, riproduce quello per riduzione
+>    esplicita anche per N = 5 (`census_criterion.py`): 87 048 base gate completamente
+>    riducibili su 488 432, stessi conteggi per tutte le 62 strutture di raggi. In tutto
+>    513 287 base gate, 92 853 completamente riducibili, di cui solo 4092 di pseudo-rette. **Congettura** (riducibilità da un lato solo,
 >    come per i gate (C.13) e (C.14) della tesi): i diamanti con `m ≥ n` sono tutti
 >    riducibili se e solo se nessuno contiene una coppia ostruita; nessuna eccezione sui
 >    49 710 casi del censimento (`onesided.py`), ma qui il teorema delle due classi non basta.

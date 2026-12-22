@@ -1,0 +1,12 @@
+N=2 D=5: 43 base gates enumerated (0s)
+    completely reducible by the criterion: 19 base gates (7 of them pseudoline), 5 ray structures (4 up to mirror image); by number of rays: {1: 1, 2: 2, 3: 1}   (0s)
+    census by explicit reduction: 19 completely reducible base gates, 5 ray structures -> IDENTICAL
+N=3 D=6: 2990 base gates enumerated (0s)
+    completely reducible by the criterion: 455 base gates (77 of them pseudoline), 13 ray structures (9 up to mirror image); by number of rays: {1: 1, 2: 4, 3: 4}   (16s)
+    census by explicit reduction: 455 completely reducible base gates, 13 ray structures -> IDENTICAL
+N=4 D=5: 21822 base gates enumerated (3s)
+    completely reducible by the criterion: 5331 base gates (683 of them pseudoline), 30 ray structures (19 up to mirror image); by number of rays: {1: 1, 2: 5, 3: 11, 4: 2}   (65s)
+    census by explicit reduction: 5331 completely reducible base gates, 30 ray structures -> IDENTICAL
+N=5 D=5: 488432 base gates enumerated (95s)
+    completely reducible by the criterion: 87048 base gates (3325 of them pseudoline), 62 ray structures (39 up to mirror image); by number of rays: {1: 1, 2: 7, 3: 21, 4: 9, 5: 1}   (3179s)
+    census by explicit reduction: 87048 completely reducible base gates, 62 ray structures -> IDENTICAL

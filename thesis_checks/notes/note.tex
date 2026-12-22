@@ -203,7 +203,7 @@ giving rise to completely reducible dynamics.}»}
 {risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:classif}}
 {\textbf{Criterio necessario e sufficiente:} un reticolo è completamente riducibile se e
 solo se due worldline che si incontrano più di una volta attraversano sempre gli stessi base
-gate. Verificato sui $24\,855$ base gate del censimento con \m{N\le4}; nuovi reticoli
+gate. Verificato sui $513\,287$ base gate del censimento (\m{N\le5}); nuovi reticoli
 asimmetrici a tre e quattro raggi.}
 %
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
@@ -913,7 +913,8 @@ bidimensionale.
 Enumerazione esaustiva di tutti i sottoinsiemi di un brickwork di profondità $D$ su $2N$
 fili (\file{census.py}), a meno di riflessione e dopo compattazione; un base gate è
 classificato completamente riducibile se lo sono tutti i diagrammi fino a $5\times5$ o
-$6\times6$.
+$6\times6$. Il criterio esatto del §\ref{sec:coppie}, che non ha tagli sulla taglia, conferma
+tutti i numeri della tabella.
 
 \input{tab_censimento.tex}
 
@@ -1297,18 +1298,25 @@ particolare.
 reticolo infinito, è stata confrontata con la riduzione esplicita di tutti i diamanti fino a
 $7\times7$ per $N=2$, $6\times6$ per $N=3$ e $5\times5$ per $N=4$: coincide con la completa
 riducibilità per tutti i $43$, $2990$ e $21\,822$ base gate del censimento ($19$, $455$ e
-$5331$ dei quali sono completamente riducibili). Il censimento rifatto con il solo criterio
-(\file{census\_criterion.py}) restituisce gli stessi base gate e le stesse strutture di
-raggi.
+$5331$ dei quali sono completamente riducibili). Il censimento rifatto con il solo criterio,
+senza ridurre alcun diamante (\file{census\_criterion.py}), riproduce quello del
+§\ref{sec:censimento} anche per $N=5$: $87\,048$ base gate completamente riducibili su
+$488\,432$, con gli stessi conteggi per ciascuna delle $62$ strutture di raggi. In tutto il
+criterio è confermato su $513\,287$ base gate. Solo $7$, $77$, $683$ e $3325$ dei reticoli
+completamente riducibili con $N=2,\dots,5$ sono di pseudo-rette, in tutto meno del $5\%$: gli
+altri richiedono il Teorema~\ref{teo:classi} (molti però sono banali: per $N=5$, $63\,571$
+hanno un solo raggio a $v=0$). Il criterio toglie anche l'arbitrarietà del
+taglio sulla taglia dei diamanti, che non è innocua: per $N=5$ esistono base gate i cui
+diamanti si riducono tutti fino a $4\times4$ e non a $5\times5$.
 
 \paragraph{Riducibilità da un lato solo.} La tesi incontra anche reticoli in cui si riducono
 solo i diamanti con $m\ge n$, o solo quelli con $m\le n$, come \thesis{(C.13), (C.14)}: lì la
 line tension è nota da un lato solo. Per questi il Teorema~\ref{teo:classi} non basta: i
 diamanti di quel lato si riducono tutti senza soddisfare ovunque la condizione delle due
 classi. La condizione sulle coppie invece decide ancora (\file{onesided.py}): per tutti i base
-gate con $N=2,3,4$ e per ciascuno dei due lati, i diamanti di quel lato sono tutti riducibili
-se e solo se nessuno contiene una coppia ostruita ($49\,710$ casi, di cui $7907$ riducibili da
-un lato solo, nessuna eccezione).
+gate con $N=2,3,4$ e per ciascuno dei due lati, i diamanti di quel lato fino a $6\times6$,
+$5\times5$ e $4\times4$ sono tutti riducibili se e solo se nessuno contiene una coppia
+ostruita ($49\,710$ casi, di cui $7907$ riducibili da un lato solo, nessuna eccezione).
 
 \begin{congettura}
 I diamanti $Z(m,n)$ con $m\ge n$ di un reticolo periodico sono tutti riducibili se e solo se
