@@ -15,6 +15,7 @@ growth rate is then min_v E(v).
 usage: python quench_theorem.py examples          the named lattices, all periodic pairings
        python quench_theorem.py census N D [T]    every pseudoline lattice of the census
        python quench_theorem.py random [trials]   non translation-invariant pairings (local re-pairings of solvable ones)
+       python quench_theorem.py general           lattices that are NOT pseudoline arrangements (conjecture)
 """
 import sys, time, random
 from fractions import Fraction
@@ -131,6 +132,39 @@ if __name__ == "__main__":
                 nl += 1; npt += npair; nst += nsolv; mt += mism; nzero += nsolv == 0
         print("census N=%d D=%d: %d pseudoline lattices, %d pairings, %d solvable up to T=%d, lattices without solvable pairing %d, mismatches with the criterion %d   (%.0fs)"
               % (N, D, nl, npt, nst, T, nzero, mt, time.time() - t0))
+    elif mode == "general":
+        # lattices in which worldlines meet more than once: outside the theorem, the criterion is tested gate by gate
+        lat = dict(EXAMPLES)
+        lat.update({'(C.13)': (2, [[2], [1], [2], [1]])})
+        for name, (N, layers) in lat.items():
+            worst, _ = max_meetings([tuple(l) for l in layers], N)
+            if worst <= 1 or N > 3:
+                continue
+            npair, nsolv, mism, _ = test_lattice(N, layers, 8)
+            print("%-22s N=%d (two worldlines meet up to %d times): %d pairings, %d solvable up to T=8, mismatches with the criterion %d   (%.0fs)"
+                  % (name, N, worst, npair, nsolv, mism, time.time() - t0), flush=True)
+        rng = random.Random(3)
+        for N, D, T, nsample in ((2, 5, 8, None), (3, 6, 5, 140)):
+            seen = set(); lats = []
+            for first in (0, 1):
+                pos = positions(N, D, first)
+                for mask in range(1, 2 ** len(pos)):
+                    gates = [pos[k] for k in range(len(pos)) if mask >> k & 1]
+                    c = compact(gates, N)
+                    if c is None or c in seen:
+                        continue
+                    cm = tuple(tuple(sorted(2 * N - 2 - b for b in layer)) for layer in c)
+                    seen.add(c); seen.add(cm)
+                    if max_meetings(c, N)[0] > 1:
+                        lats.append(c)
+            if nsample:
+                lats = rng.sample(lats, nsample)
+            npt = nst = mt = 0
+            for c in lats:
+                npair, nsolv, mism, _ = test_lattice(N, [list(l) for l in c], T)
+                npt += npair; nst += nsolv; mt += mism
+            print("census N=%d D=%d: %d NON-pseudoline lattices%s, %d pairings, %d solvable up to T=%d, mismatches with the criterion %d   (%.0fs)"
+                  % (N, D, len(lats), " (random sample)" if nsample else "", npt, nst, T, mt, time.time() - t0), flush=True)
     else:
         trials = int(sys.argv[2]) if len(sys.argv) > 2 else 400
         rng = random.Random(5)

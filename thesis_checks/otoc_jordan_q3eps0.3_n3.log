@@ -1,0 +1,14 @@
+=== q3eps0.3 (q = 3): z_1 = 0.004165
+      level 2: residuals 3e-14/2e-14 after 99/98 iterations (8s)
+      level 3: residuals 3e-14/3e-14 after 104/100 iterations (1322s)
+    z_2 = 0.9958548386 (imag 2e-15)   [projected theory: 1 - z_1 = 0.9958351983]   |lambda_3(T_1)| = 0.7077
+    n=1: c0-1 = 8e-13, |imag Q| = 5e-13, cond 1.0, nilpotency 2e-15 | front (C=1/2) at m = 196: |exact - asymptotic| = 5.70e-13, |exact - projected| = 1.79e-03 ; at m = 681: 6.6e-13
+    n=2: c0-1 = 1e-12, |imag Q| = 8e-13, cond 1.0, nilpotency 1e-17 | front (C=1/2) at m = 404: |exact - asymptotic| = 1.14e-12, |exact - projected| = 7.66e-04 ; at m = 900: 1.7e-12
+    n=3: c0-1 = 2e-12, |imag Q| = 1e-12, cond 1.0, nilpotency 9e-20 | front (C=1/2) at m = 617: |exact - asymptotic| = 1.40e-12, |exact - projected| = 1.08e-03 ; at m = 700: 1.6e-12
+    boundary profile bhat_d      = [-1.124702312 -0.992827068 -0.998096257]   [projected: -1.1250, -1, -1, ...]
+    step ratios alpha_j (OTOC)   = [0.003701407 0.00040967 ]
+    alpha_j from the chain, a_j/z_2 = [0.003701407 0.00040967 ]   (flag error 2e-13, Toeplitz error 3e-13)
+    alpha_j projected, p_j/p_0   = [0.003722625 0.000408544]
+    normalisation z_2 (1 + sum_j alpha_j) = 0.999948875 truncated at j = 2 ; with a geometric tail (ratio 0.1107): 0.999999648
+    test n=3 k=2: Q_{n,k} = -1.540889084014e-05   random-walk prediction -1.540889084015e-05   relative difference 9.0e-13
+    (5597s)

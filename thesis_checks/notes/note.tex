@@ -215,7 +215,8 @@ next step}»; gli stati risolubili sono solo attesi.}
 {risolto}{RISOLTO}{dimostrazione · Teorema~\rifb{teo:quench}}
 {\textbf{Teorema:} nei reticoli di pseudo-rette gli stati di coppie di Bell risolubili sono
 esattamente quelli in cui nessun membro di sinistra raggiunge un membro di destra. Esistono
-sempre, e la velocità è \m{\min_v\cE(v)}, non $\cE(0)$: corregge \thesis{(1.86)}.}
+sempre, e la velocità è \m{\min_v\cE(v)}, non $\cE(0)$: corregge \thesis{(1.86)}. Per gli
+altri reticoli lo stesso criterio è una congettura, senza eccezioni nei test.}
 %
 \voce{ERA APERTO}{Cap.~6 · \thesis{§6.6}}
 {Generazione di casualità nei reticoli (anticoncentrazione, \ing{unitary design},
@@ -559,12 +560,14 @@ se $m_k=k$ per $k\le n$ e $T_2$ non è diagonalizzabile sull'autospazio generali
 $z_2$, allora per ogni $k\le n$ il blocco di Jordan è unico.
 \end{quote}
 Infatti $\Gamma$ manda l'autospazio generalizzato $V_k$ \emph{su} $V_{k-1}$, perché
-intreccia $T_k$ e $T_{k-1}$ ed è suriettiva, e per il conto delle dimensioni il suo nucleo
-in $V_k$ è $\iota^{k-1}V_1$. Sia $x_k\in V_k\setminus\iota V_{k-1}$ e
+intreccia $T_k$ e $T_{k-1}$ ed è suriettiva; poiché $\Gamma e_1=\braket{\circ}{e_1}=0$, per il
+conto delle dimensioni il suo nucleo in $V_k$ è $\iota^{k-1}V_1$, e
+$\Gamma(\iota V_{k-1})=\iota V_{k-2}$. Sia $x_k\in V_k\setminus\iota V_{k-1}$ e
 $(T_k-z_2)x_k=\sum_{j<k}\beta_j\,\iota^{k-j}e_j$. Applicando $\Gamma$ e usando la
 \eqref{eq:contr} ai livelli inferiori, la componente di $\Gamma x_k$ lungo $e_{k-1}$ risulta
 $\beta_{k-1}c_1$; per la suriettività è diversa da zero, quindi $\beta_{k-1}\neq0$ e la catena
-non si spezza. Il caso $k=2$ serve da base e dà $c_1\ne0$.
+non si spezza. Il caso $k=2$ serve da base e dà $c_1\ne0$; non si può togliere, perché per un
+gate prodotto $m_k=k$ con $k$ blocchi.
 
 
 \input{tab_jordan.tex}
@@ -589,8 +592,8 @@ $Q_{n,1}$ fissano $\hat b_{n-1}$ e $\alpha_{n-1}$; tutti gli altri sono predetti
 \begin{itemize}
 \item \textbf{struttura}: i coefficienti predetti coincidono con quelli calcolati entro
 $\input{num_jordan_test.tex}$ per tutti i gate della Tabella~\ref{tab:jordan}: la famiglia
-perturbativa fino a $n=5$, cinque gate Haar su qubit lontani dal punto dual-unitario e un
-gate Haar su qutrit;
+perturbativa fino a $n=5$, cinque gate Haar su qubit lontani dal punto dual-unitario e due
+gate su qutrit;
 \item \textbf{formula per i passi}: gli $\alpha_j$ estratti dall'OTOC coincidono, a tutte le
 cifre calcolate, con quelli ottenuti da $a(u)=z_2+c^{\langle-1\rangle}(u/q)$ con i $c_i$ letti
 dalla catena tramite la \eqref{eq:contr}; non dipendono dagli operatori $\sigma,\rho$, mentre
@@ -876,8 +879,9 @@ lineare nel numero di gate.
 incrocio fra due worldline: la gamba d'ingresso sinistra prosegue in quella d'uscita destra, e
 viceversa. Un diagramma è quindi una famiglia di archi («fili») in un disco, con gli estremi
 sul bordo, che si incrociano nei gate; due punti $J_1,J_2$ dividono il bordo nei due archi che
-portano gli stati $a$ e $b$. Due gambe adiacenti di un gate appartengono sempre a fili diversi,
-e lo stato che un gate rimosso passa oltre prosegue lungo lo stesso filo. La regola diventa:
+portano gli stati $a$ e $b$. Due gambe adiacenti di un gate appartengono a fili diversi
+(finché un filo non incrocia sé stesso, cosa che accade solo nei quench del
+§\ref{sec:quench}), e lo stato che un gate rimosso passa oltre prosegue lungo lo stesso filo. La regola diventa:
 \begin{itemize}
 \item[\textbf{(R)}] l'incrocio $X$ fra i fili $\sigma_1,\sigma_2$ si rimuove se c'è un estremo
 $E_1$ di $\sigma_1$ e un estremo $E_2$ di $\sigma_2$, sullo stesso arco, tali che i tratti
@@ -965,11 +969,13 @@ un incrocio, $P,Q$ i suoi estremi e $\beta^{\pm}$ i due archi di bordo fra $P$ e
 $X_1$ l'incrocio su $\sigma$ più vicino a $P$, con il filo $\tau_1$, e $X_k$ il più vicino a
 $Q$, con il filo $\tau_k$. Poiché $\tau_1$ incontra $\sigma$ una volta sola, ha un estremo
 $E^{\pm}$ su ciascun $\beta^{\pm}$; allo stesso modo $\tau_k$ ha estremi $F^{\pm}$. I quattro
-triangoli $(X_1;P,E^{\pm})$ e $(X_k;Q,F^{\pm})$ hanno un lato libero. Se l'arco di bordo di uno
-di essi non contiene né $J_1$ né $J_2$, il passo~2 dà un orecchio con i due estremi sullo
-stesso arco: un incrocio rimovibile. Altrimenti ognuno dei quattro archi contiene una
-giunzione; le giunzioni sono due, quindi una sta su $\beta^+$, sia fra $P$ ed $E^+$ sia fra
-$Q$ ed $F^+$, e l'altra allo stesso modo su $\beta^-$. L'ordine lungo $\beta^{\pm}$ è allora
+triangoli $(X_1;P,E^{\pm})$ e $(X_k;Q,F^{\pm})$, con archi di bordo contenuti in
+$\beta^{\pm}$, hanno un lato libero. Se l'arco di bordo di uno di essi non contiene né $J_1$
+né $J_2$, il passo~2 dà un orecchio con i due estremi sullo stesso arco: un incrocio
+rimovibile. Altrimenti ognuno dei quattro archi contiene una giunzione. Se $\sigma$ ha un
+solo incrocio, i quattro archi sono a due a due disgiunti e due giunzioni non bastano. Se ne
+ha di più, una giunzione sta su $\beta^+$, sia fra $P$ ed $E^+$ sia fra $Q$ ed $F^+$, e
+l'altra allo stesso modo su $\beta^-$; l'ordine lungo $\beta^{\pm}$ è allora
 $P,F^{\pm},J,E^{\pm},Q$. Ma così $\tau_k$ separa $X_1$ dai due estremi di $\tau_1$, e $\tau_1$
 dovrebbe incontrare $\tau_k$ due volte (Fig.~\ref{fig:pseudo}b): assurdo.
 \end{proof}
@@ -1141,7 +1147,9 @@ $r$ sull'ingresso destro.
 
 \begin{proof}
 $(2)\Rightarrow(1)$: \emph{le coppie di Bell si aprono in incroci nel passato}
-(Fig.~\ref{fig:unfold}). Prolunghiamo le worldline sotto la fetta iniziale, in una striscia
+(Fig.~\ref{fig:unfold}). Basta una famiglia finita di fili: l'unitarietà rimuove dall'alto
+tutti i gate fuori dal cono di luce passato del taglio, e restano le coppie con un membro nel
+cono. Prolunghiamo le worldline sotto la fetta iniziale, in una striscia
 fittizia, facendo incrociare una volta ogni $\ell$ con ogni $r$ partito alla sua destra, e
 nient'altro: basta portare tutti gli $r$ a sinistra di tutti gli $\ell$ senza cambiare
 l'ordine degli $r$ fra loro né degli $\ell$ fra loro, e una parola ridotta di questa
@@ -1284,9 +1292,24 @@ fetta iniziale~\cite{JHN18}, qui un risultato esatto. La tesi identifica $\vE\eq
 ($12$ su $840$ per 4-pyramid e 4-rocket, $72$ su $9450$ per il 5-ray): sono gli
 accoppiamenti «a parentesi» fra la metà lenta e la metà veloce delle worldline.
 \end{enumerate}
-Il 3-pyramid non è un reticolo di pseudo-rette e sta fuori dal teorema; ammette comunque
-quench risolubili, pur non essendo completamente riducibile per l'entanglement operatoriale
-lungo $v=0$.
+\paragraph{Oltre le pseudo-rette.} La condizione (2), letta gate per gate, ha senso per ogni
+reticolo, e numericamente l'equivalenza regge anche lì (\file{quench\_theorem.py general}):
+nessuna discrepanza sul 3-pyramid, i cui $8$ stati risolubili sono esattamente quelli che la
+soddisfano, sui $36$ reticoli non di pseudo-rette del censimento con $N=2$ ($432$ stati) e su
+$140$ scelti a caso fra quelli con $N=3$ ($12\,600$ stati), a ogni tempo e per ogni taglio.
+
+\begin{congettura}
+Il Teorema~\ref{teo:quench} vale per ogni reticolo di gate DU, con la condizione (2) letta
+gate per gate.
+\end{congettura}
+
+\noindent La dimostrazione data sopra non basta: sotto la (2) un $\ell$ e un $r$ si
+incontrano ancora al più una volta, ma due $\ell$, o due $r$, possono incontrarsi più volte,
+e il Teorema~\ref{teo:pseudo} non tratta queste lenti. Un indizio di perché non facciano
+danni: se a ogni gate fra due membri dello stesso tipo si lasciano rimbalzare le due
+worldline invece di farle incrociare, le curve ottenute formano un arrangiamento di
+pseudo-rette; e un incrocio fra membri dello stesso tipo si rimuove dal basso non appena i
+suoi due rami inferiori sono liberi, perché i due estremi inferiori portano lo stesso stato.
 
 \paragraph{Blocchi finiti.} Per un blocco finito il bordo del diagramma esteso ha quattro
 archi e il Teorema~\ref{teo:pseudo} non si applica. La riducibilità si perde di certo quando
@@ -1511,8 +1534,9 @@ vedi~\cite{WSS26}; la Prop.~\ref{prop:du2} è un possibile punto di partenza); $
 circuiti DU$k\ge3$.
 \item \textbf{Cap.~6.} Criterio necessario e sufficiente per la completa riducibilità dei
 reticoli che non sono di pseudo-rette: non può essere una condizione sulle sole coppie di
-worldline (§\ref{sec:coppie}). Stati risolubili per blocchi finiti e nei reticoli non
-di pseudo-rette (il 3-pyramid ne ha). Spectral form factor e tempo di Thouless.
+worldline (§\ref{sec:coppie}). Dimostrare che il criterio per gli stati risolubili vale per
+ogni reticolo (congettura del §\ref{sec:quench}); stati risolubili per blocchi finiti.
+Spectral form factor e tempo di Thouless.
 \item \textbf{Cap.~7.} Gate FDU3 con $\vE$ dipendente dall'indice di Rényi; le famiglie extra
 viste nello spazio tangente \thesis{§7.3.3}. La dimensione locale minima per quattro o cinque
 raggi è $q=4$: per $q=2,3$ sono esclusi da~\cite{WSS26}, per $q=4$ ci sono gli esempi della

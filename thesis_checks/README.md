@@ -17,7 +17,7 @@ conviene investire.
 >    Jordan (congettura di Huang–Li–Huse–Chan, arXiv:2308.16179), per `n` fissato
 >    `C(n,m) = 1 + [u^{n−1}] B̂(u) a(u)^m + O(|λ_3|^m)`, con `a(u) = z_2 + c^{⟨−1⟩}(u/q)` e
 >    `c` letta dalla catena di Jordan. Verificata a 12–15 cifre fino a `n = 5` per gate
->    perturbati e per gate Haar lontani dal punto dual-unitario (qubit), e per un gate Haar su
+>    perturbati e per gate Haar lontani dal punto dual-unitario (qubit), e per due gate su
 >    qutrit (`otoc_jordan.py`). Sul fronte l'errore è 10⁻⁶–10⁻¹² contro il 6–17% della teoria
 >    proiettata. Ne segue una stima di `v_B` oltre la proiezione: 0.95619(1) contro 0.95596
 >    proiettato a ε = 0.4, 0.9159(8) contro 0.91379 a ε = 0.6 (`otoc_jordan_vb.py`). L'ipotesi
@@ -39,6 +39,14 @@ conviene investire.
 >    discrepanze su 9740 stati periodici e 7485 non periodici, per ogni taglio e ogni tempo
 >    (`quench_theorem.py`); a forza bruta su 16–18 qubit le entropie sono `N_ab ln 2` entro
 >    10⁻¹³ se e solo se vale il criterio, in tutti i 210 casi (`quench_brute.py`).
+>    **Congettura**: lo stesso criterio, letto gate per gate, vale per ogni reticolo di gate
+>    DU. Nessuna eccezione sul 3-pyramid, sui 36 reticoli non di pseudo-rette con N = 2 e su
+>    140 a caso con N = 3 (`quench_theorem.py general`); manca la dimostrazione.
+>
+> Le tre dimostrazioni (pseudo-rette, stati risolubili, blocco di Jordan unico) sono state
+> rilette da un revisore indipendente, che le ha anche messe alla prova con propri test
+> numerici: nessun errore; due lacune minori, ora colmate nelle note (caso di un solo
+> incrocio nel passo 3; riduzione a una famiglia finita di fili tramite il cono di luce).
 >
 > Controllo di sovrapposizione: l'articolo che corrisponde al Cap. 6 (arXiv:2512.15871) non
 > contiene 2 e 3; Rampp–Moessner–Claeys (PRL 130, 130402) e Huang et al. non contengono 1

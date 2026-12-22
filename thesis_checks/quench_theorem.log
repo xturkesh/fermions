@@ -13,3 +13,8 @@ non-periodic pairings, Kagome       N=2 ring of 80 wires: 1500 states, 593 with 
 non-periodic pairings, sheared      N=2 ring of 80 wires: 1499 states, 796 with all cuts reducible, mismatches with the criterion 0   (17s)
 non-periodic pairings, 3-ray        N=3 ring of 120 wires: 1500 states, 615 with all cuts reducible, mismatches with the criterion 0   (31s)
 non-periodic pairings, 4-pyramid    N=4 ring of 160 wires: 1500 states, 522 with all cuts reducible, mismatches with the criterion 0   (76s)
+3-pyramid (6.12)       N=3 (two worldlines meet up to 14 times): 90 pairings, 8 solvable up to T=8, mismatches with the criterion 0   (1s)
+unsolvable (6.14)      N=2 (two worldlines meet up to 10 times): 12 pairings, 0 solvable up to T=8, mismatches with the criterion 0   (1s)
+(C.13)                 N=2 (two worldlines meet up to 14 times): 12 pairings, 0 solvable up to T=8, mismatches with the criterion 0   (1s)
+census N=2 D=5: 36 NON-pseudoline lattices, 432 pairings, 32 solvable up to T=8, mismatches with the criterion 0   (4s)
+census N=3 D=6: 140 NON-pseudoline lattices (random sample), 12600 pairings, 288 solvable up to T=5, mismatches with the criterion 0   (54s)
