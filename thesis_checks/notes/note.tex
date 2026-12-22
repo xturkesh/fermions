@@ -548,6 +548,25 @@ La dipendenza da $n$ è una pura potenza: l'inversione di Lagrange con
 $u=w\,\chi(w/q)=q\,c(w/q)$ la elimina e dà la \eqref{eq:exactwalk}.
 \end{proof}
 
+\paragraph{Quanto è forte (J).} Poco: è una condizione di genericità. Dalle \eqref{eq:flag}
+segue che la molteplicità algebrica $m_n$ di $z_2$ in $T_n$ soddisfa
+$m_n\ge2m_{n-1}-m_{n-2}$, quindi $m_n\ge n$~\cite{Hua23}; l'uguaglianza (la loro Congettura~1)
+dice solo che non ci sono coincidenze accidentali fra autovalori, e vale per continuità, a
+$n$ fissato, vicino a ogni gate DU il cui $T_n$ ha esattamente $n+1$ autovalori di modulo
+$1$. Il blocco unico (la loro Congettura~2) non è un'ipotesi indipendente:
+\begin{quote}
+se $m_k=k$ per $k\le n$ e $T_2$ non è diagonalizzabile sull'autospazio generalizzato di
+$z_2$, allora per ogni $k\le n$ il blocco di Jordan è unico.
+\end{quote}
+Infatti $\Gamma$ manda l'autospazio generalizzato $V_k$ \emph{su} $V_{k-1}$, perché
+intreccia $T_k$ e $T_{k-1}$ ed è suriettiva, e per il conto delle dimensioni il suo nucleo
+in $V_k$ è $\iota^{k-1}V_1$. Sia $x_k\in V_k\setminus\iota V_{k-1}$ e
+$(T_k-z_2)x_k=\sum_{j<k}\beta_j\,\iota^{k-j}e_j$. Applicando $\Gamma$ e usando la
+\eqref{eq:contr} ai livelli inferiori, la componente di $\Gamma x_k$ lungo $e_{k-1}$ risulta
+$\beta_{k-1}c_1$; per la suriettività è diversa da zero, quindi $\beta_{k-1}\neq0$ e la catena
+non si spezza. Il caso $k=2$ serve da base e dà $c_1\ne0$.
+
+
 \input{tab_jordan.tex}
 
 \begin{figure}[t]
