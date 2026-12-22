@@ -1,15 +1,35 @@
-N=2 D=5, diamonds up to 6x6, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (0s)
+N=2 D=5, diamonds up to 9x9, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (1s)
     (True, True, True)         38
     (True, True, False)         8
     (False, False, False)      40
     mismatches between one-sided reducibility and the pair condition: 0
-N=3 D=6, diamonds up to 5x5, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (29s)
+N=3 D=6, diamonds up to 7x7, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (29s)
     (True, True, True)        910
     (True, True, False)       877
     (False, False, False)    4193
     mismatches between one-sided reducibility and the pair condition: 0
-N=4 D=5, diamonds up to 4x4, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (103s)
+N=4 D=5, diamonds up to 6x6, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (202s)
     (True, True, True)      10662
     (True, True, False)      7022
     (False, False, False)   25960
+    mismatches between one-sided reducibility and the pair condition: 0
+N=5 D=5, 1500 random base gates (seed 1), diamonds up to 6x6, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (9s)
+    (True, True, True)       1264
+    (True, True, False)       121
+    (False, False, False)    1615
+    mismatches between one-sided reducibility and the pair condition: 0
+N=5 D=5, 1500 random base gates (seed 2), diamonds up to 6x6, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (10s)
+    (True, True, True)       1302
+    (True, True, False)       112
+    (False, False, False)    1586
+    mismatches between one-sided reducibility and the pair condition: 0
+N=5 D=5, 60000 random base gates (seed 3), diamonds up to 6x6, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (412s)
+    (True, True, True)      32532
+    (True, True, False)      9475
+    (False, False, False)   77993
+    mismatches between one-sided reducibility and the pair condition: 0
+N=6 D=5, 20000 random base gates (seed 4), diamonds up to 6x6, each lattice counted once per side: (all reducible, no obstructed pair, two-class condition everywhere) -> count   (152s)
+    (True, True, True)      16220
+    (True, True, False)      1247
+    (False, False, False)   22533
     mismatches between one-sided reducibility and the pair condition: 0

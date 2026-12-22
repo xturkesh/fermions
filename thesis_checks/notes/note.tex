@@ -1314,14 +1314,20 @@ solo i diamanti con $m\ge n$, o solo quelli con $m\le n$, come \thesis{(C.13), (
 line tension è nota da un lato solo. Per questi il Teorema~\ref{teo:classi} non basta: i
 diamanti di quel lato si riducono tutti senza soddisfare ovunque la condizione delle due
 classi. La condizione sulle coppie invece decide ancora (\file{onesided.py}): per tutti i base
-gate con $N=2,3,4$ e per ciascuno dei due lati, i diamanti di quel lato fino a $6\times6$,
-$5\times5$ e $4\times4$ sono tutti riducibili se e solo se nessuno contiene una coppia
-ostruita ($49\,710$ casi, di cui $7907$ riducibili da un lato solo, nessuna eccezione).
+gate con $N=2,3,4$ e per ciascuno dei due lati, i diamanti di quel lato fino a $9\times9$,
+$7\times7$ e $6\times6$ sono tutti riducibili se e solo se nessuno contiene una coppia
+ostruita ($49\,710$ casi, di cui $7907$ riducibili da un lato solo, nessuna eccezione). Lo
+stesso vale per $63\,000$ base gate casuali con $N=5$ e $20\,000$ con $N=6$ (diamanti fino a
+$6\times6$).
 
 \begin{congettura}
 I diamanti $Z(m,n)$ con $m\ge n$ di un reticolo periodico sono tutti riducibili se e solo se
 nessuno di essi contiene una coppia ostruita.
 \end{congettura}
+\noindent Il semipiano $m\ge n$ è speciale, e non sappiamo perché: per altri coni di direzioni
+l'enunciato analogo è falso. Nel reticolo \texttt{[[2],[1],[0]]} con $N=2$ nessun diamante con
+$3m\ge5n$ contiene una coppia ostruita (controllato fino a $12\times12$), ma $Z(5,3)$,
+$Z(7,4)$, $Z(9,5)$ sono irriducibili.
 
 \subsection{Quench da coppie di Bell}\label{sec:quench}
 La tesi lascia aperta la dinamica dopo un quench nei reticoli completamente riducibili

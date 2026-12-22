@@ -47,7 +47,9 @@ conviene investire.
 >    513 287 base gate, 92 853 completamente riducibili, di cui solo 4092 di pseudo-rette. **Congettura** (riducibilità da un lato solo,
 >    come per i gate (C.13) e (C.14) della tesi): i diamanti con `m ≥ n` sono tutti
 >    riducibili se e solo se nessuno contiene una coppia ostruita; nessuna eccezione sui
->    49 710 casi del censimento (`onesided.py`), ma qui il teorema delle due classi non basta.
+>    49 710 casi del censimento con N ≤ 4 né su 83 000 base gate casuali con N = 5, 6
+>    (`onesided.py`), ma qui il teorema delle due classi non basta, e per altri coni di
+>    direzioni l'enunciato analogo è falso.
 > 4. **Stati iniziali risolubili (§5.6).** Per *ogni* circuito di gate DU a due siti, uno
 >    stato di coppie di Bell è risolubile per ogni semiretta al tempo `t` **se e solo se**
 >    fino a `t` nessun gate ha un membro di sinistra sull'ingresso sinistro e uno di destra
