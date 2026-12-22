@@ -34,7 +34,8 @@ conviene investire.
 >    l'esistenza di stati risolubili per ogni reticolo di pseudo-rette. La dimostrazione apre
 >    ogni coppia di Bell in un incrocio nel passato e applica il risultato del punto 2. Verifica: 0
 >    discrepanze su 9740 stati periodici e 7485 non periodici, per ogni taglio e ogni tempo
->    (`quench_theorem.py`).
+>    (`quench_theorem.py`); a forza bruta su 16–18 qubit le entropie sono `N_ab ln 2` entro
+>    10⁻¹³ se e solo se vale il criterio, in tutti i 210 casi (`quench_brute.py`).
 >
 > Controllo di sovrapposizione: l'articolo che corrisponde al Cap. 6 (arXiv:2512.15871) non
 > contiene 2 e 3; Rampp–Moessner–Claeys (PRL 130, 130402) e Huang et al. non contengono 1
@@ -458,7 +459,7 @@ Sconsigliati a breve: n. 3, 10, 13, 29 (matematica dura o nessun appiglio).
 | `search_hierarchy.py`, `classify_q2.py`, `clifford_q2.py`, `appendixC_gates.py`, `qubit_fdu3.py`, `lattice_gates.py` | §1.2 |
 | `reducibility.py`, `census.py`, `pseudoline.py` | §1.3 |
 | `pairwise.py` | teorema delle pseudo-rette su circuiti casuali con giunzioni qualsiasi; ostruzioni a coppie (note §5.3–5.4) |
-| `quench.py`, `quench_scan.py`, `quench_theorem.py`, `quench_strands.py` | quench da coppie di Bell e criterio esatto per gli stati risolubili (note §5.5) |
+| `quench.py`, `quench_scan.py`, `quench_theorem.py`, `quench_brute.py`, `quench_strands.py`, `quench_blocks.py` | quench da coppie di Bell e criterio esatto per gli stati risolubili (note §5.5) |
 | `otoc_jordan.py`, `plot_jordan.py` | struttura esatta dell'OTOC dalla catena di Jordan della LCTM (note §3.7) |
 | `search_du2_rank.py` | §1.4 |
 | `hp_free_fermions.py` | §1.5 |

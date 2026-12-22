@@ -1251,7 +1251,12 @@ pseudo-rette con nome ($2726$ stati periodici, $T\le12$) e su tutti i reticoli d
 pseudo-rette del censimento con $N=2$ ($7$ reticoli, $84$ stati) e $N=3$ ($77$ reticoli,
 $6930$ stati, di cui $1063$ risolubili fino a $T=6$): nessuna discrepanza, e ogni reticolo ha
 almeno uno stato risolubile. Lo stesso per $7485$ stati non periodici, ottenuti riaccoppiando
-a caso alcuni fili di stati risolubili ($2998$ restano risolubili).
+a caso alcuni fili di stati risolubili ($2998$ restano risolubili). Infine un controllo che
+non passa per l'algoritmo di riduzione (\file{quench\_brute.py}): entropie esatte con gate DU
+casuali su anelli di $16$--$18$ qubit, per \emph{ogni} accoppiamento periodico di cinque
+reticoli e ogni posizione dei tagli, a tempi in cui i due tagli non si vedono. In tutti i
+$210$ casi $S_2$ e $S_{\rm vN}$ valgono $N_{ab}\ln2$ entro $10^{-13}$ se e solo se vale la
+condizione (2); quando è violata lo scarto è almeno $0.3$ bit.
 
 Scansione sistematica (\file{quench\_scan.py}): per ogni reticolo, tutti gli accoppiamenti
 di Bell invarianti per traslazione di periodo $2N$ fili (ogni accoppiamento perfetto di una
@@ -1521,7 +1526,7 @@ File & Contenuto\\
 \midrule
 \file{otoc\_mcs.py}, \file{otoc\_q.py}, \file{run\_otoc\_check.py}, \file{run\_otoc\_q3.py}, \file{otoc\_summary.py}, \file{lctm\_spectrum.py}, \file{otoc\_jordan.py} & §\ref{sec:otoc}\\
 \file{hierarchy.py}, \file{search\_hierarchy.py}, \file{classify\_q2.py}, \file{clifford\_q2.py}, \file{appendixC\_gates.py}, \file{qubit\_fdu3.py}, \file{lattice\_gates.py}, \file{search\_du2\_rank.py} & §\ref{sec:fdu}\\
-\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
+\file{reducibility.py}, \file{census.py}, \file{pseudoline.py}, \file{pairwise.py}, \file{quench.py}, \file{quench\_scan.py}, \file{quench\_theorem.py}, \file{quench\_brute.py}, \file{quench\_strands.py}, \file{quench\_blocks.py} & §\ref{sec:reticoli}\\
 \file{hp\_free\_fermions.py}, \file{hp\_disorder.py}; \file{src/main\_hp.f90}, \file{makefile.gnu} & §\ref{sec:hp}\\
 \file{magic\_ac.py}, \file{subsets\_reducible.py} & §\ref{sec:magia}\\
 \file{plot\_otoc.py}, \file{plot\_notes.py}, \file{plot\_jordan.py}, \file{make\_tables.py} & figure e tabelle\\
